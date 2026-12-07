@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AccessibilityToolbar, type ContrastMode, type Language } from './accessibility-toolbar'
+import { ScreenMagnifier } from './screen-magnifier'
 import { copy } from './klaro-copy'
 import { ServiceGuideDetails, type ServiceDetails } from './service-details'
 import { Accessibility, ArrowDown, ArrowRight, BookOpen, Building2, Check, ChevronRight, CircleHelp, ClipboardList, FileText, HeartHandshake, Home, Landmark, MessageCircle, Search, ShieldCheck, Sparkles, Volume2, X } from 'lucide-react'
@@ -14,6 +15,8 @@ export function KlaroDashboard({ services }: { services: Service[] }) {
   const [language, setLanguage] = useState<Language>('en')
   const [contrast, setContrast] = useState<ContrastMode>('standard')
   const [zoom, setZoom] = useState(100)
+  const [magnifier, setMagnifier] = useState(false)
+  const magnifierSource = useRef<HTMLDivElement>(null)
   const [message, setMessage] = useState('')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'All' | 'National' | 'Local'>('All')
@@ -27,8 +30,9 @@ export function KlaroDashboard({ services }: { services: Service[] }) {
   const level = (value: 'National' | 'Local') => value === 'National' ? t.national : t.local
 
   return <div data-contrast={contrast} className="min-h-screen bg-background text-foreground">
-    <AccessibilityToolbar language={language} setLanguage={setLanguage} contrast={contrast} setContrast={setContrast} zoom={zoom} setZoom={setZoom} />
-    <div className={`min-h-screen lg:flex ${zoom >= 250 ? 'high-zoom' : ''}`} style={{ zoom: `${zoom}%` }}>
+    <AccessibilityToolbar language={language} setLanguage={setLanguage} contrast={contrast} setContrast={setContrast} zoom={zoom} setZoom={setZoom} magnifier={magnifier} setMagnifier={setMagnifier} />
+    <ScreenMagnifier active={magnifier} setActive={setMagnifier} sourceRef={magnifierSource} />
+    <div ref={magnifierSource} className={`min-h-screen lg:flex ${zoom >= 250 ? 'high-zoom' : ''}`} style={{ zoom: `${zoom}%` }}>
       <aside className="border-border bg-card lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:block lg:px-7 lg:py-8">
           <a href="#home" className="flex items-center gap-2" aria-label="Klaro home"><img src="/klaro-logo.jpg" alt="" className="h-12 w-12 rounded-full object-cover" /><span><span className="block text-3xl font-black tracking-tight text-primary">klaro<span className="text-destructive">.</span></span><span className="block text-[10px] font-extrabold uppercase tracking-[.13em] text-muted-foreground">Your e-Gov, made clear</span></span></a>
