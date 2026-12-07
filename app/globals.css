@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: var(--font-nunito), Arial, sans-serif;
+  --color-background: #f2f6fc;
+  --color-foreground: #142a4a;
+  --color-primary: #1157ba;
+  --color-primary-foreground: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #142a4a;
+  --color-muted: #e9f1fb;
+  --color-muted-foreground: #526681;
+  --color-border: #d5e3f2;
+  --color-accent: #f7c94e;
+  --color-accent-foreground: #142a4a;
+  --color-destructive: #d83c42;
+}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-background); color: var(--color-foreground); }
+button, input, textarea, select { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #edb627; outline-offset: 3px; }
+::selection { background: #f7c94e; color: #142a4a; }
