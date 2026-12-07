@@ -5,6 +5,23 @@ level: National
 description: Request a copy of a birth certificate through a PSA outlet or an online service listed by PSA.
 action: Read PSA birth certificate guidance
 source: https://psa.gov.ph/birth-certificate
+filipino:
+  title: PSA Birth Certificate
+  office: Philippine Statistics Authority
+  description: Humiling ng kopya ng birth certificate sa isang PSA outlet o sa online service na nakalista sa PSA.
+  action: Basahin ang gabay ng PSA sa birth certificate
+  scope: Mga kahilingan para sa birth certificate
+  eligibility:
+    - Kumpidensyal ang mga tala ng kapanganakan. Nakatala sa PSA ang taong pinangalanan sa rekord, ilang kamag-anak, awtorisadong tao, at iba pang tinukoy na maaaring humiling. Tingnan ang opisyal na gabay para sa buong listahan.
+  requirements:
+    - Buong pangalan ng bata, buong pangalan ng ama, at buong pangalan ng ina bago siya nag-asawa.
+    - Petsa at lugar ng kapanganakan, at kung nahuli ang pagpaparehistro. Kung oo, ibigay ang taon ng pagpaparehistro.
+    - Buong pangalan at address ng humihiling, kaugnayan sa bata, dami ng kopya, at layunin ng kahilingan.
+  steps:
+    - Pumili ng walk-in application sa Census Serbilis Center o online service na nakalista sa pahina ng PSA.
+    - Para sa walk-in application, mag-book muna ng appointment sa PSA appointment system bago pumunta.
+    - Ihanda ang hinihinging impormasyon tungkol sa kapanganakan at sa humihiling at sundin ang mga tagubilin ng napiling paraan.
+  fees: Walang nakasaad na bayarin sa pahina ng PSA para sa birth certificate. Kumpirmahin ang kasalukuyang halaga sa napiling serbisyo bago magbayad.
 scope: Birth certificate requests
 checked: '2026-12-07'
 eligibility:

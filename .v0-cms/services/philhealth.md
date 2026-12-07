@@ -5,6 +5,22 @@ level: National
 description: Find registration guidance for formal and informal economy members.
 action: Read PhilHealth membership guidance
 source: https://www.philhealth.gov.ph/members/
+filipino:
+  title: PhilHealth Membership
+  office: PhilHealth
+  description: Alamin ang gabay sa pagpaparehistro para sa mga miyembro ng formal at informal economy.
+  action: Basahin ang gabay sa PhilHealth membership
+  scope: Mga napiling paraan ng pagpaparehistro para sa formal at informal economy
+  eligibility:
+    - Saklaw ng mga hakbang na ito ang formal at informal economy. May ibang proseso ang iba pang kategorya ng miyembro; tingnan ang mga pahina ng PhilHealth.
+  requirements:
+    - Dalawang nakumpletong kopya ng PhilHealth Member Registration Form (PMRF) ang nakalista ng PhilHealth para sa mga paraang ito.
+    - Kung may PhilHealth Identification Number (PIN) ka na at bagong empleyado ka, ibigay ang iyong PIN sa employer.
+  steps:
+    - 'Formal economy: kung bagong empleyado o kasalukuyang empleyadong walang PIN, isumite ang nakumpletong PMRF sa HR ng employer at hintayin ang Member Data Record at PhilHealth ID card.'
+    - 'Informal economy: pumunta sa Local Health Insurance Office o PhilHealth Express, isumite ang nakumpletong PMRF, at hintayin ang Member Data Record at PhilHealth ID card.'
+    - Ang mga miyembro ng informal economy ay pinapayuhang magbayad ng kinakailangang premium contribution gamit ang kanilang PhilHealth ID number.
+  fees: Nakadepende ang kontribusyon sa kategorya ng miyembro at naaangkop na rate. Kumpirmahin ang kasalukuyang halaga at iskedyul sa PhilHealth.
 scope: Selected formal and informal economy registration routes
 checked: '2026-12-07'
 eligibility:

@@ -14,6 +14,11 @@ export default defineConfig({
         description: z.string(),
         action: z.string(),
         source: z.string().optional(),
+        filipino: z.object({
+          title: z.string(), office: z.string(), description: z.string(), action: z.string(),
+          scope: z.string().optional(), eligibility: z.array(z.string()).optional(),
+          requirements: z.array(z.string()).optional(), steps: z.array(z.string()).optional(), fees: z.string().optional(),
+        }).optional(),
         scope: z.string().optional(),
         checked: z.string().optional(),
         eligibility: z.array(z.string()).optional(),
