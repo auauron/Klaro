@@ -65,3 +65,11 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #edb627; outline-offset: 3px; }
 ::selection { background: #f7c94e; color: #142a4a; }
+.high-zoom { display: block; }
+.high-zoom aside { position: static; display: block; width: auto; height: auto; border-right: 0; }
+.high-zoom aside > div:first-child { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+.high-zoom aside > div:first-child > a:last-child { display: inline-flex; }
+.high-zoom aside nav, .high-zoom aside > div:last-child { display: none; }
+.high-zoom main { padding-inline: 1rem; }
+.high-zoom #services .grid { grid-template-columns: minmax(0, 1fr); }
+.high-zoom #communicate .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
