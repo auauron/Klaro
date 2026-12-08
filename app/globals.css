@@ -24,7 +24,7 @@
   --ui-card: #ffffff;
   --ui-card-foreground: #142a4a;
   --ui-muted: #e9f1fb;
-  --ui-muted-foreground: #526681;
+  --ui-muted-foreground: #405574;
   --ui-border: #d5e3f2;
   --ui-accent: #f7c94e;
   --ui-accent-foreground: #142a4a;
@@ -63,13 +63,10 @@ body { margin: 0; background: var(--ui-background); color: var(--ui-foreground);
 button, input, textarea, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid #edb627; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #142a4a; outline-offset: 2px; box-shadow: 0 0 0 5px #f7c94e; }
 ::selection { background: #f7c94e; color: #142a4a; }
-.high-zoom { display: block; }
-.high-zoom aside { position: static; display: block; width: auto; height: auto; border-right: 0; }
-.high-zoom aside > div:first-child { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
-.high-zoom aside > div:first-child > a:last-child { display: inline-flex; }
-.high-zoom aside nav, .high-zoom aside > div:last-child { display: none; }
-.high-zoom main { padding-inline: 1rem; }
-.high-zoom #services .grid, .high-zoom [data-magnifier-id='services'] .grid { grid-template-columns: minmax(0, 1fr); }
-.high-zoom #communicate .grid, .high-zoom [data-magnifier-id='communicate'] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+html { scroll-behavior: smooth; }
+svg.lucide { zoom: var(--text-scale, 1); }

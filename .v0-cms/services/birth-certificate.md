@@ -2,6 +2,18 @@
 title: PSA Birth Certificate
 office: Philippine Statistics Authority
 level: National
+category: Civil registry
+channels:
+  - online
+  - office
+keywords:
+  - birth cert
+  - NSO
+  - PSA
+  - birth record
+  - kapanganakan
+  - Serbilis
+  - PSAHelpline
 description: Request a copy of a birth certificate through a PSA outlet or an online service listed by PSA.
 action: Read PSA birth certificate guidance
 source: https://psa.gov.ph/birth-certificate
@@ -11,6 +23,17 @@ filipino:
   description: Humiling ng kopya ng birth certificate sa isang PSA outlet o sa online service na nakalista sa PSA.
   action: Basahin ang gabay ng PSA sa birth certificate
   scope: Mga kahilingan para sa birth certificate
+  simple:
+    - Maaari kang kumuha ng kopya online na may delivery, o personal sa isang PSA outlet (Census Serbilis Center).
+    - Kung personal kang pupunta, mag-book muna ng appointment sa appointment.psa.gov.ph.
+    - 'Ihanda ang mga detalyeng ito: buong pangalan ng tao, petsa at lugar ng kapanganakan, buong pangalan ng ama, at buong pangalan ng ina noong dalaga pa siya.'
+    - Ihanda rin ang iyong pangalan at address, ang kaugnayan mo sa tao, at ang dahilan ng paghiling.
+    - '₱155 bawat kopya ang opisyal na bayad ng PSA. Mas mahal kung online na may delivery: ₱330 hanggang ₱365 bawat kopya.'
+  phrases:
+    - Kailangan ko po ng kopya ng birth certificate.
+    - May appointment po ako.
+    - Ilang araw po bago ko ito makuha?
+    - Ano pa po ang kailangan kong dalhin?
   eligibility:
     - Kumpidensyal ang mga tala ng kapanganakan. Nakatala sa PSA ang taong pinangalanan sa rekord, ilang kamag-anak, awtorisadong tao, at iba pang tinukoy na maaaring humiling. Tingnan ang opisyal na gabay para sa buong listahan.
   requirements:
@@ -21,9 +44,20 @@ filipino:
     - Pumili ng walk-in application sa Census Serbilis Center o online service na nakalista sa pahina ng PSA.
     - Para sa walk-in application, mag-book muna ng appointment sa PSA appointment system bago pumunta.
     - Ihanda ang hinihinging impormasyon tungkol sa kapanganakan at sa humihiling at sundin ang mga tagubilin ng napiling paraan.
-  fees: Walang nakasaad na bayarin sa pahina ng PSA para sa birth certificate. Kumpirmahin ang kasalukuyang halaga sa napiling serbisyo bago magbayad.
+  fees: 'Ayon sa Citizen''s Charter ng PSA, ₱155 bawat kopya (₱125 processing fee at ₱30 documentary stamp tax). Mas mahal kung online na may delivery sa bahay: ₱330 bawat kopya sa PSA Serbilis at ₱365 sa PSAHelpline. Kumpirmahin ang kasalukuyang halaga bago magbayad.'
 scope: Birth certificate requests
-checked: '2026-12-07'
+checked: '2026-12-08'
+simple:
+  - You can get a copy online with home delivery, or in person at a PSA outlet (Census Serbilis Center).
+  - Going in person? Book an appointment first at appointment.psa.gov.ph.
+  - 'Know these details: the person''s full name, date and place of birth, the father''s full name, and the mother''s full maiden name.'
+  - Also be ready to give your own name and address, your relationship to the person, and why you need the copy.
+  - 'PSA''s official fee is ₱155 per copy. Ordering online with delivery costs more: ₱330 to ₱365 per copy.'
+phrases:
+  - I need a copy of a birth certificate.
+  - I have an appointment.
+  - How many days until I can get it?
+  - What else do I need to bring?
 eligibility:
   - Birth records are confidential. PSA lists the person named in the record, certain relatives, authorized persons, and other specified parties who may request them. See the official guidance for the complete list.
 requirements:
@@ -34,11 +68,15 @@ steps:
   - Choose a walk-in application at a Census Serbilis Center or an online service listed on the PSA page.
   - For a walk-in application, book an appointment through the PSA appointment system before visiting.
   - Prepare the requested birth and requester information and follow the instructions for your chosen channel.
-fees: PSA's birth certificate page does not specify a fee. Confirm the current charge with the chosen service before paying.
+fees: 'PSA''s Citizen''s Charter lists ₱155 per copy (₱125 processing fee and ₱30 documentary stamp tax). Ordering online with home delivery costs more: ₱330 per copy through PSA Serbilis and ₱365 through PSAHelpline. Confirm the current amount before paying.'
 original: 'Appointment is Required for Walk-In Please Visit https://appointment.psa.gov.ph/'
 sources:
   - label: PSA birth certificate guidance
     url: https://psa.gov.ph/birth-certificate
   - label: PSA appointment system
     url: https://appointment.psa.gov.ph/
+  - label: PSA Citizen's Charter, PSA Serbilis copy requests (fees)
+    url: https://psa.gov.ph/system/files/citizens-charter/CRS-CRSD-8.pdf
+  - label: PSA Citizen's Charter, PSAHelpline copy requests (fees)
+    url: https://psa.gov.ph/content/processing-requests-copy-issuance-civil-registry-documents-and-certificate-no-marriage-2
 ---
