@@ -2,24 +2,74 @@
 
 @theme inline {
   --font-sans: var(--font-nunito), Arial, sans-serif;
-  --color-background: #f2f6fc;
-  --color-foreground: #142a4a;
-  --color-primary: #1157ba;
-  --color-primary-foreground: #ffffff;
-  --color-card: #ffffff;
-  --color-card-foreground: #142a4a;
-  --color-muted: #e9f1fb;
-  --color-muted-foreground: #526681;
-  --color-border: #d5e3f2;
-  --color-accent: #f7c94e;
-  --color-accent-foreground: #142a4a;
-  --color-destructive: #d83c42;
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-border: var(--ui-border);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-destructive);
 }
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --ui-background: #f2f6fc;
+  --ui-foreground: #142a4a;
+  --ui-primary: #1157ba;
+  --ui-primary-foreground: #ffffff;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #142a4a;
+  --ui-muted: #e9f1fb;
+  --ui-muted-foreground: #526681;
+  --ui-border: #d5e3f2;
+  --ui-accent: #f7c94e;
+  --ui-accent-foreground: #142a4a;
+  --ui-destructive: #d83c42;
+}
+[data-contrast='soft'] {
+  --ui-background: #e8edf1;
+  --ui-foreground: #24394c;
+  --ui-primary: #315c87;
+  --ui-primary-foreground: #ffffff;
+  --ui-card: #f4f6f7;
+  --ui-card-foreground: #24394c;
+  --ui-muted: #dfe7ed;
+  --ui-muted-foreground: #435568;
+  --ui-border: #a8b8c4;
+  --ui-accent: #e8d59c;
+  --ui-accent-foreground: #24394c;
+  --ui-destructive: #a9323b;
+}
+[data-contrast='high'] {
+  --ui-background: #ffffff;
+  --ui-foreground: #000000;
+  --ui-primary: #003b87;
+  --ui-primary-foreground: #ffffff;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #000000;
+  --ui-muted: #e5edfa;
+  --ui-muted-foreground: #1a2533;
+  --ui-border: #263445;
+  --ui-accent: #ffdc45;
+  --ui-accent-foreground: #000000;
+  --ui-destructive: #a71919;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--color-background); color: var(--color-foreground); }
+body { margin: 0; background: var(--ui-background); color: var(--ui-foreground); }
 button, input, textarea, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #edb627; outline-offset: 3px; }
 ::selection { background: #f7c94e; color: #142a4a; }
+.high-zoom { display: block; }
+.high-zoom aside { position: static; display: block; width: auto; height: auto; border-right: 0; }
+.high-zoom aside > div:first-child { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+.high-zoom aside > div:first-child > a:last-child { display: inline-flex; }
+.high-zoom aside nav, .high-zoom aside > div:last-child { display: none; }
+.high-zoom main { padding-inline: 1rem; }
+.high-zoom #services .grid, .high-zoom [data-magnifier-id='services'] .grid { grid-template-columns: minmax(0, 1fr); }
+.high-zoom #communicate .grid, .high-zoom [data-magnifier-id='communicate'] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
