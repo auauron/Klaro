@@ -16,8 +16,8 @@ export function NotFoundMessage() {
   ]
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="tone-orange flex flex-col items-start gap-4 @2xl:flex-row @2xl:items-center">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md"><SearchX size={32} aria-hidden="true" /></span>
+      <div className="tone-orange flex flex-col items-start gap-4 @xs:flex-row @xs:items-center">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md @2xl:h-16 @2xl:w-16"><SearchX size={32} aria-hidden="true" /></span>
         <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.notFoundTitle}</h1>
       </div>
       <p className="mt-4 text-lg leading-relaxed">{t.notFoundText}</p>
