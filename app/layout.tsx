@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { Nunito } from 'next/font/google'
 import './globals.css'
+import { SettingsProvider } from '@/components/settings-provider'
+import { AppShell } from '@/components/app-shell'
 
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 
-const title = 'Klaro | Your e-Gov, made clear'
-const description = 'Find Philippine government services, understand what to prepare, and show staff what you need. In English and Filipino.'
+const title = 'Klaro | Your Service Beyond Words.'
+const description = 'Discover, understand and access Philippine government services with simple language, visual guides and accessibility tools. In English and Filipino.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://build-klaro-app.vercel.app'),
@@ -21,7 +23,11 @@ export const viewport: Viewport = { themeColor: '#f2f6fc' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className={`${nunito.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${nunito.variable} font-sans antialiased`}>
+        <SettingsProvider>
+          <AppShell>{children}</AppShell>
+        </SettingsProvider>
+      </body>
     </html>
   )
 }

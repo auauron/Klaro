@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Accessibility, ChevronDown, Contrast, Languages, Type, ZoomIn } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
 import { textSizes, type ContrastMode, type Settings } from './hooks'
+import { useKlaroSettings } from './settings-provider'
 
 type Props = Settings & {
   update: (change: Partial<Settings>) => void
@@ -16,6 +17,7 @@ const selectClass = 'min-h-12 rounded-lg border border-border bg-card px-3 text-
 
 export function AccessibilityToolbar({ language, contrast, textSize, update, magnifier, setMagnifier }: Props) {
   const t = copy[language]
+  const { reset } = useKlaroSettings()
   // On small screens the options fold away behind one button, so the page content comes first.
   const [open, setOpen] = useState(false)
 
@@ -83,7 +85,7 @@ export function AccessibilityToolbar({ language, contrast, textSize, update, mag
           </button>
           <button
             type="button"
-            onClick={() => { update({ contrast: 'standard', textSize: 100 }); setMagnifier(false) }}
+            onClick={reset}
             className="min-h-12 rounded-lg px-3 font-extrabold text-primary underline underline-offset-4"
           >
             {t.reset}
