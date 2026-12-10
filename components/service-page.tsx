@@ -15,6 +15,7 @@ import { ShowMessage } from './show-message'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { VerificationSummary } from './verification'
+import { SaveService } from './save-service'
 
 /**
  * One service guide as a full page, with the same structure for every
@@ -72,6 +73,7 @@ export function ServicePage({ service }: { service: Service }) {
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">{localized.title}</h1>
             <p className="mt-1 text-lg font-bold text-muted-foreground">{localized.office}</p>
           </div>
+          <SaveService slug={service.slug} />
         </div>
 
         <div className="flex flex-col gap-4 p-5 sm:p-7">
