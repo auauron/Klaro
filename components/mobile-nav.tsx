@@ -1,0 +1,39 @@
+'use client'
+
+import Link from 'next/link'
+import { copy } from './klaro-copy'
+import { useKlaroSettings } from './settings-provider'
+import { useNavLinks } from './sidebar'
+import { Portal } from './portal'
+
+/**
+ * Bottom navigation for phones and tablets: the same links as the sidebar,
+ * each with an icon and a written label. Hidden on wide screens, where the
+ * sidebar is shown instead.
+ */
+export function MobileNav() {
+  const { language } = useKlaroSettings()
+  const links = useNavLinks()
+  return (
+    <Portal>
+      <nav aria-label={copy[language].mainNav} className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+        <ul className="mx-auto grid max-w-xl grid-cols-5">
+          {links.map(({ href, icon: Icon, label, tone, active }) => (
+            <li key={href} className={tone}>
+              <Link
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-1 py-2 text-center text-sm leading-tight [overflow-wrap:normal] ${active ? 'font-black text-tone' : 'font-bold text-muted-foreground'}`}
+              >
+                <span className={`flex h-8 w-12 items-center justify-center rounded-full ${active ? 'bg-tone text-tone-on' : ''}`}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Portal>
+  )
+}

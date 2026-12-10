@@ -102,7 +102,7 @@ export function useMyKlaro() {
   /** Clears My KlaroPH and the ticks on every guide's "What to prepare" list. */
   const clearAll = useCallback(() => {
     try {
-      Object.keys(localStorage).filter(key => key.startsWith('klaro-checklist-')).forEach(key => localStorage.removeItem(key))
+      Object.keys(localStorage).filter(key => key.startsWith('klaro-checklist-') || key.startsWith('klaro-notes-')).forEach(key => localStorage.removeItem(key))
       localStorage.removeItem(KEY)
     } catch {}
     write({ documents: {}, saved: [], recent: [], progress: {} })

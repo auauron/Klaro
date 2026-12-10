@@ -16,8 +16,8 @@ import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { VerificationSummary } from './verification'
 import { SaveService } from './save-service'
-import { FloatingBack } from './floating-back'
 import { ProgressTracker } from './progress-tracker'
+import { StaffNotes } from './staff-notes'
 import { useMyKlaro } from './my-klaro-store'
 
 /**
@@ -61,11 +61,10 @@ export function ServicePage({ service }: { service: Service }) {
   }
 
   return (
-    <article className="mx-auto flex max-w-4xl flex-col gap-5 pb-20 lg:pb-0">
+    <article className="mx-auto flex max-w-4xl flex-col gap-5">
       <Link href="/services" className="inline-flex min-h-12 w-fit max-w-full items-center gap-2 rounded-xl border-2 border-primary bg-card px-4 py-2 font-extrabold text-primary shadow-sm hover:bg-muted">
         <ArrowLeft size={20} aria-hidden="true" className="shrink-0" /> {t.backToServices}
       </Link>
-      <FloatingBack />
 
       <header className={`${toneFor(service.slug)} rounded-3xl border border-border bg-card shadow-sm`}>
         <div className="flex flex-col gap-5 rounded-t-3xl bg-tone-soft p-4 @2xl:flex-row @2xl:flex-wrap @2xl:items-center @2xl:p-7">
@@ -119,6 +118,8 @@ export function ServicePage({ service }: { service: Service }) {
       )}
 
       <ProgressTracker slug={service.slug} sections={sections} language={language} />
+
+      <StaffNotes id={service.slug} />
 
       <ServiceGuideDetails service={localized} language={language} onAsk={askFromGuide} />
       {!service.sources?.length && <p className="text-sm leading-relaxed text-muted-foreground">{t.unverified}</p>}

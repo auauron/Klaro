@@ -27,7 +27,7 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
   )
 }
 
-function useNavLinks() {
+export function useNavLinks() {
   const { language } = useKlaroSettings()
   const t = copy[language]
   const pathname = usePathname()

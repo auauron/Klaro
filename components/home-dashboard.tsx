@@ -9,6 +9,7 @@ import { copy } from './klaro-copy'
 import { ServiceCard } from './service-card'
 import { CommunicationBoard } from './communication-board'
 import { ContinueCard } from './continue-card'
+import { StaffNotes } from './staff-notes'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
@@ -116,6 +117,8 @@ export function HomeDashboard({ services }: { services: Service[] }) {
       </section>
 
       <CommunicationBoard services={services} />
+
+      <StaffNotes />
     </div>
   )
 }
