@@ -6,7 +6,7 @@ const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-x
 
 /**
  * The clear next step for a service: the official portal (blue) or a
- * tap-to-call link (teal), or guidance text. Klaro points to official
+ * tap-to-call link (teal), or guidance text. KlaroPH points to official
  * channels; it never processes the transaction itself.
  */
 export function ServiceAction({ service, language, className = '' }: { service: Service; language: Language; className?: string }) {

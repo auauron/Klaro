@@ -23,7 +23,7 @@ const statusLook: Record<DocumentStatus, { tone: string; icon: LucideIcon }> = {
 const heading = 'flex items-center gap-3 text-2xl font-black'
 const headingIcon = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on'
 
-/** My Klaro: saved guides and a personal document checklist, kept on this device only. */
+/** My KlaroPH: saved guides and a personal document checklist, kept on this device only. */
 export function MyKlaro({ services }: { services: Service[] }) {
   const { language } = useKlaroSettings()
   const t = copy[language]

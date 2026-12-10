@@ -13,7 +13,7 @@ import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
 
-// The four services Klaro focuses on, shown first on the home page.
+// The four services KlaroPH focuses on, shown first on the home page.
 const FEATURED_SLUGS = ['birth-certificate', 'philhealth', 'drivers-license', 'barangay-clearance']
 
 /** A large, colorful link to all services in one level. */

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { cms } from '@/lib/cms'
 import { ServiceDirectory } from '@/components/service-directory'
 
-export const metadata: Metadata = { title: 'Local Services | Klaro' }
+export const metadata: Metadata = { title: 'Local Services | KlaroPH' }
 
 export default async function Page() {
   const entries = await cms.getEntries('services')

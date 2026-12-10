@@ -1,6 +1,6 @@
 const isDev = process.env.NODE_ENV !== 'production'
 
-// Content Security Policy: tells the browser to run only Klaro's own code and load only its own files.
+// Content Security Policy: tells the browser to run only KlaroPH's own code and load only its own files.
 // Next.js needs 'unsafe-inline' for the small scripts it puts in the page, and 'unsafe-eval' only while developing.
 const csp = [
   "default-src 'self'",

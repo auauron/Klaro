@@ -10,7 +10,7 @@ import { Portal } from './portal'
 
 /**
  * Full-screen, very large message for showing to staff at a counter.
- * When the message is one of Klaro's phrases, the other language is shown too.
+ * When the message is one of KlaroPH's phrases, the other language is shown too.
  */
 export function ShowMessage({ message, translation, language, onClose }: {
   message: string

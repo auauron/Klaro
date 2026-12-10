@@ -1,7 +1,7 @@
-# Klaro
+# KlaroPH: Your Service Beyond Words.
 
 <p align="center">
-  <img src="public/klaro-text-with-tagline.png" alt="Klaro: Service Beyond Words." width="360">
+  <img src="public/klaro-text-with-tagline.png" alt="KlaroPH: Your Service Beyond Words." width="360">
 </p>
 
 <p align="center"><b>Your Service Beyond Words.</b></p>
@@ -28,7 +28,7 @@
     <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Your progress tracker on a service guide"><br><sub><b>Your progress</b>: four preparation steps you tick yourself, each linking to the part of the guide that helps.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/my-klaro.png" alt="My Klaro page with saved services and document checklist"><br><sub><b>My Klaro</b>: saved services and a personal document checklist, kept on this device.</sub></td>
+    <td width="50%"><img src="docs/screenshots/my-klaro.png" alt="My KlaroPH page with saved services and document checklist"><br><sub><b>My KlaroPH</b>: saved services and a personal document checklist, kept on this device.</sub></td>
     <td width="50%"><img src="docs/screenshots/express-your-need.png" alt="Express your need phrase board with topics"><br><sub><b>Express your need</b>: service-specific phrases for the counter, shown in large text or read aloud.</sub></td>
   </tr>
   <tr>
@@ -38,21 +38,21 @@
 
 ---
 
-## What Klaro is
+## What KlaroPH is
 
-Klaro helps people in the Philippines find a government service, understand what to prepare, and ask for help at the counter. It is built for people who find long forms, complicated instructions or speaking up difficult, including people who are deaf or hard of hearing, people with reading difficulties, and people who cannot speak but can read.
+KlaroPH helps people in the Philippines find a government service, understand what to prepare, and ask for help at the counter. It is built for people who find long forms, complicated instructions or speaking up difficult, including people who are deaf or hard of hearing, people with reading difficulties, and people who cannot speak but can read.
 
-Klaro is a guide, not a government service. It does not issue documents, submit applications or approve anything. It points people to the official office or website, and it always says when a detail still needs confirming.
+KlaroPH is a guide, not a government service. It does not issue documents, submit applications or approve anything. It points people to the official office or website, and it always says when a detail still needs confirming.
 
 ## Background
 
 Government services in the Philippines are spread across national agencies (PSA, PhilHealth, LTO) and local government units. Each has its own rules, forms and office hours, and the official pages are often long and hard to follow. Many people only learn what they need after they have already queued at the counter.
 
-Klaro puts the most common steps in one place, in plain language, in English and Filipino, with a visual checklist and a way to show a message to staff without speaking. It was built as an accessibility-first project for a hackathon, with the aim that every feature works without an account and without sending personal information anywhere.
+KlaroPH puts the most common steps in one place, in plain language, in English and Filipino, with a visual checklist and a way to show a message to staff without speaking. It was built as an accessibility-first project for a hackathon, with the aim that every feature works without an account and without sending personal information anywhere.
 
 ### Scope
 
-Klaro covers exactly four services. Do not add others without checking with the project owner.
+KlaroPH covers exactly four services. Do not add others without checking with the project owner.
 
 | Service | Level | Office |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Each guide is one page with the same structure:
 - **What to do**: numbered steps.
 - **Who this applies to**, **Fees** (large price tags where the official source gives a fixed amount), and a **Before you go** reminder.
 - **Your progress**: four preparation steps you tick yourself. It does not mean the application was submitted or approved.
-- **Save** to My Klaro.
+- **Save** to My KlaroPH.
 
 ### Express your need
 A board for alternative communication, on the home page:
@@ -98,12 +98,12 @@ A board for alternative communication, on the home page:
 - **Show to staff** opens the message in very large text, with the Filipino version underneath when the phrase has one.
 - **Read aloud** and **Read in Filipino** with Pause and Stop.
 
-### My Klaro (`/my-klaro`)
+### My KlaroPH (`/my-klaro`)
 A personal checklist and saved list. No account is needed.
 - **Saved services**, with Open guide and Remove.
 - **Recently viewed**.
-- **My documents**: mark each document as *Have it*, *Need it* or *Not applicable*. This is only a personal checklist. Klaro never asks for ID numbers, photos or uploads, and never checks whether a document is valid.
-- **Clear My Klaro data** removes all of it (and the guide checklist ticks) after a confirmation. Display settings are kept.
+- **My documents**: mark each document as *Have it*, *Need it* or *Not applicable*. This is only a personal checklist. KlaroPH never asks for ID numbers, photos or uploads, and never checks whether a document is valid.
+- **Clear My KlaroPH data** removes all of it (and the guide checklist ticks) after a confirmation. Display settings are kept.
 
 ### Accessibility
 - **English and Filipino**, switched from the sidebar, the settings panel or the Accessibility page. Interface labels and service guides are translated; guides without a Filipino version say so.
@@ -118,7 +118,7 @@ A personal checklist and saved list. No account is needed.
 - Settings are saved on the device and apply to every page, including after a reload.
 - Keyboard use throughout: a skip link, visible focus, dialogs that keep focus inside and close with Escape.
 
-Settings and My Klaro data are stored only in the browser (`localStorage`). Nothing is sent to a server.
+Settings and My KlaroPH data are stored only in the browser (`localStorage`). Nothing is sent to a server.
 
 ---
 
@@ -133,7 +133,7 @@ flowchart LR
   subgraph App["Next.js app (static pages)"]
     LAYOUT["Root layout<br/>start-up script:<br/>theme, contrast, text size"]
     SHELL["AppShell<br/>sidebar, header, footer"]
-    PAGES["Pages<br/>home, services, guides,<br/>My Klaro, accessibility"]
+    PAGES["Pages<br/>home, services, guides,<br/>My KlaroPH, accessibility"]
     STATE["SettingsProvider<br/>and SpeechProvider"]
   end
   subgraph Browser["On the device only"]
@@ -169,7 +169,7 @@ app/                      Routes and global styles
   services/local/         Local services
   services/[slug]/        One service guide, built from .v0-cms/services
   accessibility/          Accessibility settings
-  my-klaro/               My Klaro
+  my-klaro/               My KlaroPH
   not-found.tsx           Page not found
   globals.css             Colors, themes, contrast modes, color filters, focus styles
   assets/icons/           Illustrations of the four documents
@@ -295,7 +295,7 @@ Adding a new Markdown file creates its route automatically. Home-page featured s
 | Progress tracker on a guide | `components/progress-tracker.tsx` |
 | Express your need (phrase board) | `components/communication-board.tsx` |
 | Full-screen message for staff | `components/show-message.tsx` |
-| My Klaro page | `components/my-klaro.tsx`, `components/my-klaro-store.ts` |
+| My KlaroPH page | `components/my-klaro.tsx`, `components/my-klaro-store.ts` |
 | Save button on a guide | `components/save-service.tsx` |
 | Page frame, header and footer | `components/app-shell.tsx` |
 | Sidebar and quick settings | `components/sidebar.tsx` |
@@ -321,7 +321,7 @@ Adding a new Markdown file creates its route automatically. Home-page featured s
 ## Privacy
 
 - No account, login, or password.
-- No ID uploads. My Klaro does not store ID numbers, photos, disability information or other sensitive personal data.
+- No ID uploads. My KlaroPH does not store ID numbers, photos, disability information or other sensitive personal data.
 - No analytics or tracking scripts.
 - Everything a person enters (settings, checklists, saved services, document statuses) stays in their browser.
 
@@ -334,7 +334,7 @@ Run `pnpm build`, then check in the browser:
 - Each contrast mode, each color filter and grayscale, in light and dark.
 - Keyboard only: Tab through each page, open the accessibility controls and close them with Escape.
 - Read aloud on a guide: Play, Pause, Resume, Stop, and navigating away while it reads.
-- My Klaro: save a guide, mark documents, reload, then Clear and confirm everything is removed.
+- My KlaroPH: save a guide, mark documents, reload, then Clear and confirm everything is removed.
 - Express your need: pick a topic, tap a phrase, Show to staff, close with Escape.
 - Browser console: no errors.
 
@@ -347,4 +347,4 @@ Run `pnpm build`, then check in the browser:
 
 ## Acknowledgements
 
-Built for a hackathon. Service information comes from the official sources linked in each guide. Klaro is not affiliated with the Philippine Statistics Authority, PhilHealth, the Land Transportation Office, or Barangay San Juan.
+Built for a hackathon. Service information comes from the official sources linked in each guide. KlaroPH is not affiliated with the Philippine Statistics Authority, PhilHealth, the Land Transportation Office, or Barangay San Juan.

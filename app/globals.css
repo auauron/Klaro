@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* dark: styles follow Klaro's own theme choice (set on <html>), not only the device setting. */
+/* dark: styles follow KlaroPH's own theme choice (set on <html>), not only the device setting. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme inline {
@@ -101,7 +101,7 @@
 }
 
 /* Dark appearance. Not an inversion: every color is chosen for a dark navy
-   page. Text and section colors are light pastels of Klaro's own blue,
+   page. Text and section colors are light pastels of KlaroPH's own blue,
    yellow and tones; solid color fills become pastel with dark text on them.
    Every text color passes 4.5:1 on the card, the page and its soft fill. */
 [data-theme='dark'] {

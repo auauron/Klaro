@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
 /**
- * My Klaro data, kept only in this browser (localStorage). Nothing here is
+ * My KlaroPH data, kept only in this browser (localStorage). Nothing here is
  * sent anywhere, and it never holds ID numbers, photos or other identity
  * details: only which documents someone says they have, which guides they
  * saved or opened, and which of their own preparation steps they ticked.
@@ -67,7 +67,7 @@ function subscribe(listener: () => void) {
   return () => { listeners.delete(listener); window.removeEventListener('storage', onStorage) }
 }
 
-/** My Klaro data plus the actions that change it. The server always sees empty data. */
+/** My KlaroPH data plus the actions that change it. The server always sees empty data. */
 export function useMyKlaro() {
   const data = useSyncExternalStore(subscribe, read, () => empty)
 
@@ -99,7 +99,7 @@ export function useMyKlaro() {
     write({ ...current, progress: { ...current.progress, [slug]: next } })
   }, [])
 
-  /** Clears My Klaro and the ticks on every guide's "What to prepare" list. */
+  /** Clears My KlaroPH and the ticks on every guide's "What to prepare" list. */
   const clearAll = useCallback(() => {
     try {
       Object.keys(localStorage).filter(key => key.startsWith('klaro-checklist-')).forEach(key => localStorage.removeItem(key))

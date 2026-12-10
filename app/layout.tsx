@@ -7,15 +7,15 @@ import { AppShell } from '@/components/app-shell'
 
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 
-const title = 'Klaro | Your Service Beyond Words.'
+const title = 'KlaroPH | Your Service Beyond Words.'
 const description = 'Discover, understand and access Philippine government services with simple language, visual guides and accessibility tools. In English and Filipino.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://build-klaro-app.vercel.app'),
   title,
   description,
-  applicationName: 'Klaro',
-  openGraph: { title, description, siteName: 'Klaro', locale: 'en_PH', alternateLocale: ['fil_PH'], type: 'website' },
+  applicationName: 'KlaroPH',
+  openGraph: { title, description, siteName: 'KlaroPH', locale: 'en_PH', alternateLocale: ['fil_PH'], type: 'website' },
   twitter: { card: 'summary_large_image', title, description },
 }
 

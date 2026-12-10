@@ -5,7 +5,7 @@ import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
 import { useMyKlaro } from './my-klaro-store'
 
-/** Saves a guide to My Klaro (on this device), or removes it. */
+/** Saves a guide to My KlaroPH (on this device), or removes it. */
 export function SaveService({ slug }: { slug: string }) {
   const { language } = useKlaroSettings()
   const t = copy[language]

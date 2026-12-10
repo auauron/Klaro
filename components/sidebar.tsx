@@ -10,7 +10,7 @@ import { ContrastSelect } from './contrast-select'
 import { LanguageToggle } from './language-toggle'
 
 /**
- * The Klaro wordmark, linking home. The sidebar shows the version with the
+ * The KlaroPH wordmark, linking home. The sidebar shows the version with the
  * tagline; the slim phone bar and menu use the plain wordmark.
  */
 export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void; tagline?: boolean }) {
@@ -19,9 +19,9 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
   return (
     <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl dark:bg-white dark:px-3 dark:py-2">
       {tagline ? (
-        <img src="/klaro-text-with-tagline-trim.webp" alt={`Klaro — ${t.brand} ${t.home}`} width={916} height={381} className="h-auto w-[220px] max-w-full" />
+        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.brand} ${t.home}`} width={1204} height={454} className="h-auto w-[220px] max-w-full" />
       ) : (
-        <img src="/klaro-text-trim.webp" alt={`Klaro — ${t.home}`} width={916} height={291} className="h-10 w-auto" />
+        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-40" />
       )}
     </Link>
   )

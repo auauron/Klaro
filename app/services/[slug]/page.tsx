@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const entry = await cms.getEntry('services', slug)
   if (!entry) return {}
-  return { title: `${entry.data.title} | Klaro`, description: entry.data.description }
+  return { title: `${entry.data.title} | KlaroPH`, description: entry.data.description }
 }
 
 export default async function Page({ params }: Params) {
