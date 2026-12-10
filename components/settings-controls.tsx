@@ -1,11 +1,12 @@
 'use client'
 
 import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, X, ZoomIn } from 'lucide-react'
-import { copy, type Language } from './klaro-copy'
+import { copy } from './klaro-copy'
 import { speechRateRange, textSizes, voiceGenders } from './hooks'
 import { useKlaroSettings } from './settings-provider'
 import { useKlaroSpeech } from './speech-provider'
 import { ContrastSelect } from './contrast-select'
+import { LanguageToggle } from './language-toggle'
 
 const labelClass = 'flex items-center gap-3 text-lg font-extrabold'
 const selectClass = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-bold text-foreground'
@@ -73,13 +74,10 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
       <div className="flex flex-col gap-4">
       <h2 className={groupClass}>{t.display}</h2>
       <section className={`${cardClass} tone-blue`}>
-        <label htmlFor={id('language')} className={labelClass}>
+        <p id={id('language')} className={labelClass}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone"><Languages size={20} aria-hidden="true" /></span> {t.language}
-        </label>
-        <select id={id('language')} className={selectClass} value={language} onChange={event => update({ language: event.target.value as Language })}>
-          <option value="en">English</option>
-          <option value="fil">Filipino</option>
-        </select>
+        </p>
+        <div className="mt-2"><LanguageToggle size="large" labelledBy={id('language')} /></div>
       </section>
 
       <section className={`${cardClass} tone-purple`}>

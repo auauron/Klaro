@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Building2, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
-import { copy, type Language } from './klaro-copy'
+import { copy } from './klaro-copy'
 import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
 import { ContrastSelect } from './contrast-select'
+import { LanguageToggle } from './language-toggle'
 
 /**
  * The Klaro wordmark, linking home. The sidebar shows the version with the
@@ -88,20 +89,7 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
       <section aria-labelledby={id('quick')} className="flex flex-col gap-4 rounded-2xl bg-muted p-3">
         <h2 id={id('quick')} className={sectionLabel}>{t.quick}</h2>
 
-        <div role="group" aria-label={t.language} className="grid grid-cols-2 gap-1 rounded-xl bg-card p-1">
-          {(['en', 'fil'] as Language[]).map(value => (
-            <button
-              key={value}
-              type="button"
-              lang={value}
-              aria-pressed={language === value}
-              onClick={() => update({ language: value })}
-              className={`min-h-11 rounded-lg px-2 font-extrabold ${language === value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
-            >
-              {value === 'en' ? 'English' : 'Filipino'}
-            </button>
-          ))}
-        </div>
+        <LanguageToggle />
 
         <div>
           <p id={id('size-label')} className="mb-1 flex items-center gap-2 px-1 text-sm font-extrabold text-muted-foreground"><Type size={16} aria-hidden="true" /> {t.textSize}</p>
