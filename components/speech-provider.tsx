@@ -24,12 +24,20 @@ type SpeechValue = {
 }
 
 // Browsers do not say whether a voice is male or female, so voices are matched
-// by name: the word "male" or "female" (Google, Android), or a known first name
-// (Windows, Edge, Apple). Female is checked first, since "female" contains "male".
-const femaleNames = /female|google us english|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|rosa|blessica|natasha|hazel|susan|catherine|heera|neerja|clara|samantha|karen|moira|tessa|fiona|victoria|allison|ava|susan|serena|kate|joanna|salli|kimberly|ivy|kendra|nicole|amy|olivia/i
-const maleNames = /\bmale|\bman\b|david|mark|guy|davis|tony|jason|ryan|thomas|william|james|angelo|george|richard|ravi|prabhat|liam|christopher|eric|roger|steffan|alex|daniel|fred|oliver|tom|aaron|arthur|gordon|rishi|matthew|joey|justin|brian|russell|kevin/i
+// by name: the word "male" or "female" (Google), a known first name (Windows,
+// Edge, iPhone, Mac), or an Android voice code. Female is checked first, since
+// "female" contains "male".
+const femaleNames = /female|google us english|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|rosa|blessica|natasha|hazel|susan|catherine|heera|neerja|clara|samantha|karen|moira|tessa|fiona|victoria|allison|ava|serena|kate|joanna|salli|kimberly|ivy|kendra|nicole|amy|olivia|kathy|nicky|sandy|shelley|grandma|flo\b|martha|veena|lekha|kanya|tara/i
+const maleNames = /\bmale|\bman\b|david|mark|guy|davis|tony|jason|ryan|thomas|william|james|angelo|george|richard|ravi|prabhat|liam|christopher|eric|roger|steffan|alex|daniel|fred|oliver|tom|aaron|arthur|gordon|rishi|matthew|joey|justin|brian|russell|kevin|eddy|reed|rocko|grandpa|ralph|albert|junior|lee\b/i
+// Android (Google text-to-speech) names voices with codes such as
+// "en-us-x-iom-local". These codes are known male and female English voices.
+const androidMale = /-x-(iol|iom|tpd|gbb|gbd|rjs|aub|aud)\b/i
+const androidFemale = /-x-(iob|iog|sfg|tpc|tpf|gba|gbc|gbg|aua|auc)\b/i
 
 export function genderOf(voice: SpeechSynthesisVoice): VoiceGender | undefined {
+  const id = `${voice.name} ${voice.voiceURI}`
+  if (androidFemale.test(id)) return 'female'
+  if (androidMale.test(id)) return 'male'
   // Only the voice's own name, not the language part after " - " or "(",
   // so "English (United States of America)" cannot match a name like "Eric".
   const name = voice.name.split(/ - |\(/)[0]
@@ -37,6 +45,13 @@ export function genderOf(voice: SpeechSynthesisVoice): VoiceGender | undefined {
   if (maleNames.test(name)) return 'male'
   return undefined
 }
+
+/**
+ * When the device has no voice of the chosen kind, a male reading uses the
+ * default voice at a lower pitch, so it still sounds different. (Phones
+ * often have only one voice per language.)
+ */
+const LOWER_PITCH = 0.7
 
 const SpeechContext = createContext<SpeechValue | null>(null)
 const MAX_CHUNK = 180
@@ -89,7 +104,14 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     const load = () => setVoices(window.speechSynthesis.getVoices())
     load()
     window.speechSynthesis.addEventListener('voiceschanged', load)
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
+    // Phone browsers often list their voices late and do not always announce it, so check again for a few seconds.
+    let tries = 0
+    const timer = window.setInterval(() => {
+      tries += 1
+      if (window.speechSynthesis.getVoices().length) load()
+      if (tries >= 10) window.clearInterval(timer)
+    }, 400)
+    return () => { window.speechSynthesis.removeEventListener('voiceschanged', load); window.clearInterval(timer) }
   }, [])
 
   // The best voice for a language, of the chosen kind when the device has one.
@@ -125,7 +147,9 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     const current = token.current
     synth.cancel()
 
-    const voice = pickVoice(readIn).voice
+    const choice = pickVoice(readIn)
+    const voice = choice.voice
+    const pitch = voiceGender === 'male' && !choice.matched ? LOWER_PITCH : 1
 
     setSpeaking(true)
     setPaused(false)
@@ -137,6 +161,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         const utterance = new SpeechSynthesisUtterance(chunk)
         utterance.lang = readIn === 'fil' ? 'fil-PH' : 'en-PH'
         utterance.rate = speechRate
+        utterance.pitch = pitch
         if (voice) utterance.voice = voice
         if (index === chunks.length - 1) {
           utterance.onend = () => {
@@ -153,7 +178,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         synth.speak(utterance)
       })
     }, 0)
-  }, [language, pickVoice, speechRate])
+  }, [language, pickVoice, speechRate, voiceGender])
 
   const pause = useCallback(() => {
     if (!('speechSynthesis' in window)) return

@@ -162,7 +162,7 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
                 </button>
               ))}
             </div>
-            {!speech.hasGenderVoice && <p role="status" className="mt-2 text-sm font-bold text-muted-foreground">{t.noGenderVoice(voiceGender === 'female' ? t.female : t.male)}</p>}
+            {!speech.hasGenderVoice && <p role="status" className="mt-2 text-sm font-bold text-muted-foreground">{voiceGender === 'male' ? t.noMaleVoice : t.noGenderVoice(t.female)}</p>}
           </div>
           <VoiceSlider
             id={id('speech-rate')}
