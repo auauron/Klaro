@@ -94,7 +94,7 @@ export function ServicePage({ service }: { service: Service }) {
               return (
                 <li key={section} className={tone}>
                   <a href={`#guide-${section}`} className="flex h-full min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-3 transition hover:border-tone">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-white"><Icon size={22} aria-hidden="true" /></span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={22} aria-hidden="true" /></span>
                     <span className="min-w-0">
                       <span className="block font-extrabold leading-snug">{sectionTitle[section]}</span>
                       {sectionFact[section] && <span className="block text-xl font-black leading-tight text-tone">{sectionFact[section]}</span>}

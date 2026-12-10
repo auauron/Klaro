@@ -17,7 +17,7 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
   const { language } = useKlaroSettings()
   const t = copy[language]
   return (
-    <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl">
+    <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl dark:bg-white dark:px-3 dark:py-2">
       {tagline ? (
         <img src="/klaro-text-with-tagline-trim.webp" alt={`Klaro — ${t.brand} ${t.home}`} width={916} height={381} className="h-auto w-[220px] max-w-full" />
       ) : (
@@ -76,7 +76,7 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
                 className={`relative flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 transition ${active ? 'bg-tone-soft font-black text-tone' : 'font-bold text-foreground hover:bg-muted'}`}
               >
                 {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-1.5 rounded-full bg-tone" />}
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-tone text-white' : 'bg-tone-soft text-tone'}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-tone text-tone-on' : 'bg-tone-soft text-tone'}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <span className="min-w-0">{label}</span>

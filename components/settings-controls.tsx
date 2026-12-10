@@ -1,12 +1,13 @@
 'use client'
 
-import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, X, ZoomIn } from 'lucide-react'
+import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, SunMoon, Type, Volume2, X, ZoomIn } from 'lucide-react'
 import { copy } from './klaro-copy'
 import { speechRateRange, textSizes, voiceGenders } from './hooks'
 import { useKlaroSettings } from './settings-provider'
 import { useKlaroSpeech } from './speech-provider'
 import { ContrastSelect } from './contrast-select'
 import { LanguageToggle } from './language-toggle'
+import { ThemeToggle } from './theme-toggle'
 
 const labelClass = 'flex items-center gap-3 text-lg font-extrabold'
 const selectClass = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-bold text-foreground'
@@ -80,6 +81,13 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
         <div className="mt-2"><LanguageToggle size="large" labelledBy={id('language')} /></div>
       </section>
 
+      <section className={`${cardClass} tone-teal`}>
+        <p id={id('appearance')} className={labelClass}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone"><SunMoon size={20} aria-hidden="true" /></span> {t.appearance}
+        </p>
+        <div className="mt-2"><ThemeToggle labelledBy={id('appearance')} /></div>
+      </section>
+
       <section className={`${cardClass} tone-purple`}>
         <label htmlFor={id('contrast')} className={labelClass}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone"><Contrast size={20} aria-hidden="true" /></span> {t.contrast}
@@ -147,7 +155,7 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
                   type="button"
                   aria-pressed={voiceGender === kind}
                   onClick={() => update({ voiceGender: kind })}
-                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-3 font-extrabold ${voiceGender === kind ? 'border-tone bg-tone text-white' : 'border-border bg-card text-foreground hover:border-tone'}`}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-3 font-extrabold ${voiceGender === kind ? 'border-tone bg-tone text-tone-on' : 'border-border bg-card text-foreground hover:border-tone'}`}
                 >
                   {voiceGender === kind && <Check size={18} aria-hidden="true" />}
                   {kind === 'female' ? t.female : t.male}
@@ -175,9 +183,9 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted p-3">
             <span className="font-extrabold">{t.filipinoVoice}</span>
             {speech.hasVoiceFor('fil') ? (
-              <span className="tone-green inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-white"><Check size={14} aria-hidden="true" /> {t.available}</span>
+              <span className="tone-green inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-tone-on"><Check size={14} aria-hidden="true" /> {t.available}</span>
             ) : (
-              <span className="tone-orange inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-white"><X size={14} aria-hidden="true" /> {t.notAvailable}</span>
+              <span className="tone-orange inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-tone-on"><X size={14} aria-hidden="true" /> {t.notAvailable}</span>
             )}
           </div>
           {!speech.hasVoiceFor('fil') && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.noVoice}</p>}

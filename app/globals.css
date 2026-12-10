@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* dark: styles follow Klaro's own theme choice (set on <html>), not only the device setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme inline {
   --font-sans: var(--font-nunito), Arial, sans-serif;
   --color-background: var(--ui-background);
@@ -19,6 +22,9 @@
      white and on its own soft background, in every contrast mode. */
   --color-tone: var(--tone);
   --color-tone-soft: var(--tone-soft);
+  /* Text and icons placed on a solid bg-tone fill: white in light mode, dark
+     navy in dark mode (where the fills are light pastels). */
+  --color-tone-on: var(--tone-on);
 }
 .tone-blue { --tone: var(--t-blue); --tone-soft: var(--t-blue-soft); }
 .tone-green { --tone: var(--t-green); --tone-soft: var(--t-green-soft); }
@@ -47,8 +53,9 @@
   --t-purple: #6a3cbc; --t-purple-soft: #eee7fb;
   --t-pink: #b8175a; --t-pink-soft: #fce4ef;
   --t-teal: #0b6e88; --t-teal-soft: #dbf2f7;
-  --tone: var(--t-blue); --tone-soft: var(--t-blue-soft);
+  --tone: var(--t-blue); --tone-soft: var(--t-blue-soft); --tone-on: #ffffff;
   --hero: linear-gradient(135deg, #1157ba 0%, #4b3fc0 65%, #6a3cbc 100%);
+  --focus-outline: #142a4a;
 }
 [data-contrast='low'] {
   --ui-background: #e8edf1;
@@ -92,7 +99,81 @@
   --t-teal: #004556; --t-teal-soft: #ffffff;
   --hero: #003b87;
 }
-/* In high contrast, soft color fills become white with a solid outline. */
+
+/* Dark appearance. Not an inversion: every color is chosen for a dark navy
+   page. Text and section colors are light pastels of Klaro's own blue,
+   yellow and tones; solid color fills become pastel with dark text on them.
+   Every text color passes 4.5:1 on the card, the page and its soft fill. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ui-background: #0d1525;
+  --ui-foreground: #e8eef8;
+  --ui-primary: #8cb8ff;
+  --ui-primary-foreground: #0b1730;
+  --ui-card: #152036;
+  --ui-card-foreground: #e8eef8;
+  --ui-muted: #1e2c46;
+  --ui-muted-foreground: #aebcd2;
+  --ui-border: #304260;
+  --ui-accent: #f7c94e;
+  --ui-accent-foreground: #142a4a;
+  --ui-destructive: #ff7a80;
+  --t-blue: #8cb8ff; --t-blue-soft: #1b3052;
+  --t-green: #6fdca6; --t-green-soft: #133829;
+  --t-orange: #ffb27e; --t-orange-soft: #3a2616;
+  --t-purple: #c5a9ff; --t-purple-soft: #2b2350;
+  --t-pink: #ff92c0; --t-pink-soft: #3f182d;
+  --t-teal: #6fd4ea; --t-teal-soft: #113443;
+  --tone-on: #0b1324;
+  --hero: linear-gradient(135deg, #17418c 0%, #33318f 65%, #47298a 100%);
+  --focus-outline: #ffffff;
+}
+[data-theme='dark'][data-contrast='low'] {
+  --ui-background: #1a2029;
+  --ui-foreground: #c8d1dc;
+  --ui-primary: #92b1d2;
+  --ui-primary-foreground: #141b23;
+  --ui-card: #222a34;
+  --ui-card-foreground: #c8d1dc;
+  --ui-muted: #2a333e;
+  --ui-muted-foreground: #a2adba;
+  --ui-border: #3c4755;
+  --ui-accent: #d8c58f;
+  --ui-accent-foreground: #1f2933;
+  --ui-destructive: #d99095;
+  --t-blue: #9fb7d1; --t-blue-soft: #29333f;
+  --t-green: #a0c4ae; --t-green-soft: #26332b;
+  --t-orange: #d0ae93; --t-orange-soft: #352b22;
+  --t-purple: #b6abcf; --t-purple-soft: #2e2b3a;
+  --t-pink: #cfa1b6; --t-pink-soft: #35292f;
+  --t-teal: #9ec3cb; --t-teal-soft: #25333a;
+  --tone-on: #141b23;
+  --hero: linear-gradient(135deg, #2c4560, #3b3f5e);
+}
+[data-theme='dark'][data-contrast='high'] {
+  --ui-background: #000000;
+  --ui-foreground: #ffffff;
+  --ui-primary: #a6ceff;
+  --ui-primary-foreground: #000000;
+  --ui-card: #000000;
+  --ui-card-foreground: #ffffff;
+  --ui-muted: #1a1f29;
+  --ui-muted-foreground: #e9edf3;
+  --ui-border: #c3cedd;
+  --ui-accent: #ffdc45;
+  --ui-accent-foreground: #000000;
+  --ui-destructive: #ff8f94;
+  --t-blue: #a6ceff; --t-blue-soft: #000000;
+  --t-green: #7ff0b8; --t-green-soft: #000000;
+  --t-orange: #ffc690; --t-orange-soft: #000000;
+  --t-purple: #d6c3ff; --t-purple-soft: #000000;
+  --t-pink: #ffa8cd; --t-pink-soft: #000000;
+  --t-teal: #84e8f8; --t-teal-soft: #000000;
+  --tone-on: #000000;
+  --hero: #0b2c66;
+  --focus-outline: #ffffff;
+}
+/* In high contrast, soft color fills become plain (white or black) with a solid outline. */
 [data-contrast='high'] .bg-tone-soft { box-shadow: inset 0 0 0 2px var(--tone); }
 
 /* Color-blind simulations and grayscale, applied to the page content. The
@@ -116,7 +197,8 @@ body { margin: 0; background: var(--ui-background); color: var(--ui-foreground);
 button, input, textarea, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid #142a4a; outline-offset: 2px; box-shadow: 0 0 0 5px #f7c94e; }
+/* Focus: a ring in the page's own strong color plus a yellow halo, visible on light and dark. */
+:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: 2px; box-shadow: 0 0 0 5px #f7c94e; }
 ::selection { background: #f7c94e; color: #142a4a; }
 /* Panels slide in from where they live, so it is clear where they went when closed. */
 @keyframes klaro-from-right { from { transform: translateX(100%); } }

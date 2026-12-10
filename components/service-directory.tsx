@@ -48,7 +48,7 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
     <div className="flex flex-col gap-8">
       <section aria-labelledby="services-title">
         <div className={`${headingTone} flex items-center gap-4`}>
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-white shadow-md">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md">
             <HeadingIcon size={32} aria-hidden="true" />
           </span>
           <div className="min-w-0">

@@ -19,11 +19,48 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
 }
 
-export const viewport: Viewport = { themeColor: '#f2f6fc' }
+// The browser bar matches the page background in each appearance.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f7fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1525' },
+  ],
+}
+
+/**
+ * Runs before the page is first painted, so a returning visitor never sees a
+ * flash of the wrong theme, contrast or text size. It reads the same saved
+ * settings as useSettings (components/hooks.ts) and follows the same rules;
+ * React takes over once the page has loaded.
+ */
+const startupScript = `(function () {
+  try {
+    var root = document.documentElement;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('klaro-settings') || '{}') || {}; } catch (e) {}
+    var media = function (query) { return window.matchMedia && window.matchMedia(query).matches; };
+    var theme = saved.theme === 'light' || saved.theme === 'dark' ? saved.theme : (media('(prefers-color-scheme: dark)') ? 'dark' : 'light');
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    var contrast = saved.contrast === 'soft' ? 'low' : saved.contrast;
+    var modes = ['standard', 'high', 'low', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'];
+    root.dataset.contrast = modes.indexOf(contrast) >= 0 ? contrast : (media('(prefers-contrast: more)') ? 'high' : 'standard');
+    var size = saved.textSize === 175 ? 170 : saved.textSize;
+    if ([125, 150, 170, 200].indexOf(size) >= 0) {
+      root.style.fontSize = size + '%';
+      root.style.setProperty('--text-scale', String(size / 100));
+    }
+    if (saved.language === 'fil') root.lang = 'fil';
+  } catch (e) {}
+})();`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-background">
+    // The start-up script sets the theme, contrast and size on <html> before React loads.
+    <html lang="en" className="bg-background" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: startupScript }} />
+      </head>
       <body className={`${nunito.variable} font-sans antialiased`}>
         <SettingsProvider>
           <SpeechProvider>

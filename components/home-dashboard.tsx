@@ -26,7 +26,7 @@ function LevelTile({ href, icon: Icon, tone, title, text, services }: {
 }) {
   return (
     <Link href={href} className={`${tone} group flex items-center gap-4 rounded-3xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-tone hover:shadow-md`}>
-      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-white">
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on">
         <Icon size={32} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
@@ -61,7 +61,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
           <p className="mb-4 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-extrabold tracking-wide">{t.heroLabel}</p>
           <h1 className="text-balance text-4xl font-black leading-tight sm:text-5xl">{t.hero}</h1>
           <p className="mt-3 text-xl font-bold text-white/95">{t.heroText}</p>
-          <form action="/services" method="get" className="mt-7 flex flex-wrap gap-2 rounded-2xl bg-white p-2 shadow-xl">
+          <form action="/services" method="get" className="mt-7 flex flex-wrap gap-2 rounded-2xl bg-card p-2 shadow-xl">
             <div className="relative min-w-0 flex-1 basis-56">
               <Search size={22} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <label htmlFor="home-search" className="sr-only">{t.search}</label>

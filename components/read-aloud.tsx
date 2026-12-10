@@ -8,7 +8,7 @@ import { useKlaroSpeech } from './speech-provider'
 
 // Each control has its own color as well as its own icon and words:
 // green to start, orange to pause, red to stop.
-const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-white shadow-sm transition hover:brightness-110 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none'
+const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on shadow-sm transition hover:brightness-110 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none'
 
 /**
  * Play, pause, resume and stop controls for a piece of text. Used by guides,

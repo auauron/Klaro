@@ -33,7 +33,7 @@ export function CommunicationBoard() {
   return (
     <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-white"><MessageCircle size={24} aria-hidden="true" /></span>
+        <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
           <h2 id="communicate-title" className="break-words text-2xl font-black">{t.express}</h2>
           <p className="text-muted-foreground">{t.expressText}</p>

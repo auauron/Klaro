@@ -47,7 +47,7 @@ function Card({ section, title, children, note }: { section: GuideSection; title
   return (
     <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6`}>
       <h2 id={`guide-${section}-title`} className="flex items-center gap-3 text-xl font-black">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-white"><Icon size={22} aria-hidden="true" /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={22} aria-hidden="true" /></span>
         {title}
       </h2>
       {note && <p className="mt-2 text-sm font-bold text-muted-foreground">{note}</p>}
@@ -63,7 +63,7 @@ function NumberedList({ items }: { items: string[] }) {
       {items.map((item, index) => (
         <li key={item} className="relative flex gap-4 pb-5 last:pb-0">
           {index < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.1rem] top-10 w-0.5 bg-tone-soft" />}
-          <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tone text-lg font-black text-white">{index + 1}</span>
+          <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tone text-lg font-black text-tone-on">{index + 1}</span>
           <span className="pt-1 text-lg leading-relaxed">{item}</span>
         </li>
       ))}
@@ -94,7 +94,7 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
                 <input type="checkbox" checked={checked} onChange={() => toggle(index)} className="mt-1 h-6 w-6 shrink-0 accent-[var(--tone)]" />
                 <span className="flex-1">{item}</span>
                 {checked && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tone px-2.5 py-0.5 text-sm font-black text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tone px-2.5 py-0.5 text-sm font-black text-tone-on">
                     <Check size={14} aria-hidden="true" /> {t.ready}
                   </span>
                 )}
@@ -149,7 +149,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
               >
                 <MessageCircle size={22} aria-hidden="true" className="shrink-0 text-tone" />
                 <span className="flex-1">{phrase}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-tone px-2 py-1 text-sm font-black text-white">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-tone px-2 py-1 text-sm font-black text-tone-on">
                   <Maximize2 size={14} aria-hidden="true" /> {t.showIt}
                 </span>
               </button>
