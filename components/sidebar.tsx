@@ -21,7 +21,7 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
       {tagline ? (
         <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.brand} ${t.home}`} width={1204} height={454} className="h-auto w-[220px] max-w-full" />
       ) : (
-        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-40 max-w-full" />
+        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-[128px] max-w-full sm:w-[160px]" />
       )}
     </Link>
   )

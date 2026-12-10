@@ -48,7 +48,7 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
 
   return (
     <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
-      <div className="flex flex-col items-start gap-3 @2xl:flex-row">
+      <div className="flex flex-col items-start gap-3 @2xs:flex-row">
         <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
           <Heading id="communicate-title" className="break-words text-2xl font-black @2xl:text-3xl">{t.express}</Heading>
@@ -59,7 +59,8 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
       {withPhrases.length > 0 && (
         <div className="mt-5">
           <p id="phrase-topic" className="text-sm font-black uppercase tracking-[.14em] text-muted-foreground">{t.topic}</p>
-          <div role="group" aria-labelledby="phrase-topic" className="mt-2 flex flex-wrap gap-2">
+          {/* One row you can swipe sideways on phones, so the five topics take one line, not five. The right edge fades to show there is more. */}
+          <div role="group" aria-labelledby="phrase-topic" className="-mx-4 mt-0.5 flex snap-x scroll-px-4 gap-2 overflow-x-auto py-1.5 pl-4 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] @lg:mx-0 @lg:mt-2 @lg:flex-wrap @lg:overflow-visible @lg:p-0 @lg:[mask-image:none] [&::-webkit-scrollbar]:hidden">
             {[{ slug: 'general', title: t.general }, ...withPhrases.map(service => ({ slug: service.slug, title: localize(service, language).title }))].map(item => {
               const selected = topic === item.slug
               const Icon = item.slug === 'general' ? Sparkles : iconFor(item.slug)
@@ -70,7 +71,7 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setTopic(item.slug)}
-                  className={`${tone} inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-extrabold transition ${selected ? 'border-tone bg-tone text-tone-on' : 'border-border bg-card hover:border-tone'}`}
+                  className={`${tone} inline-flex min-h-12 shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full border-2 px-4 font-extrabold transition ${selected ? 'border-tone bg-tone text-tone-on' : 'border-border bg-card hover:border-tone'}`}
                 >
                   <Icon size={18} aria-hidden="true" /> {item.title}
                 </button>
@@ -80,13 +81,13 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,10.5rem),1fr))] gap-2">
+      <div className="mt-4 grid grid-cols-1 gap-2 @xs:grid-cols-2 @lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
         {phraseSet.current.map((text, index) => {
           const Icon = topic === 'general' ? generalIcons[index] ?? MessageCircle : MessageCircle
           const tone = topic === 'general' ? phraseTones[index % phraseTones.length] : toneFor(topic)
           return (
-            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-3 py-3 text-center text-lg font-extrabold leading-snug transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-tone-soft text-tone"><Icon size={24} aria-hidden="true" /></span>
+            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-2 py-3 text-center font-extrabold leading-snug @lg:min-h-28 @lg:px-3 @lg:text-lg transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-tone-soft text-tone @lg:h-11 @lg:w-11"><Icon size={22} aria-hidden="true" /></span>
               {text}
             </button>
           )
