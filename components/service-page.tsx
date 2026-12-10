@@ -13,7 +13,8 @@ import { ChannelBadges } from './channel-badges'
 import { guideText, ServiceGuideDetails } from './service-details'
 import { ServiceAction } from './service-action'
 import { ShowMessage } from './show-message'
-import { iconFor, toneFor } from './service-icons'
+import { toneFor } from './service-icons'
+import { ServiceArt } from './service-art'
 
 /** One service guide as a full page, with the same structure for every service. */
 export function ServicePage({ service }: { service: Service }) {
@@ -24,7 +25,6 @@ export function ServicePage({ service }: { service: Service }) {
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
   const level = service.level === 'National' ? t.national : t.local
-  const Icon = iconFor(service.slug)
 
   // A question from this guide can be shown to staff in both languages.
   const askFromGuide = (phrase: string, index: number) => {
@@ -39,9 +39,9 @@ export function ServicePage({ service }: { service: Service }) {
       </Link>
 
       <header className={`${toneFor(service.slug)} mt-3 overflow-hidden rounded-3xl border border-border bg-card`}>
-        <div className="flex items-center gap-4 bg-tone-soft p-5 sm:p-7">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-white shadow-md sm:h-20 sm:w-20">
-            <Icon size={36} aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-5 bg-tone-soft p-5 sm:p-7">
+          <span className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md sm:h-32 sm:w-44">
+            <ServiceArt slug={service.slug} sizes="180px" priority className="h-full w-full" />
           </span>
           <div className="min-w-0">
             <span className="inline-block rounded-full bg-card px-3 py-1 text-sm font-extrabold text-tone">{level} {t.service}</span>

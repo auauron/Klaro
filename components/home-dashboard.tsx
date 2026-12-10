@@ -8,7 +8,8 @@ import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
 import { ServiceCard } from './service-card'
 import { CommunicationBoard } from './communication-board'
-import { iconFor, toneFor } from './service-icons'
+import { toneFor } from './service-icons'
+import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
 
 // The four services Klaro focuses on, shown first on the home page.
@@ -32,14 +33,11 @@ function LevelTile({ href, icon: Icon, tone, title, text, services }: {
         <span className="block text-xl font-black">{title}</span>
         <span className="block text-muted-foreground">{text}</span>
         <span aria-hidden="true" className="mt-2 flex gap-1.5">
-          {services.map(service => {
-            const ServiceIcon = iconFor(service.slug)
-            return (
-              <span key={service.slug} className={`${toneFor(service.slug)} flex h-8 w-8 items-center justify-center rounded-lg bg-tone-soft text-tone`}>
-                <ServiceIcon size={16} />
-              </span>
-            )
-          })}
+          {services.map(service => (
+            <span key={service.slug} className={`${toneFor(service.slug)} flex h-12 w-14 items-center justify-center rounded-lg bg-white p-1 ring-2 ring-[var(--tone-soft)]`}>
+              <ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" />
+            </span>
+          ))}
         </span>
       </span>
       <ArrowRight size={24} aria-hidden="true" className="shrink-0 text-tone transition group-hover:translate-x-1" />
@@ -73,17 +71,16 @@ export function HomeDashboard({ services }: { services: Service[] }) {
           </form>
         </div>
 
-        {/* Decoration: the four service icons floating in colored bubbles. */}
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[40%] md:block">
+        {/* Decoration: pictures of the four documents, scattered like cards on a table. */}
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[42%] md:block">
           <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[36px] border-white/10" />
           <div className="absolute -bottom-12 right-24 h-40 w-40 rounded-full bg-accent/90" />
           <div className="absolute -bottom-16 -right-8 h-44 w-44 rounded-full bg-destructive/80" />
           {featured.map((service, index) => {
-            const Icon = iconFor(service.slug)
-            const spots = ['left-[12%] top-[18%]', 'left-[48%] top-[10%]', 'left-[24%] top-[52%]', 'left-[58%] top-[42%]']
+            const spots = ['left-[4%] top-[12%] -rotate-6', 'left-[50%] top-[6%] rotate-6', 'left-[14%] top-[54%] rotate-3', 'left-[56%] top-[48%] -rotate-3']
             return (
-              <span key={service.slug} className={`${toneFor(service.slug)} absolute ${spots[index]} flex h-20 w-20 rotate-[-6deg] items-center justify-center rounded-3xl bg-tone-soft text-tone shadow-xl odd:rotate-6`}>
-                <Icon size={38} />
+              <span key={service.slug} className={`absolute ${spots[index]} flex h-28 w-36 items-center justify-center rounded-2xl bg-white p-2 shadow-xl lg:h-32 lg:w-40`}>
+                <ServiceArt slug={service.slug} sizes="160px" priority className="h-full w-full" />
               </span>
             )
           })}
