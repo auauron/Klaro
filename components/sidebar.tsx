@@ -21,7 +21,7 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
       {tagline ? (
         <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.brand} ${t.home}`} width={1204} height={454} className="h-auto w-[220px] max-w-full" />
       ) : (
-        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-40" />
+        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-40 max-w-full" />
       )}
     </Link>
   )
@@ -80,7 +80,7 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-tone text-tone-on' : 'bg-tone-soft text-tone'}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
-                <span className="min-w-0">{label}</span>
+                <span className="min-w-0 [overflow-wrap:normal]">{label}</span>
               </Link>
             </li>
           ))}

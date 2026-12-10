@@ -57,7 +57,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
       <section aria-labelledby="saved-title" className="tone-blue rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <h2 id="saved-title" className={heading}><span className={headingIcon}><BookmarkCheck size={22} aria-hidden="true" /></span> {t.savedServices}</h2>
         {savedServices.length ? (
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             {savedServices.map(service => (
               <li key={service.slug} className={`${toneFor(service.slug)} flex flex-wrap items-center gap-4 rounded-2xl bg-tone-soft p-4`}>
                 <span className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-1.5"><ServiceArt slug={service.slug} sizes="80px" className="h-full w-full" /></span>
@@ -90,7 +90,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
       {recentServices.length > 0 && (
         <section aria-labelledby="recent-title" className="tone-purple rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <h2 id="recent-title" className={heading}><span className={headingIcon}><History size={22} aria-hidden="true" /></span> {t.recentlyViewed}</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {recentServices.map(service => (
               <li key={service.slug} className={toneFor(service.slug)}>
                 <Link href={`/services/${service.slug}`} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-3 transition hover:border-tone">

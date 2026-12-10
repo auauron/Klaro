@@ -65,7 +65,7 @@ export function VerificationPanel({ service, language }: { service: Service; lan
       <div className="mt-3"><StatusTag status={status} language={language} /></div>
       <p className="mt-2 text-lg leading-relaxed">{explanation}</p>
 
-      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-2xl bg-muted p-4">
           <dt className="text-sm font-black uppercase tracking-wide text-muted-foreground">{t.responsibleOffice}</dt>
           <dd className="mt-1 text-lg font-bold">{service.office}</dd>

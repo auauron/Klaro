@@ -34,7 +34,7 @@ export function ShowMessage({ message, translation, language, onClose }: {
         onKeyDown={onKeyDown}
         className="fixed inset-0 z-40 flex flex-col bg-card p-4 text-card-foreground sm:p-8"
       >
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <ReadAloud text={message} />
           <button
             ref={closeRef}

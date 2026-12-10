@@ -4,7 +4,9 @@
   <img src="public/klaro-text-with-tagline.png" alt="KlaroPH: Your Service Beyond Words." width="360">
 </p>
 
-<p align="center"><b>Your Service Beyond Words.</b></p>
+<p align="center"><b>Serbisyo Publiko, Pina-simple para sa'yo.</b></p>
+
+<p align="center">KlaroPH is an accessibility-first government service application designed to help Filipinos understand and navigate national and local government services through simplified instructions, visual guides, and alternative communication tools. It features personalized service checklists, document tracking, text-to-speech, customizable display settings, and color accessibility filters to make government services more understandable, inclusive, and accessible to every Filipino. </p>
 
 <p align="center">
   <a href="#screenshots">Screenshots</a> ·

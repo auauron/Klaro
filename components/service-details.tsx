@@ -79,11 +79,11 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
     <fieldset>
       <legend className="sr-only">{t.prepare}</legend>
       <p className="text-muted-foreground">{hint}</p>
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <div aria-hidden="true" className="h-3 flex-1 overflow-hidden rounded-full bg-tone-soft">
           <div className="h-full rounded-full bg-tone transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
         </div>
-        <p aria-live="polite" className="shrink-0 font-black text-tone">{t.readyCount(done, items.length)}</p>
+        <p aria-live="polite" className="font-black text-tone">{t.readyCount(done, items.length)}</p>
       </div>
       <ul className="mt-4 flex flex-col gap-2">
         {items.map((item, index) => {
@@ -92,7 +92,7 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
             <li key={item}>
               <label className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 text-lg leading-relaxed transition ${checked ? 'border-tone bg-tone-soft' : 'border-border hover:border-tone'}`}>
                 <input type="checkbox" checked={checked} onChange={() => toggle(index)} className="mt-1 h-6 w-6 shrink-0 accent-[var(--tone)]" />
-                <span className="flex-1">{item}</span>
+                <span className="min-w-0 flex-1">{item}</span>
                 {checked && (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tone px-2.5 py-0.5 text-sm font-black text-tone-on">
                     <Check size={14} aria-hidden="true" /> {t.ready}
@@ -154,16 +154,16 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 
       {has('ask') && (
         <Card section="ask" title={t.askStaff} note={t.askStaffHint}>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {service.phrases!.map((phrase, index) => (
               <button
                 key={phrase}
                 type="button"
                 onClick={() => onAsk(phrase, index)}
-                className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone"
+                className="flex min-h-14 flex-wrap items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone"
               >
                 <MessageCircle size={22} aria-hidden="true" className="shrink-0 text-tone" />
-                <span className="flex-1">{phrase}</span>
+                <span className="min-w-0 flex-1">{phrase}</span>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-tone px-2 py-1 text-sm font-black text-tone-on">
                   <Maximize2 size={14} aria-hidden="true" /> {t.showIt}
                 </span>

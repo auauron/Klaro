@@ -29,13 +29,13 @@ export function ProgressTracker({ slug, sections, language }: { slug: string; se
         {t.yourProgress}
       </h2>
       <p className="mt-2 text-sm font-bold text-muted-foreground">{t.progressNote}</p>
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <div aria-hidden="true" className="h-3 flex-1 overflow-hidden rounded-full bg-tone-soft">
           <div className="h-full rounded-full bg-tone transition-all" style={{ width: `${(done.length / PROGRESS_STEPS) * 100}%` }} />
         </div>
-        <p aria-live="polite" className="shrink-0 font-black text-tone">{t.progressCount(done.length, PROGRESS_STEPS)}</p>
+        <p aria-live="polite" className="font-black text-tone">{t.progressCount(done.length, PROGRESS_STEPS)}</p>
       </div>
-      <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+      <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {t.progressSteps.map((label, index) => {
           const checked = done.includes(index)
           return (
@@ -45,10 +45,10 @@ export function ProgressTracker({ slug, sections, language }: { slug: string; se
                 <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${checked ? 'bg-tone text-tone-on' : 'bg-tone-soft text-tone'}`}>
                   {checked ? <Check size={16} /> : index + 1}
                 </span>
-                <span className="flex-1">{label}</span>
+                <span className="min-w-0 flex-1">{label}</span>
               </label>
               {targets[index] && (
-                <a href={targets[index]} className="ml-[4.25rem] inline-flex min-h-11 w-fit items-center gap-1 text-sm font-extrabold text-primary underline underline-offset-4">
+                <a href={targets[index]} className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-extrabold text-primary underline underline-offset-4">
                   {t.goToSection} <ArrowDown size={14} aria-hidden="true" />
                 </a>
               )}

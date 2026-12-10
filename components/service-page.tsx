@@ -65,9 +65,9 @@ export function ServicePage({ service }: { service: Service }) {
         <ArrowLeft size={18} aria-hidden="true" /> {t.backToServices}
       </Link>
 
-      <header className={`${toneFor(service.slug)} overflow-hidden rounded-3xl border border-border bg-card shadow-sm`}>
-        <div className="flex flex-wrap items-center gap-5 bg-tone-soft p-5 sm:p-7">
-          <span className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md sm:h-32 sm:w-44">
+      <header className={`${toneFor(service.slug)} rounded-3xl border border-border bg-card shadow-sm`}>
+        <div className="flex flex-wrap items-center gap-5 rounded-t-3xl bg-tone-soft p-5 sm:p-7">
+          <span className="flex h-28 w-36 max-w-full shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md sm:h-32 sm:w-44">
             <ServiceArt slug={service.slug} sizes="180px" priority className="h-full w-full" />
           </span>
           <div className="min-w-0 flex-1">

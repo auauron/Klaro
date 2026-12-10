@@ -59,7 +59,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
     <div className="flex flex-col gap-10">
       <section className="relative overflow-hidden rounded-[2rem] px-6 py-9 text-white [background:var(--hero)] sm:px-10 sm:py-12">
         <div className="relative z-10 max-w-xl">
-          <p className="mb-4 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-extrabold tracking-wide">{t.heroLabel}</p>
+          <p className="mb-4 inline-flex max-w-full rounded-full bg-white/15 px-3 py-1 text-left text-sm font-extrabold leading-snug tracking-wide [overflow-wrap:normal] [hyphens:none]">{t.heroLabel}</p>
           <h1 className="text-balance text-4xl font-black leading-tight sm:text-5xl">{t.hero}</h1>
           <p className="mt-3 text-xl font-bold text-white/95">{t.heroText}</p>
           <form action="/services" method="get" className="mt-7 flex flex-wrap gap-2 rounded-2xl bg-card p-2 shadow-xl">
@@ -109,7 +109,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
 
       <section aria-labelledby="browse-title">
         <h2 id="browse-title" className="text-2xl font-black sm:text-3xl">{t.browse}</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <LevelTile href="/services/national" icon={Landmark} tone="tone-purple" title={t.nationalServices} text={t.nationalText} services={localized.filter(service => service.level === 'National')} />
           <LevelTile href="/services/local" icon={Building2} tone="tone-orange" title={t.localServices} text={t.localText} services={localized.filter(service => service.level === 'Local')} />
         </div>

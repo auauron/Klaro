@@ -93,7 +93,7 @@ export function CommunicationBoard({ services = [] }: { services?: Service[] }) 
       </div>
 
       <label htmlFor="message" className="mt-5 block font-extrabold">{t.message}</label>
-      <textarea id="message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={t.placeholder} className="mt-2 w-full resize-y rounded-xl border border-border bg-card p-3 text-lg leading-relaxed text-foreground placeholder:text-muted-foreground" />
+      <textarea id="message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={t.placeholder} className="mt-2 w-full resize-y field-sizing-content min-h-28 rounded-xl border border-border bg-card p-3 text-lg leading-relaxed text-foreground placeholder:text-muted-foreground" />
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="tone-blue inline-flex min-h-12 items-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground">
           <Maximize2 size={18} aria-hidden="true" /> {t.show}

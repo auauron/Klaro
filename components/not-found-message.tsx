@@ -21,7 +21,7 @@ export function NotFoundMessage() {
         <h1 className="text-3xl font-black sm:text-4xl">{t.notFoundTitle}</h1>
       </div>
       <p className="mt-4 text-lg leading-relaxed">{t.notFoundText}</p>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {links.map(({ href, label, icon: Icon, tone }) => (
           <li key={href} className={tone}>
             <Link href={href} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-4 font-extrabold transition hover:border-tone">
