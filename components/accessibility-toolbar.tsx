@@ -3,21 +3,17 @@
 import { useState } from 'react'
 import { Accessibility, ChevronDown, Contrast, Languages, Type, ZoomIn } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
-import { textSizes, type ContrastMode, type Settings } from './hooks'
+import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
-
-type Props = Settings & {
-  update: (change: Partial<Settings>) => void
-  magnifier: boolean
-  setMagnifier: (active: boolean) => void
-}
+import { ContrastSelect } from './contrast-select'
 
 const labelClass = 'flex items-center gap-1 text-sm font-extrabold text-muted-foreground'
 const selectClass = 'min-h-12 rounded-lg border border-border bg-card px-3 text-base font-bold text-foreground'
 
-export function AccessibilityToolbar({ language, contrast, textSize, update, magnifier, setMagnifier }: Props) {
+/** Quick display controls under the header. The full set is in the accessibility menu. */
+export function AccessibilityToolbar() {
+  const { language, contrast, textSize, update, reset, magnifier, setMagnifier } = useKlaroSettings()
   const t = copy[language]
-  const { reset } = useKlaroSettings()
   // On small screens the options fold away behind one button, so the page content comes first.
   const [open, setOpen] = useState(false)
 
@@ -43,7 +39,7 @@ export function AccessibilityToolbar({ language, contrast, textSize, update, mag
           {/* Language stays visible on phones because many people need it first. */}
           <label className="sm:hidden">
             <span className="sr-only">{t.language}</span>
-            <select className={selectClass} value={language} onChange={e => update({ language: e.target.value as Language })}>
+            <select className={selectClass} value={language} onChange={event => update({ language: event.target.value as Language })}>
               <option value="en">English</option>
               <option value="fil">Filipino</option>
             </select>
@@ -53,22 +49,18 @@ export function AccessibilityToolbar({ language, contrast, textSize, update, mag
         <div id="display-options" className={`${open ? 'flex' : 'hidden'} w-full flex-wrap items-end gap-3 sm:flex sm:w-auto sm:gap-4`}>
           <label className="hidden flex-col gap-1 sm:flex">
             <span className={labelClass}><Languages size={16} aria-hidden="true" />{t.language}</span>
-            <select className={selectClass} value={language} onChange={e => update({ language: e.target.value as Language })}>
+            <select className={selectClass} value={language} onChange={event => update({ language: event.target.value as Language })}>
               <option value="en">English</option>
               <option value="fil">Filipino</option>
             </select>
           </label>
           <label className="flex flex-col gap-1">
             <span className={labelClass}><Contrast size={16} aria-hidden="true" />{t.contrast}</span>
-            <select className={selectClass} value={contrast} onChange={e => update({ contrast: e.target.value as ContrastMode })}>
-              <option value="standard">{t.standard}</option>
-              <option value="soft">{t.soft}</option>
-              <option value="high">{t.high}</option>
-            </select>
+            <ContrastSelect value={contrast} onChange={value => update({ contrast: value })} className={selectClass} />
           </label>
           <label className="flex flex-col gap-1">
             <span className={labelClass}><Type size={16} aria-hidden="true" />{t.textSize}</span>
-            <select className={selectClass} value={textSize} onChange={e => update({ textSize: Number(e.target.value) })}>
+            <select className={selectClass} value={textSize} onChange={event => update({ textSize: Number(event.target.value) })}>
               {textSizes.map(value => <option value={value} key={value}>{value}%</option>)}
             </select>
           </label>

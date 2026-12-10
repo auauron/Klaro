@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Square, Volume2 } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
-import { useSpeech } from './hooks'
+import { useKlaroSpeech } from './speech-provider'
+import { ReadAloud } from './read-aloud'
 import { useKlaroSettings } from './settings-provider'
 import { ChannelBadges } from './channel-badges'
 import { guideText, ServiceGuideDetails } from './service-details'
@@ -18,7 +19,7 @@ export function ServicePage({ service }: { service: Service }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
   const localized = useMemo(() => localize(service, language), [service, language])
-  const speech = useSpeech(language)
+  const speech = useKlaroSpeech()
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
   const level = service.level === 'National' ? t.national : t.local
@@ -43,16 +44,7 @@ export function ServicePage({ service }: { service: Service }) {
         <ChannelBadges channels={service.channels} language={language} className="mt-4" />
         <p className="mt-4 text-lg leading-relaxed">{localized.description}</p>
 
-        {speech.supported && (
-          <button
-            type="button"
-            onClick={() => speech.speaking ? speech.stop() : speech.speak(guideText(localized, language))}
-            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl border border-primary px-4 font-extrabold text-primary"
-          >
-            {speech.speaking ? <Square size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-            {speech.speaking ? t.stop : t.readGuide}
-          </button>
-        )}
+        <ReadAloud text={guideText(localized, language)} label={t.readGuide} className="mt-4" />
         {speech.supported && !speech.hasVoice && language === 'fil' && <p className="mt-2 text-sm text-muted-foreground">{t.noVoice}</p>}
 
         <ServiceAction service={localized} language={language} className="mt-5" />

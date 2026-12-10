@@ -3,10 +3,11 @@
 import { useState } from 'react'
 import {
   Accessibility, CircleHelp, ClipboardList, Coins, Ear, FileText, HeartHandshake, MapPin,
-  Maximize2, MessageCircle, MessageSquareText, Square, Volume2,
+  Maximize2, MessageCircle, MessageSquareText,
 } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
-import { useSpeech } from './hooks'
+import { useKlaroSpeech } from './speech-provider'
+import { ReadAloud } from './read-aloud'
 import { useKlaroSettings } from './settings-provider'
 import { ShowMessage } from './show-message'
 
@@ -19,7 +20,7 @@ const phraseIcons = [FileText, CircleHelp, ClipboardList, HeartHandshake, Messag
 export function CommunicationBoard() {
   const { language } = useKlaroSettings()
   const t = copy[language]
-  const speech = useSpeech(language)
+  const speech = useKlaroSpeech()
   const [message, setMessage] = useState('')
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
 
@@ -54,12 +55,7 @@ export function CommunicationBoard() {
         <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 font-extrabold text-primary-foreground disabled:bg-muted disabled:text-muted-foreground">
           <Maximize2 size={18} aria-hidden="true" /> {t.show}
         </button>
-        {speech.supported && (
-          <button type="button" onClick={() => speech.speaking ? speech.stop() : speech.speak(message)} disabled={!message.trim() && !speech.speaking} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-primary px-4 font-extrabold text-primary disabled:border-border disabled:text-muted-foreground">
-            {speech.speaking ? <Square size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-            {speech.speaking ? t.stop : t.speak}
-          </button>
-        )}
+        {speech.supported && <ReadAloud text={message} />}
         <button type="button" onClick={() => setMessage('')} disabled={!message} className="min-h-12 rounded-xl border border-border px-4 font-extrabold disabled:text-muted-foreground">{t.clear}</button>
       </div>
       <p className="mt-2 text-muted-foreground">{t.showHint}</p>

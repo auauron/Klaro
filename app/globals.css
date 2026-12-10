@@ -30,7 +30,7 @@
   --ui-accent-foreground: #142a4a;
   --ui-destructive: #d83c42;
 }
-[data-contrast='soft'] {
+[data-contrast='low'] {
   --ui-background: #e8edf1;
   --ui-foreground: #24394c;
   --ui-primary: #315c87;
@@ -58,6 +58,17 @@
   --ui-accent-foreground: #000000;
   --ui-destructive: #a71919;
 }
+/* Color-blind simulations and grayscale, applied to the page content. The
+   magnifier preview lives outside the filtered wrapper, so it gets the same
+   filter applied to its copy. */
+[data-contrast='protanopia'] [data-page-content] { filter: url(#klaro-protanopia); }
+[data-contrast='deuteranopia'] [data-page-content] { filter: url(#klaro-deuteranopia); }
+[data-contrast='tritanopia'] [data-page-content] { filter: url(#klaro-tritanopia); }
+[data-contrast='grayscale'] [data-page-content] { filter: grayscale(1); }
+[data-contrast='protanopia'] [data-magnifier-lens] [data-magnifier-source] { filter: url(#klaro-protanopia); }
+[data-contrast='deuteranopia'] [data-magnifier-lens] [data-magnifier-source] { filter: url(#klaro-deuteranopia); }
+[data-contrast='tritanopia'] [data-magnifier-lens] [data-magnifier-source] { filter: url(#klaro-tritanopia); }
+[data-contrast='grayscale'] [data-magnifier-lens] [data-magnifier-source] { filter: grayscale(1); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ui-background); color: var(--ui-foreground); }
 button, input, textarea, select { font: inherit; }

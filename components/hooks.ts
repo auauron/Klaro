@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useState, type KeyboardEvent, type RefObject } from 'react'
 import type { Language } from './klaro-copy'
 
-export type ContrastMode = 'standard' | 'soft' | 'high'
-export const textSizes = [100, 125, 150, 175, 200] as const
-export type Settings = { language: Language; contrast: ContrastMode; textSize: number }
+export const contrastModes = ['standard', 'high', 'low', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'] as const
+export type ContrastMode = (typeof contrastModes)[number]
+export const textSizes = [100, 125, 150, 170, 200] as const
+export type Settings = { language: Language; contrast: ContrastMode; textSize: number; selectToSpeech: boolean }
 
-const defaults: Settings = { language: 'en', contrast: 'standard', textSize: 100 }
+const defaults: Settings = { language: 'en', contrast: 'standard', textSize: 100, selectToSpeech: false }
 const SETTINGS_KEY = 'klaro-settings'
 
 /** Display settings that are remembered on this device between visits. */
@@ -17,14 +18,18 @@ export function useSettings() {
 
   // Load once in the browser. The server always renders the defaults.
   useEffect(() => {
-    let saved: Partial<Settings> = {}
+    let saved: { language?: string; contrast?: string; textSize?: number; selectToSpeech?: boolean } = {}
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') } catch {}
     const prefersHigh = window.matchMedia?.('(prefers-contrast: more)').matches
     const prefersFil = navigator.language?.toLowerCase().startsWith('fil') || navigator.language?.toLowerCase().startsWith('tl')
+    // Migrate older saved settings: 'soft' became 'low', and 175% became 170%.
+    const contrast = saved.contrast === 'soft' ? 'low' : saved.contrast
+    const textSize = saved.textSize === 175 ? 170 : saved.textSize
     setSettings({
       language: saved.language === 'fil' || saved.language === 'en' ? saved.language : prefersFil ? 'fil' : 'en',
-      contrast: saved.contrast === 'soft' || saved.contrast === 'high' || saved.contrast === 'standard' ? saved.contrast : prefersHigh ? 'high' : 'standard',
-      textSize: textSizes.includes(saved.textSize as (typeof textSizes)[number]) ? saved.textSize! : 100,
+      contrast: contrastModes.includes(contrast as ContrastMode) ? contrast as ContrastMode : prefersHigh ? 'high' : 'standard',
+      textSize: textSizes.includes(textSize as (typeof textSizes)[number]) ? textSize! : 100,
+      selectToSpeech: saved.selectToSpeech === true,
     })
     setLoaded(true)
   }, [])
@@ -44,47 +49,6 @@ export function useSettings() {
 
   const update = useCallback((change: Partial<Settings>) => setSettings(current => ({ ...current, ...change })), [])
   return { ...settings, update }
-}
-
-/** Read text aloud with the browser's built-in voices, where available. */
-export function useSpeech(language: Language) {
-  const [supported, setSupported] = useState(true)
-  const [speaking, setSpeaking] = useState(false)
-  const [hasVoice, setHasVoice] = useState(true)
-
-  useEffect(() => {
-    if (!('speechSynthesis' in window)) { setSupported(false); return }
-    const check = () => {
-      const voices = window.speechSynthesis.getVoices()
-      if (!voices.length) return
-      const prefixes = language === 'fil' ? ['fil', 'tl'] : ['en']
-      setHasVoice(voices.some(voice => prefixes.some(prefix => voice.lang.toLowerCase().startsWith(prefix))))
-    }
-    check()
-    window.speechSynthesis.addEventListener('voiceschanged', check)
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', check)
-  }, [language])
-
-  useEffect(() => () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel() }, [])
-
-  const speak = useCallback((text: string) => {
-    if (!('speechSynthesis' in window) || !text.trim()) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = language === 'fil' ? 'fil-PH' : 'en-PH'
-    utterance.rate = 0.9
-    utterance.onend = () => setSpeaking(false)
-    utterance.onerror = () => setSpeaking(false)
-    setSpeaking(true)
-    window.speechSynthesis.speak(utterance)
-  }, [language])
-
-  const stop = useCallback(() => {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
-    setSpeaking(false)
-  }, [])
-
-  return { supported, speaking, hasVoice, speak, stop }
 }
 
 /**

@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSettings, type Settings } from './hooks'
 
 type SettingsContextValue = Settings & {
@@ -18,7 +18,7 @@ const SettingsContext = createContext<SettingsContextValue | null>(null)
  * on this device (see useSettings).
  */
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const { language, contrast, textSize, update } = useSettings()
+  const { language, contrast, textSize, selectToSpeech, update } = useSettings()
   const [magnifier, setMagnifier] = useState(false)
 
   // The contrast theme is applied to the whole document, on every page.
@@ -27,15 +27,16 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [contrast])
 
   const reset = useCallback(() => {
-    update({ language: 'en', contrast: 'standard', textSize: 100 })
+    update({ language: 'en', contrast: 'standard', textSize: 100, selectToSpeech: false })
     setMagnifier(false)
   }, [update])
 
-  return (
-    <SettingsContext.Provider value={{ language, contrast, textSize, update, reset, magnifier, setMagnifier }}>
-      {children}
-    </SettingsContext.Provider>
+  const value = useMemo(
+    () => ({ language, contrast, textSize, selectToSpeech, update, reset, magnifier, setMagnifier }),
+    [language, contrast, textSize, selectToSpeech, update, reset, magnifier],
   )
+
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }
 
 export function useKlaroSettings() {

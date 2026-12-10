@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Nunito } from 'next/font/google'
 import './globals.css'
 import { SettingsProvider } from '@/components/settings-provider'
+import { SpeechProvider } from '@/components/speech-provider'
 import { AppShell } from '@/components/app-shell'
 
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="bg-background">
       <body className={`${nunito.variable} font-sans antialiased`}>
         <SettingsProvider>
-          <AppShell>{children}</AppShell>
+          <SpeechProvider>
+            <AppShell>{children}</AppShell>
+          </SpeechProvider>
         </SettingsProvider>
       </body>
     </html>
