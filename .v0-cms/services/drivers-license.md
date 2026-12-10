@@ -58,6 +58,11 @@ filipino:
     - Hawakan ang Student Permit nang hindi bababa sa isang buwan, pagkatapos ay kumpletuhin ang Practical Driving Course sa driving school na akreditado ng LTO.
     - Ipasa ang automated theoretical examination at ang practical examination.
     - Mag-apply ng Non-Professional Driver's License gamit ang iyong Student Permit, APL form at medical certificate.
+  prices:
+    - label: "Student Permit"
+      amount: "₱250"
+    - label: "Bagong Driver's License"
+      amount: "₱685"
   fees: 'Nakalista sa e-learning manual ng LTO ang ₱250 para sa Student Permit (₱100 application fee + ₱150 permit fee) at ₱685 para sa bagong Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). Kung magkaiba ang halaga, ang LTO Citizen''s Charter ang masusunod. Kumpirmahin ang kasalukuyang bayarin sa LTO bago magbayad.'
 scope: Student permit and first non-professional driver's license
 checked: '2026-12-10'
@@ -89,6 +94,11 @@ steps:
   - Hold the Student Permit for at least one month, then complete the Practical Driving Course at an LTO-accredited driving school.
   - Pass the automated theoretical examination and the practical examination.
   - Apply for the Non-Professional Driver's License with your Student Permit, APL form and medical certificate.
+prices:
+  - label: "Student Permit"
+    amount: "₱250"
+  - label: "New Driver's License"
+    amount: "₱685"
 fees: 'LTO''s e-learning manual lists ₱250 for a Student Permit (₱100 application fee + ₱150 permit fee) and ₱685 for a new Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). If amounts differ, the LTO Citizen''s Charter prevails. Confirm the current fees with the LTO before paying.'
 original: 'A new DL is valid for five (5) years reckoned from the date of birth of the licensee, unless sooner revoked or suspended.'
 sources:

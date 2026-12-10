@@ -44,6 +44,13 @@ filipino:
     - Pumili ng walk-in application sa Census Serbilis Center o online service na nakalista sa pahina ng PSA.
     - Para sa walk-in application, mag-book muna ng appointment sa PSA appointment system bago pumunta.
     - Ihanda ang hinihinging impormasyon tungkol sa kapanganakan at sa humihiling at sundin ang mga tagubilin ng napiling paraan.
+  prices:
+    - label: "Bawat kopya sa PSA outlet"
+      amount: "₱155"
+    - label: "Online na may delivery (PSA Serbilis)"
+      amount: "₱330"
+    - label: "Online na may delivery (PSAHelpline)"
+      amount: "₱365"
   fees: 'Ayon sa Citizen''s Charter ng PSA, ₱155 bawat kopya (₱125 processing fee at ₱30 documentary stamp tax). Mas mahal kung online na may delivery sa bahay: ₱330 bawat kopya sa PSA Serbilis at ₱365 sa PSAHelpline. Kumpirmahin ang kasalukuyang halaga bago magbayad.'
 scope: Birth certificate requests
 checked: '2026-12-08'
@@ -68,6 +75,13 @@ steps:
   - Choose a walk-in application at a Census Serbilis Center or an online service listed on the PSA page.
   - For a walk-in application, book an appointment through the PSA appointment system before visiting.
   - Prepare the requested birth and requester information and follow the instructions for your chosen channel.
+prices:
+  - label: "Per copy at a PSA outlet"
+    amount: "₱155"
+  - label: "Online with delivery (PSA Serbilis)"
+    amount: "₱330"
+  - label: "Online with delivery (PSAHelpline)"
+    amount: "₱365"
 fees: 'PSA''s Citizen''s Charter lists ₱155 per copy (₱125 processing fee and ₱30 documentary stamp tax). Ordering online with home delivery costs more: ₱330 per copy through PSA Serbilis and ₱365 through PSAHelpline. Confirm the current amount before paying.'
 original: 'Appointment is Required for Walk-In Please Visit https://appointment.psa.gov.ph/'
 sources:

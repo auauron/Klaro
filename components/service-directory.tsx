@@ -1,16 +1,12 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Building2, Landmark, LayoutGrid, Search, ShieldCheck } from 'lucide-react'
+import { Building2, Landmark, LayoutGrid, Search } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
-import { channels } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
-import { channelIcons } from './channel-badges'
 import { ServiceCard } from './service-card'
 import { useKlaroSettings } from './settings-provider'
-
-const channelTones = ['tone-blue', 'tone-teal', 'tone-purple', 'tone-orange']
 
 /**
  * The service directory: search plus large visual cards. Used for all services
@@ -89,28 +85,6 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
           ))}
         </ul>
         {filtered.length === 0 && <p className="mt-4 rounded-2xl bg-card p-6 text-center text-muted-foreground">{t.noResults}</p>}
-      </section>
-
-      <section aria-label={t.howTo} className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-3xl border border-border bg-card p-5">
-          <h2 className="text-lg font-black">{t.howTo}</h2>
-          <ul className="mt-3 grid gap-2">
-            {channels.map((channel, index) => {
-              const Icon = channelIcons[channel]
-              return (
-                <li key={channel} className={`${channelTones[index % channelTones.length]} flex items-center gap-3 font-bold`}>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tone-soft text-tone"><Icon size={18} aria-hidden="true" /></span>
-                  {t.channelLabels[channel]}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-        <div className="tone-green rounded-3xl border border-border bg-tone-soft p-5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-tone text-white"><ShieldCheck size={24} aria-hidden="true" /></span>
-          <h2 className="mt-3 text-lg font-black">{t.original}</h2>
-          <p className="mt-1 text-foreground">{t.originalText}</p>
-        </div>
       </section>
     </div>
   )

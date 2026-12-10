@@ -18,6 +18,9 @@ const translatable = {
   requirements: z.array(z.string()).optional(),
   steps: z.array(z.string()).optional(),
   fees: z.string().optional(),
+  // The main amounts from the fees text, shown as large price tags. Only
+  // amounts the official source states; the fees text stays the full answer.
+  prices: z.array(z.object({ label: z.string(), amount: z.string() })).optional(),
   // A short plain-language version, written from the official details and checked by a person.
   simple: z.array(z.string()).optional(),
   // Questions a citizen can show to staff for this service.
