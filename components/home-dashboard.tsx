@@ -112,7 +112,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
         </div>
       </section>
 
-      <CommunicationBoard />
+      <CommunicationBoard services={services} />
     </div>
   )
 }

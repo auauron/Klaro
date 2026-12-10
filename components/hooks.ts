@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import type { Language } from './klaro-copy'
 
 export const contrastModes = ['standard', 'high', 'low', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'] as const
@@ -84,6 +84,21 @@ export function useDialog(onClose: () => void, initialFocus: RefObject<HTMLEleme
       if (opener?.isConnected) opener.focus()
     }
   }, [initialFocus])
+
+  // Escape still closes the dialog if focus has ended up outside it (for
+  // example on the page body after a button inside it disappeared).
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      const active = document.activeElement
+      if (active && active !== document.body && active.closest('[role="dialog"]')) return
+      closeRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
 
   return useCallback((event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') { event.stopPropagation(); onClose(); return }

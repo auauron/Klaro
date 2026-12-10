@@ -127,7 +127,9 @@ const en = {
   filipinoVoice: 'Filipino voice',
   available: 'Available',
   notAvailable: 'Not on this browser',
-  phrases: ['I need a document', 'I have a question', 'Please write it down', 'I need assistance', 'Please speak slowly', 'I need accessibility support', 'I am Deaf or hard of hearing', 'I cannot speak, but I can read', 'How much does it cost?', 'Where do I go next?'],
+  phrases: ['I need a document', 'I have a question', 'Please write it down', 'I need assistance', 'Please speak slowly', 'I need accessibility support', 'I am Deaf or hard of hearing', 'I cannot speak, but I can read', 'How much does it cost?', 'Where do I go next?', 'I do not understand.', 'Can you explain that again?'],
+  topic: 'Choose a topic',
+  general: 'General',
   closeShow: 'Close full screen message',
   inOther: 'In English',
 
@@ -335,7 +337,9 @@ const fil: Copy = {
   filipinoVoice: 'Filipino na boses',
   available: 'Mayroon',
   notAvailable: 'Wala sa browser na ito',
-  phrases: ['Kailangan ko ng dokumento', 'May tanong ako', 'Pakisulat po ito', 'Kailangan ko ng tulong', 'Pakibagalan po ang pagsasalita', 'Kailangan ko ng tulong sa accessibility', 'Bingi ako o mahina ang pandinig', 'Hindi ako makapagsalita, pero nakakabasa ako', 'Magkano po ang bayad?', 'Saan po ako susunod na pupunta?'],
+  phrases: ['Kailangan ko ng dokumento', 'May tanong ako', 'Pakisulat po ito', 'Kailangan ko ng tulong', 'Pakibagalan po ang pagsasalita', 'Kailangan ko ng tulong sa accessibility', 'Bingi ako o mahina ang pandinig', 'Hindi ako makapagsalita, pero nakakabasa ako', 'Magkano po ang bayad?', 'Saan po ako susunod na pupunta?', 'Hindi ko po maintindihan.', 'Maaari po bang ipaliwanag ulit?'],
+  topic: 'Pumili ng paksa',
+  general: 'Pangkalahatan',
   closeShow: 'Isara ang mensahe sa buong screen',
   inOther: 'Sa Filipino',
 
