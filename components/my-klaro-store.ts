@@ -17,14 +17,29 @@ export type MyKlaroData = {
   recent: string[]
   /** Per guide, the preparation steps ticked (by number). */
   progress: Record<string, number[]>
+  /** Notes the person chose to keep, newest first (at most MAX_NOTES). */
+  notes: SavedNote[]
 }
+
+export type SavedNote = {
+  id: string
+  title: string
+  text: string
+  /** The guide the note was written on, if any. */
+  service?: string
+  /** When it was saved (ISO date and time). */
+  created: string
+}
+
+/** How many notes My KlaroPH keeps. */
+export const MAX_NOTES = 5
 
 /** How many preparation steps each guide's progress tracker has. */
 export const PROGRESS_STEPS = 4
 const MAX_RECENT = 4
 
 const KEY = 'klaro-my'
-const empty: MyKlaroData = { documents: {}, saved: [], recent: [], progress: {} }
+const empty: MyKlaroData = { documents: {}, saved: [], recent: [], progress: {}, notes: [] }
 const listeners = new Set<() => void>()
 let cache: MyKlaroData | null = null
 
@@ -49,7 +64,10 @@ function read(): MyKlaroData {
       if (Array.isArray(steps)) progress[slug] = steps.filter(step => Number.isInteger(step) && step >= 0 && step < PROGRESS_STEPS)
     }
   }
-  cache = { documents, saved, recent, progress }
+  const notes: SavedNote[] = Array.isArray(value.notes)
+    ? value.notes.filter((note): note is SavedNote => Boolean(note) && typeof note.id === 'string' && typeof note.title === 'string' && typeof note.text === 'string' && typeof note.created === 'string' && !Number.isNaN(Date.parse(note.created))).slice(0, MAX_NOTES)
+    : []
+  cache = { documents, saved, recent, progress, notes }
   return cache
 }
 
@@ -99,14 +117,28 @@ export function useMyKlaro() {
     write({ ...current, progress: { ...current.progress, [slug]: next } })
   }, [])
 
+  /** Keeps a note. Returns false when MAX_NOTES are already saved. */
+  const addNote = useCallback((note: { title: string; text: string; service?: string }) => {
+    const current = read()
+    if (current.notes.length >= MAX_NOTES) return false
+    const saved: SavedNote = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, title: note.title.trim(), text: note.text.trim(), service: note.service, created: new Date().toISOString() }
+    write({ ...current, notes: [saved, ...current.notes] })
+    return true
+  }, [])
+
+  const deleteNote = useCallback((id: string) => {
+    const current = read()
+    write({ ...current, notes: current.notes.filter(note => note.id !== id) })
+  }, [])
+
   /** Clears My KlaroPH and the ticks on every guide's "What to prepare" list. */
   const clearAll = useCallback(() => {
     try {
       Object.keys(localStorage).filter(key => key.startsWith('klaro-checklist-') || key.startsWith('klaro-notes-')).forEach(key => localStorage.removeItem(key))
       localStorage.removeItem(KEY)
     } catch {}
-    write({ documents: {}, saved: [], recent: [], progress: {} })
+    write({ documents: {}, saved: [], recent: [], progress: {}, notes: [] })
   }, [])
 
-  return { ...data, setDocument, toggleSaved, markViewed, toggleStep, clearAll }
+  return { ...data, setDocument, toggleSaved, markViewed, toggleStep, addNote, deleteNote, clearAll }
 }

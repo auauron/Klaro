@@ -10,6 +10,7 @@ import { useKlaroSettings } from './settings-provider'
 import { PROGRESS_STEPS, useMyKlaro, type DocumentStatus } from './my-klaro-store'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
+import { SavedNotes } from './saved-notes'
 
 // Common documents people are asked for. Only names: no numbers, photos or uploads.
 const documentIds = ['national-id', 'birth-certificate', 'philhealth-id', 'drivers-license', 'barangay-clearance', 'other-id']
@@ -106,6 +107,8 @@ export function MyKlaro({ services }: { services: Service[] }) {
           </ul>
         </section>
       )}
+
+      <SavedNotes services={services} />
 
       <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
         <h2 id="documents-title" className={heading}><span className={headingIcon}><FileCheck2 size={22} aria-hidden="true" /></span> {t.myDocuments}</h2>
