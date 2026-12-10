@@ -44,6 +44,7 @@ filipino:
   fees: Nakadepende ang kontribusyon sa kategorya ng miyembro at naaangkop na rate. Kumpirmahin ang kasalukuyang halaga at iskedyul sa PhilHealth.
 scope: Selected formal and informal economy registration routes
 checked: '2026-12-07'
+verification: verified
 simple:
   - Employed? Give your filled-out PMRF form to your employer's HR. They register you.
   - Self-employed or no employer? Bring two filled-out copies of the PMRF to a PhilHealth office (LHIO) or PhilHealth Express.

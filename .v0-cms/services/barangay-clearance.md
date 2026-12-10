@@ -42,6 +42,7 @@ filipino:
     - 'Para sa negosyo, ayon sa balita noong 2024, kasama na ang barangay business clearance sa online business permit system ng lungsod (eBOSS) sa karamihan ng barangay.'
 scope: Barangay clearance in Barangay San Juan, Molo, Iloilo City
 checked: '2026-12-10'
+verification: needs-confirmation
 phrases:
   - I need a barangay clearance.
   - It is for a job application.
@@ -57,6 +58,7 @@ steps:
 sources:
   - label: Iloilo City Government, Contact Us (city hotline)
     url: https://iloilocity.gov.ph/contactus/
+news:
   - label: Daily Guardian, Iloilo City speeds up barangay clearance process (November 2024)
     url: https://www.dailyguardian.com.ph/blog/iloilo-city-speeds-up-barangay-clearance-process
 ---

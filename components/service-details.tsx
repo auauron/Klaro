@@ -2,16 +2,15 @@
 
 import type { ReactNode } from 'react'
 import {
-  Check, ClipboardCheck, Coins, ExternalLink, Footprints, Info, ListChecks, Maximize2,
-  MessageCircle, ShieldCheck, Users, type LucideIcon,
+  BadgeCheck, Check, ClipboardCheck, Coins, Footprints, Info, ListChecks, Maximize2,
+  MessageCircle, Users, type LucideIcon,
 } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { copy, type Language } from './klaro-copy'
 import { useChecklist } from './hooks'
+import { StatusTag, statusLabel, statusOf, VerificationPanel, type VerificationStatus } from './verification'
 
-export function formatDate(value: string, language: Language) {
-  return new Intl.DateTimeFormat(language === 'fil' ? 'fil-PH' : 'en-PH', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`))
-}
+export { formatDate } from './format-date'
 
 /** The sections a guide can have, each with its own color and icon. */
 export const guideSections = {
@@ -42,7 +41,7 @@ export function sectionsFor(service: Service): GuideSection[] {
 }
 
 /** One colored card with an icon heading. */
-function Card({ section, title, children, note }: { section: GuideSection; title: string; children: ReactNode; note?: string }) {
+function Card({ section, title, children, note, source }: { section: GuideSection; title: string; children: ReactNode; note?: string; source?: ReactNode }) {
   const { tone, icon: Icon } = guideSections[section]
   return (
     <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6`}>
@@ -50,6 +49,7 @@ function Card({ section, title, children, note }: { section: GuideSection; title
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={22} aria-hidden="true" /></span>
         {title}
       </h2>
+      {source && <div className="mt-2">{source}</div>}
       {note && <p className="mt-2 text-sm font-bold text-muted-foreground">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -107,6 +107,20 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
   )
 }
 
+/**
+ * Where a section's facts come from. Verified guides say "From the official
+ * source"; anything else shows its status (Needs confirmation / Not yet
+ * verified), so unconfirmed details are never presented as official.
+ */
+function SourceLabel({ status, language }: { status: VerificationStatus; language: Language }) {
+  if (status !== 'verified') return <StatusTag status={status} language={language} size="small" />
+  return (
+    <span className="tone-green inline-flex items-center gap-1.5 text-sm font-black text-tone">
+      <BadgeCheck size={16} aria-hidden="true" /> {copy[language].officialNote}
+    </span>
+  )
+}
+
 /** A soft yellow box for things people must keep in mind. */
 function Callout({ children, role }: { children: ReactNode; role?: string }) {
   return (
@@ -126,6 +140,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
   const t = copy[language]
   const sections = sectionsFor(service)
   const has = (section: GuideSection) => sections.includes(section)
+  const source = <SourceLabel status={statusOf(service)} language={language} />
 
   return (
     <div className="flex flex-col gap-5">
@@ -159,19 +174,19 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
       )}
 
       {has('prepare') && (
-        <Card section="prepare" title={t.prepare} note={t.officialNote}>
+        <Card section="prepare" title={t.prepare} source={source}>
           <Checklist slug={service.slug} hint={t.prepareHint} items={service.requirements!} language={language} />
         </Card>
       )}
 
       {has('steps') && (
-        <Card section="steps" title={t.steps} note={t.officialNote}>
+        <Card section="steps" title={t.steps} source={source}>
           <NumberedList items={service.steps!} />
         </Card>
       )}
 
       {has('fees') && (
-        <Card section="fees" title={t.fees} note={t.officialNote}>
+        <Card section="fees" title={t.fees} source={source}>
           {service.prices?.length ? (
             <ul className="mb-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-3">
               {service.prices.map(price => (
@@ -187,7 +202,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
       )}
 
       {has('applies') && (
-        <Card section="applies" title={t.applies}>
+        <Card section="applies" title={t.applies} source={source}>
           <ul className="flex flex-col gap-2">
             {service.eligibility!.map(item => (
               <li key={item} className="flex gap-2 text-lg leading-relaxed"><Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-tone" /> {item}</li>
@@ -201,39 +216,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
         <p className="mt-1">{service.level === 'Local' ? t.beforeLocal : t.beforeText}</p>
       </Callout>
 
-      {service.sources?.length ? (
-        <details className="group rounded-3xl border border-border bg-card shadow-sm">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-3xl p-5 text-lg font-black [&::-webkit-details-marker]:hidden">
-            <ShieldCheck size={24} aria-hidden="true" className="shrink-0 text-primary" />
-            <span className="flex-1">
-              {t.sources}
-              {service.checked && <span className="block text-sm font-bold text-muted-foreground">{t.checked}: {formatDate(service.checked, language)}</span>}
-            </span>
-            <span aria-hidden="true" className="text-2xl text-primary transition group-open:rotate-45">+</span>
-          </summary>
-          <div className="flex flex-col gap-4 px-5 pb-5">
-            {service.scope && <p><strong>{t.scope}:</strong> {service.scope}</p>}
-            {service.location && <p><strong>{t.location}:</strong> {service.location}</p>}
-            {service.original && (
-              <figure className="rounded-2xl bg-muted p-4">
-                <blockquote lang="en" className="leading-relaxed">“{service.original}”</blockquote>
-                <figcaption className="mt-2 text-sm text-muted-foreground">{t.excerpt} <span lang="en">{service.sources[0].label}</span>.</figcaption>
-              </figure>
-            )}
-            <ul className="flex flex-col gap-1">
-              {service.sources.map(source => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline underline-offset-2">
-                    <span lang="en">{source.label}</span>
-                    <ExternalLink size={16} aria-hidden="true" />
-                    <span className="sr-only"> ({t.newTab})</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </details>
-      ) : null}
+      <VerificationPanel service={service} language={language} />
     </div>
   )
 }
@@ -241,7 +224,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 /** Plain text of a guide, for reading aloud. */
 export function guideText(service: Service, language: Language) {
   const t = copy[language]
-  const parts = [service.title, service.description, ...(service.notice ? [service.notice] : [])]
+  const parts = [service.title, statusLabel(statusOf(service), language), service.description, ...(service.notice ? [service.notice] : [])]
   if (service.simple?.length) parts.push(t.simple, ...service.simple)
   if (service.requirements?.length) parts.push(t.prepare, ...service.requirements)
   if (service.steps?.length) parts.push(t.steps, ...service.steps)

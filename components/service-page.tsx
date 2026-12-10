@@ -14,6 +14,7 @@ import { ServiceAction } from './service-action'
 import { ShowMessage } from './show-message'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
+import { VerificationSummary } from './verification'
 
 /**
  * One service guide as a full page, with the same structure for every
@@ -75,6 +76,7 @@ export function ServicePage({ service }: { service: Service }) {
 
         <div className="flex flex-col gap-4 p-5 sm:p-7">
           {language === 'fil' && !hasTranslation && <p className="font-bold">{t.fallback}</p>}
+          <VerificationSummary service={localized} language={language} />
           <p className="text-xl leading-relaxed">{localized.description}</p>
           <div className="flex flex-wrap gap-3">
             <ServiceAction service={localized} language={language} />
