@@ -8,16 +8,20 @@ import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
 import { ContrastSelect } from './contrast-select'
 
-/** The Klaro logo and name, linking home. */
-export function Brand({ onNavigate }: { onNavigate?: () => void }) {
+/**
+ * The Klaro wordmark, linking home. The sidebar shows the version with the
+ * tagline; the slim phone bar and menu use the plain wordmark.
+ */
+export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void; tagline?: boolean }) {
   const { language } = useKlaroSettings()
+  const t = copy[language]
   return (
-    <Link href="/" onClick={onNavigate} className="flex items-center gap-3 rounded-xl">
-      <img src="/klaro-logo-96.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
-      <span className="min-w-0">
-        <span className="block text-2xl font-black leading-none tracking-tight text-primary">klaro<span className="text-destructive">.</span></span>
-        <span className="mt-1 block text-xs font-extrabold text-muted-foreground">{copy[language].brand}</span>
-      </span>
+    <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl">
+      {tagline ? (
+        <img src="/klaro-text-with-tagline-trim.webp" alt={`Klaro — ${t.brand} ${t.home}`} width={916} height={381} className="h-auto w-[220px] max-w-full" />
+      ) : (
+        <img src="/klaro-text-trim.webp" alt={`Klaro — ${t.home}`} width={916} height={291} className="h-10 w-auto" />
+      )}
     </Link>
   )
 }

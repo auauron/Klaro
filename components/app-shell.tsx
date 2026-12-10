@@ -34,7 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div data-page-content className="lg:flex">
         {/* Sticky rather than fixed, so it keeps working inside the color filter wrapper. */}
         <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-border bg-card p-4 lg:flex">
-          <div className="px-1 pt-1"><Brand /></div>
+          <div className="px-2 pt-2"><Brand tagline /></div>
           <SidebarContent idPrefix="side" onOpenSettings={openSettings} />
         </aside>
 
