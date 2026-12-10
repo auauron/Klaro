@@ -56,7 +56,8 @@ function VoiceSlider({ id, label, range, value, ends, onChange }: {
  * Every accessibility control, shown on the Accessibility page in two groups:
  * how the page looks, and how it is read aloud.
  */
-export function SettingsControls({ idPrefix = 'settings' }: { idPrefix?: string }) {
+export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { idPrefix?: string; layout?: 'page' | 'panel' }) {
+  const wide = layout === 'page'
   const { language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier, setMagnifier } = useKlaroSettings()
   const speech = useKlaroSpeech()
   const t = copy[language]
@@ -68,7 +69,7 @@ export function SettingsControls({ idPrefix = 'settings' }: { idPrefix?: string 
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className={`grid items-start gap-6 ${wide ? 'lg:grid-cols-2' : ''}`}>
       <div className="flex flex-col gap-4">
       <h2 className={groupClass}>{t.display}</h2>
       <section className={`${cardClass} tone-blue`}>
@@ -178,7 +179,7 @@ export function SettingsControls({ idPrefix = 'settings' }: { idPrefix?: string 
       )}
       </div>
 
-      <button type="button" onClick={reset} className={`${buttonClass} lg:col-span-2 lg:justify-self-start`}>
+      <button type="button" onClick={reset} className={`${buttonClass} ${wide ? 'lg:col-span-2 lg:justify-self-start' : ''}`}>
         <RotateCcw size={18} aria-hidden="true" /> {t.reset}
       </button>
     </div>

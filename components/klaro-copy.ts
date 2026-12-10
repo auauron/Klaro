@@ -58,6 +58,8 @@ const en = {
   browse: 'Browse by level',
   openMenu: 'Open accessibility options',
   closeMenu: 'Close accessibility options',
+  close: 'Close',
+  fullPage: 'Open as full page',
 
   // Home
   popular: 'Popular services',
@@ -199,6 +201,8 @@ const fil: Copy = {
   browse: 'Ayon sa antas',
   openMenu: 'Buksan ang mga opsyon sa accessibility',
   closeMenu: 'Isara ang mga opsyon sa accessibility',
+  close: 'Isara',
+  fullPage: 'Buksan bilang buong pahina',
 
   popular: 'Mga sikat na serbisyo',
   popularText: 'Pumili para makita ang mga hakbang.',

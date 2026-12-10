@@ -118,6 +118,16 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #142a4a; outline-offset: 2px; box-shadow: 0 0 0 5px #f7c94e; }
 ::selection { background: #f7c94e; color: #142a4a; }
+/* Panels slide in from where they live, so it is clear where they went when closed. */
+@keyframes klaro-from-right { from { transform: translateX(100%); } }
+@keyframes klaro-from-left { from { transform: translateX(-100%); } }
+@keyframes klaro-from-bottom { from { transform: translateY(100%); } }
+@keyframes klaro-fade-in { from { opacity: 0; } }
+.klaro-slide-right { animation: klaro-from-right .22s ease-out; }
+.klaro-slide-left { animation: klaro-from-left .22s ease-out; }
+.klaro-sheet { animation: klaro-from-bottom .25s ease-out; }
+@media (min-width: 40rem) { .klaro-sheet { animation-name: klaro-from-right; } }
+.klaro-fade { animation: klaro-fade-in .2s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
