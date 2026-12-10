@@ -7,6 +7,38 @@ const httpsUrl = z.url({ protocol: /^https$/ })
 export const channels = ['online', 'portal', 'office', 'contact'] as const
 export type Channel = (typeof channels)[number]
 
+// The short, structured guide shown on the service page. Written only from the
+// official details elsewhere in the same file; never adds new requirements.
+const guideItem = z.object({
+  title: z.string(),
+  detail: z.string().optional(),
+  // Exceptions and special cases, shown under "More details".
+  more: z.string().optional(),
+})
+const requirement = guideItem.extend({
+  // Only needed in some situations (shown under "Only if it applies to you").
+  conditional: z.boolean().optional(),
+  icon: z.enum(['id', 'medical', 'form', 'course', 'document', 'person', 'info']).optional(),
+})
+const guideOption = z.object({
+  id: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  requirements: z.array(requirement).optional(),
+  steps: z.array(guideItem).optional(),
+  // Must match a label in prices, to show this option's fee.
+  price: z.string().optional(),
+})
+export const guideSchema = z.object({
+  // Two or more applications to choose from; otherwise use requirements and steps directly.
+  options: z.array(guideOption).optional(),
+  requirements: z.array(requirement).optional(),
+  steps: z.array(guideItem).optional(),
+})
+export type GuideData = z.infer<typeof guideSchema>
+export type GuideRequirement = z.infer<typeof requirement>
+export type GuideStep = z.infer<typeof guideItem>
+
 // Text that has a Filipino version. Anything left out falls back to English.
 const translatable = {
   title: z.string(),
@@ -27,6 +59,7 @@ const translatable = {
   phrases: z.array(z.string()).optional(),
   // A note shown when local details still need to be confirmed.
   notice: z.string().optional(),
+  guide: guideSchema.optional(),
 }
 
 export const serviceSchema = z.object({

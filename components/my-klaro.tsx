@@ -40,7 +40,6 @@ export function MyKlaro({ services }: { services: Service[] }) {
     () => recent.map(slug => services.find(service => service.slug === slug)).filter((service): service is Service => Boolean(service)).map(service => localize(service, language)),
     [recent, services, language],
   )
-  const progressText = (slug: string) => t.progressCount(progress[slug]?.length ?? 0, PROGRESS_STEPS)
   const statusNames: Record<DocumentStatus, string> = { have: t.haveIt, need: t.needIt, na: t.notApplicable }
   const have = documentIds.filter(id => documents[id] === 'have').length
   const need = documentIds.filter(id => documents[id] === 'need').length
@@ -65,7 +64,6 @@ export function MyKlaro({ services }: { services: Service[] }) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-black leading-snug">{service.title}</span>
                   <span className="block text-muted-foreground">{service.office}</span>
-                  <span className="block text-sm font-black text-tone">{progressText(service.slug)}</span>
                 </span>
                 <span className="flex w-full flex-wrap gap-2">
                   <Link href={`/services/${service.slug}`} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-tone px-4 font-extrabold text-tone-on">
@@ -98,7 +96,6 @@ export function MyKlaro({ services }: { services: Service[] }) {
                   <span className="hidden h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1 @2xl:flex"><ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-black leading-snug">{service.title}</span>
-                    <span className="block text-sm font-bold text-tone">{progressText(service.slug)}</span>
                   </span>
                   <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-tone" />
                 </Link>

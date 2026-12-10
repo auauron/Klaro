@@ -85,6 +85,41 @@ prices:
     amount: "₱365"
 fees: 'PSA''s Citizen''s Charter lists ₱155 per copy (₱125 processing fee and ₱30 documentary stamp tax). Ordering online with home delivery costs more: ₱330 per copy through PSA Serbilis and ₱365 through PSAHelpline. Confirm the current amount before paying.'
 original: 'Appointment is Required for Walk-In Please Visit https://appointment.psa.gov.ph/'
+guide:
+  options:
+    - id: "walk-in"
+      title: "Walk in at a PSA outlet"
+      summary: "Get your copy in person at a Census Serbilis Center."
+      price: "Per copy at a PSA outlet"
+      steps:
+        - title: "Book an appointment"
+          detail: "At appointment.psa.gov.ph, before you go."
+        - title: "Prepare the details listed above"
+        - title: "Go to the PSA outlet on your appointment"
+          detail: "Follow the instructions there."
+    - id: "online"
+      title: "Order online with delivery"
+      summary: "Request through an online service listed by PSA, delivered to your home."
+      price: "Online with delivery"
+      steps:
+        - title: "Choose an online service listed by PSA"
+          detail: "PSA Serbilis or PSAHelpline."
+        - title: "Prepare the details listed above"
+        - title: "Follow that service's instructions"
+  requirements:
+    - title: "Name, date and place of birth"
+      detail: "Of the person on the certificate."
+      icon: "person"
+    - title: "Parents' names"
+      detail: "Father's full name and mother's full maiden name."
+      icon: "person"
+    - title: "Your own details"
+      detail: "Your name and address, relationship to the person, number of copies and purpose."
+      icon: "form"
+    - title: "Year of late registration"
+      detail: "Only if the birth was registered late."
+      conditional: true
+      icon: "info"
 sources:
   - label: PSA birth certificate guidance
     url: https://psa.gov.ph/birth-certificate

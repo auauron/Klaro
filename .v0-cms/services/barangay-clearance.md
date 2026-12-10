@@ -55,6 +55,14 @@ steps:
   - Tell the staff what the clearance is for, such as a job, an ID or a business.
   - 'Ask what to bring and how much it costs — the barangay sets its own requirements and fee. You can use the questions above.'
   - 'For a business, a 2024 news report says the barangay business clearance is part of the city''s online business permit system (eBOSS) in most barangays.'
+guide:
+  steps:
+    - title: "Go to the Barangay San Juan hall"
+      detail: "In Molo, Iloilo City."
+    - title: "Say what the clearance is for"
+      detail: "For example a job, an ID or a business."
+    - title: "Ask what to bring and how much it costs"
+      detail: "The barangay sets its own requirements and fee."
 sources:
   - label: Iloilo City Government, Contact Us (city hotline)
     url: https://iloilocity.gov.ph/contactus/
