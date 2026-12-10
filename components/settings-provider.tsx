@@ -18,7 +18,7 @@ const SettingsContext = createContext<SettingsContextValue | null>(null)
  * on this device (see useSettings).
  */
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const { language, contrast, textSize, selectToSpeech, speechRate, update } = useSettings()
+  const { language, contrast, textSize, selectToSpeech, speechRate, voiceGender, update } = useSettings()
   const [magnifier, setMagnifier] = useState(false)
 
   // The contrast theme is applied to the whole document, on every page.
@@ -32,8 +32,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [update])
 
   const value = useMemo(
-    () => ({ language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier, setMagnifier }),
-    [language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier],
+    () => ({ language, contrast, textSize, selectToSpeech, speechRate, voiceGender, update, reset, magnifier, setMagnifier }),
+    [language, contrast, textSize, selectToSpeech, speechRate, voiceGender, update, reset, magnifier],
   )
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>

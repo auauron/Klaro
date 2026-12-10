@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Accessibility, Building2, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
+import { Building2, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
 import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
@@ -36,7 +36,6 @@ function useNavLinks() {
     { href: '/services', icon: LayoutGrid, label: t.services, tone: 'tone-teal', active: pathname === '/services' || isGuide },
     { href: '/services/national', icon: Landmark, label: t.national, tone: 'tone-purple', active: pathname.startsWith('/services/national') },
     { href: '/services/local', icon: Building2, label: t.local, tone: 'tone-orange', active: pathname.startsWith('/services/local') },
-    { href: '/accessibility', icon: Accessibility, label: t.accessibility, tone: 'tone-pink', active: pathname === '/accessibility' },
   ]
 }
 

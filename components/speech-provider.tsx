@@ -3,17 +3,35 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { useKlaroSettings } from './settings-provider'
+import type { VoiceGender } from './hooks'
 
 type SpeechValue = {
   supported: boolean
   speaking: boolean
   paused: boolean
   hasVoice: boolean
+  /** False when the device has no voice of the chosen kind for this language. */
+  hasGenderVoice: boolean
   play: (text: string) => void
   pause: () => void
   resume: () => void
   stop: () => void
   toggle: (text: string) => void
+}
+
+// Browsers do not say whether a voice is male or female, so voices are matched
+// by name: the word "male" or "female" (Google, Android), or a known first name
+// (Windows, Edge, Apple). Female is checked first, since "female" contains "male".
+const femaleNames = /female|google us english|woman|zira|aria|jenny|michelle|ana\b|emma|libby|sonia|rosa|blessica|natasha|hazel|susan|catherine|heera|neerja|clara|samantha|karen|moira|tessa|fiona|victoria|allison|ava|susan|serena|kate|joanna|salli|kimberly|ivy|kendra|nicole|amy|olivia/i
+const maleNames = /\bmale|\bman\b|david|mark|guy|davis|tony|jason|ryan|thomas|william|james|angelo|george|richard|ravi|prabhat|liam|christopher|eric|roger|steffan|alex|daniel|fred|oliver|tom|aaron|arthur|gordon|rishi|matthew|joey|justin|brian|russell|kevin/i
+
+export function genderOf(voice: SpeechSynthesisVoice): VoiceGender | undefined {
+  // Only the voice's own name, not the language part after " - " or "(",
+  // so "English (United States of America)" cannot match a name like "Eric".
+  const name = voice.name.split(/ - |\(/)[0]
+  if (femaleNames.test(name)) return 'female'
+  if (maleNames.test(name)) return 'male'
+  return undefined
 }
 
 const SpeechContext = createContext<SpeechValue | null>(null)
@@ -54,7 +72,7 @@ function splitText(text: string) {
  * accessibility menu, and stops when they move to another page.
  */
 export function SpeechProvider({ children }: { children: ReactNode }) {
-  const { language, speechRate } = useKlaroSettings()
+  const { language, speechRate, voiceGender } = useKlaroSettings()
   const pathname = usePathname()
   const [supported, setSupported] = useState(true)
   const [speaking, setSpeaking] = useState(false)
@@ -69,6 +87,16 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     window.speechSynthesis.addEventListener('voiceschanged', load)
     return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
   }, [])
+
+  // The best voice for the language, of the chosen kind when the device has one.
+  const voiceChoice = useMemo(() => {
+    const prefixes = language === 'fil' ? ['fil', 'tl'] : ['en']
+    const forLanguage = voices.filter(item => prefixes.some(prefix => item.lang.toLowerCase().startsWith(prefix)))
+    // Prefer Philippine voices, then the rest.
+    forLanguage.sort((a, b) => Number(b.lang.toUpperCase().endsWith('PH')) - Number(a.lang.toUpperCase().endsWith('PH')))
+    const matching = forLanguage.find(item => genderOf(item) === voiceGender)
+    return { voice: matching ?? forLanguage[0], matched: Boolean(matching) }
+  }, [voices, language, voiceGender])
 
   const hasVoice = useMemo(() => {
     // Before the browser has listed its voices, do not warn the user.
@@ -94,8 +122,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     const current = token.current
     synth.cancel()
 
-    const prefixes = language === 'fil' ? ['fil', 'tl'] : ['en']
-    const voice = voices.find(item => prefixes.some(prefix => item.lang.toLowerCase().startsWith(prefix)))
+    const voice = voiceChoice.voice
 
     setSpeaking(true)
     setPaused(false)
@@ -123,7 +150,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         synth.speak(utterance)
       })
     }, 0)
-  }, [language, voices, speechRate])
+  }, [language, voiceChoice, speechRate])
 
   const pause = useCallback(() => {
     if (!('speechSynthesis' in window)) return
@@ -154,8 +181,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel() }, [])
 
   const value = useMemo(
-    () => ({ supported, speaking, paused, hasVoice, play, pause, resume, stop, toggle }),
-    [supported, speaking, paused, hasVoice, play, pause, resume, stop, toggle],
+    () => ({ supported, speaking, paused, hasVoice, hasGenderVoice: !voices.length || voiceChoice.matched, play, pause, resume, stop, toggle }),
+    [supported, speaking, paused, hasVoice, voices.length, voiceChoice.matched, play, pause, resume, stop, toggle],
   )
 
   return <SpeechContext.Provider value={value}>{children}</SpeechContext.Provider>

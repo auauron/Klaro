@@ -1,8 +1,8 @@
 'use client'
 
-import { AudioLines, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, ZoomIn } from 'lucide-react'
+import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, ZoomIn } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
-import { speechRateRange, textSizes } from './hooks'
+import { speechRateRange, textSizes, voiceGenders } from './hooks'
 import { useKlaroSettings } from './settings-provider'
 import { useKlaroSpeech } from './speech-provider'
 import { ContrastSelect } from './contrast-select'
@@ -58,7 +58,7 @@ function VoiceSlider({ id, label, range, value, ends, onChange }: {
  */
 export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { idPrefix?: string; layout?: 'page' | 'panel' }) {
   const wide = layout === 'page'
-  const { language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier, setMagnifier } = useKlaroSettings()
+  const { language, contrast, textSize, selectToSpeech, speechRate, voiceGender, update, reset, magnifier, setMagnifier } = useKlaroSettings()
   const speech = useKlaroSpeech()
   const t = copy[language]
   const id = (name: string) => `${idPrefix}-${name}`
@@ -140,6 +140,24 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
           <h3 className={labelClass}>
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone"><AudioLines size={20} aria-hidden="true" /></span> {t.voice}
           </h3>
+          <div className="mt-4">
+            <p id={id('voice-type')} className="font-extrabold">{t.voiceType}</p>
+            <div role="group" aria-labelledby={id('voice-type')} className="mt-2 grid grid-cols-2 gap-2">
+              {voiceGenders.map(kind => (
+                <button
+                  key={kind}
+                  type="button"
+                  aria-pressed={voiceGender === kind}
+                  onClick={() => update({ voiceGender: kind })}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-3 font-extrabold ${voiceGender === kind ? 'border-tone bg-tone text-white' : 'border-border bg-card text-foreground hover:border-tone'}`}
+                >
+                  {voiceGender === kind && <Check size={18} aria-hidden="true" />}
+                  {kind === 'female' ? t.female : t.male}
+                </button>
+              ))}
+            </div>
+            {!speech.hasGenderVoice && <p role="status" className="mt-2 text-sm font-bold text-muted-foreground">{t.noGenderVoice(voiceGender === 'female' ? t.female : t.male)}</p>}
+          </div>
           <VoiceSlider
             id={id('speech-rate')}
             label={t.speed}
