@@ -1,6 +1,6 @@
 'use client'
 
-import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, ZoomIn } from 'lucide-react'
+import { AudioLines, Check, Contrast, Languages, Pause, Play, RotateCcw, Square, Type, Volume2, X, ZoomIn } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
 import { speechRateRange, textSizes, voiceGenders } from './hooks'
 import { useKlaroSettings } from './settings-provider'
@@ -166,9 +166,23 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
             ends={[t.slower, t.faster]}
             onChange={value => update({ speechRate: value })}
           />
-          <button type="button" onClick={() => speech.play(t.voiceSample)} className={`${buttonClass} mt-4 w-full`}>
-            <Play size={18} aria-hidden="true" /> {t.tryVoice}
-          </button>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <button type="button" onClick={() => speech.play(copy.en.voiceSample, 'en')} className={`${buttonClass} w-full`}>
+              <Play size={18} aria-hidden="true" /> {t.tryEnglish}
+            </button>
+            <button type="button" onClick={() => speech.play(copy.fil.voiceSample, 'fil')} className={`${buttonClass} w-full`}>
+              <Play size={18} aria-hidden="true" /> {t.tryFilipino}
+            </button>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted p-3">
+            <span className="font-extrabold">{t.filipinoVoice}</span>
+            {speech.hasVoiceFor('fil') ? (
+              <span className="tone-green inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-white"><Check size={14} aria-hidden="true" /> {t.available}</span>
+            ) : (
+              <span className="tone-orange inline-flex items-center gap-1 rounded-full bg-tone px-3 py-1 text-sm font-black text-white"><X size={14} aria-hidden="true" /> {t.notAvailable}</span>
+            )}
+          </div>
+          {!speech.hasVoiceFor('fil') && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.noVoice}</p>}
         </section>
       )}
 
@@ -192,7 +206,6 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
               </button>
             </div>
           )}
-          {!speech.hasVoice && language === 'fil' && <p className="mt-2 text-sm text-muted-foreground">{t.noVoice}</p>}
         </section>
       )}
       </div>

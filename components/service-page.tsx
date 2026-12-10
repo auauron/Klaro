@@ -24,6 +24,9 @@ export function ServicePage({ service }: { service: Service }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
   const localized = useMemo(() => localize(service, language), [service, language])
+  // The same guide in the other language, so it can also be read aloud in that language.
+  const other = language === 'en' ? 'fil' : 'en'
+  const otherText = useMemo(() => service.filipino ? guideText(localize(service, other), other) : '', [service, other])
   const speech = useKlaroSpeech()
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
@@ -76,8 +79,9 @@ export function ServicePage({ service }: { service: Service }) {
           <div className="flex flex-wrap gap-3">
             <ServiceAction service={localized} language={language} />
             <ReadAloud text={guideText(localized, language)} label={t.readGuide} />
+            {otherText && <ReadAloud text={otherText} lang={other} label={other === 'fil' ? t.readFilipino : t.readEnglish} className="tone-teal" />}
           </div>
-          {speech.supported && !speech.hasVoice && language === 'fil' && <p className="text-sm text-muted-foreground">{t.noVoice}</p>}
+          {speech.supported && !speech.hasVoiceFor('fil') && (language === 'fil' || otherText) && <p className="text-sm text-muted-foreground">{t.noVoice}</p>}
         </div>
       </header>
 

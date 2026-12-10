@@ -49,10 +49,13 @@ export function ShowMessage({ message, translation, language, onClose }: {
         <div className="flex flex-1 flex-col justify-center overflow-y-auto py-6">
           <p className="break-words text-[clamp(2.25rem,9vw,6rem)] font-black leading-tight">{message}</p>
           {translation && (
-            <p lang={other} className="mt-8 border-t-2 border-border pt-6 text-[clamp(1.5rem,5vw,3rem)] font-bold leading-snug text-muted-foreground">
-              <span className="block text-base font-extrabold uppercase tracking-wide">{copy[other].inOther}</span>
-              {translation}
-            </p>
+            <div className="mt-8 border-t-2 border-border pt-6">
+              <p lang={other} className="text-[clamp(1.5rem,5vw,3rem)] font-bold leading-snug text-muted-foreground">
+                <span className="block text-base font-extrabold uppercase tracking-wide">{copy[other].inOther}</span>
+                {translation}
+              </p>
+              <ReadAloud text={translation} lang={other} label={other === 'fil' ? t.readFilipino : t.readEnglish} className="mt-4" />
+            </div>
           )}
         </div>
       </div>

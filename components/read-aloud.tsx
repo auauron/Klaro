@@ -1,7 +1,8 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Pause, Play, Square, Volume2 } from 'lucide-react'
-import { copy } from './klaro-copy'
+import { copy, type Language } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
 import { useKlaroSpeech } from './speech-provider'
 
@@ -12,17 +13,26 @@ const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl 
 /**
  * Play, pause, resume and stop controls for a piece of text. Used by guides,
  * the phrase board and the full-screen message, so reading works the same way
- * everywhere.
+ * everywhere. Pass `lang` to read text in a language other than the app's,
+ * such as the Filipino translation of a phrase. When a page has more than one
+ * of these, only the one that started the reading shows Pause and Stop.
  */
-export function ReadAloud({ text, label, className = '' }: { text: string; label?: string; className?: string }) {
+export function ReadAloud({ text, label, lang, className = '' }: { text: string; label?: string; lang?: Language; className?: string }) {
   const { language } = useKlaroSettings()
   const speech = useKlaroSpeech()
   const t = copy[language]
+  const [mine, setMine] = useState(false)
+  useEffect(() => { if (!speech.speaking) setMine(false) }, [speech.speaking])
   if (!speech.supported) return null
 
-  if (!speech.speaking) {
+  if (!speech.speaking || !mine) {
     return (
-      <button type="button" onClick={() => speech.play(text)} disabled={!text.trim()} className={`tone-green ${base} ${className}`}>
+      <button
+        type="button"
+        onClick={() => { speech.play(text, lang); setMine(true) }}
+        disabled={!text.trim()}
+        className={`tone-green ${base} ${className}`}
+      >
         <Volume2 size={20} aria-hidden="true" /> {label ?? t.speak}
       </button>
     )

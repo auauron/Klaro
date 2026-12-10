@@ -57,11 +57,12 @@ export function CommunicationBoard() {
           <Maximize2 size={18} aria-hidden="true" /> {t.show}
         </button>
         {speech.supported && <ReadAloud text={message} />}
+        {speech.supported && translation && <ReadAloud text={translation} lang={other} label={other === 'fil' ? t.readFilipino : t.readEnglish} />}
         <button type="button" onClick={() => setMessage('')} disabled={!message} className="min-h-12 rounded-xl border border-border px-4 font-extrabold disabled:text-muted-foreground">{t.clear}</button>
       </div>
       <p className="mt-2 text-muted-foreground">{t.showHint}</p>
       {!speech.supported && <p className="mt-1 text-muted-foreground">{t.noSpeech}</p>}
-      {speech.supported && !speech.hasVoice && language === 'fil' && <p className="mt-1 text-muted-foreground">{t.noVoice}</p>}
+      {speech.supported && !speech.hasVoiceFor('fil') && (language === 'fil' || translation) && <p className="mt-1 text-muted-foreground">{t.noVoice}</p>}
 
       {shown && <ShowMessage message={shown.message} translation={shown.translation} language={language} onClose={() => setShown(null)} />}
     </section>

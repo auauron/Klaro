@@ -4,15 +4,19 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePathname } from 'next/navigation'
 import { useKlaroSettings } from './settings-provider'
 import type { VoiceGender } from './hooks'
+import type { Language } from './klaro-copy'
 
 type SpeechValue = {
   supported: boolean
   speaking: boolean
   paused: boolean
   hasVoice: boolean
+  /** Whether this device can read the given language in its own voice. */
+  hasVoiceFor: (language: Language) => boolean
   /** False when the device has no voice of the chosen kind for this language. */
   hasGenderVoice: boolean
-  play: (text: string) => void
+  /** Read text aloud. Pass a language to read text that is not in the app language. */
+  play: (text: string, language?: Language) => void
   pause: () => void
   resume: () => void
   stop: () => void
@@ -88,22 +92,21 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
   }, [])
 
-  // The best voice for the language, of the chosen kind when the device has one.
-  const voiceChoice = useMemo(() => {
-    const prefixes = language === 'fil' ? ['fil', 'tl'] : ['en']
+  // The best voice for a language, of the chosen kind when the device has one.
+  // Filipino uses fil or tl voices (Edge has Angelo and Blessica; Android has one).
+  const pickVoice = useCallback((lang: Language) => {
+    const prefixes = lang === 'fil' ? ['fil', 'tl'] : ['en']
     const forLanguage = voices.filter(item => prefixes.some(prefix => item.lang.toLowerCase().startsWith(prefix)))
     // Prefer Philippine voices, then the rest.
     forLanguage.sort((a, b) => Number(b.lang.toUpperCase().endsWith('PH')) - Number(a.lang.toUpperCase().endsWith('PH')))
     const matching = forLanguage.find(item => genderOf(item) === voiceGender)
     return { voice: matching ?? forLanguage[0], matched: Boolean(matching) }
-  }, [voices, language, voiceGender])
+  }, [voices, voiceGender])
+  const voiceChoice = useMemo(() => pickVoice(language), [pickVoice, language])
 
-  const hasVoice = useMemo(() => {
-    // Before the browser has listed its voices, do not warn the user.
-    if (!voices.length) return true
-    const prefixes = language === 'fil' ? ['fil', 'tl'] : ['en']
-    return voices.some(voice => prefixes.some(prefix => voice.lang.toLowerCase().startsWith(prefix)))
-  }, [voices, language])
+  // Before the browser has listed its voices, do not warn the user.
+  const hasVoiceFor = useCallback((lang: Language) => !voices.length || Boolean(pickVoice(lang).voice), [voices.length, pickVoice])
+  const hasVoice = hasVoiceFor(language)
 
   const stop = useCallback(() => {
     token.current += 1
@@ -112,7 +115,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   }, [])
 
-  const play = useCallback((text: string) => {
+  const play = useCallback((text: string, readIn: Language = language) => {
     if (!('speechSynthesis' in window)) return
     const chunks = splitText(text)
     if (!chunks.length) return
@@ -122,7 +125,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     const current = token.current
     synth.cancel()
 
-    const voice = voiceChoice.voice
+    const voice = pickVoice(readIn).voice
 
     setSpeaking(true)
     setPaused(false)
@@ -132,7 +135,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
       if (current !== token.current) return
       chunks.forEach((chunk, index) => {
         const utterance = new SpeechSynthesisUtterance(chunk)
-        utterance.lang = language === 'fil' ? 'fil-PH' : 'en-PH'
+        utterance.lang = readIn === 'fil' ? 'fil-PH' : 'en-PH'
         utterance.rate = speechRate
         if (voice) utterance.voice = voice
         if (index === chunks.length - 1) {
@@ -150,7 +153,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         synth.speak(utterance)
       })
     }, 0)
-  }, [language, voiceChoice, speechRate])
+  }, [language, pickVoice, speechRate])
 
   const pause = useCallback(() => {
     if (!('speechSynthesis' in window)) return
@@ -181,8 +184,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel() }, [])
 
   const value = useMemo(
-    () => ({ supported, speaking, paused, hasVoice, hasGenderVoice: !voices.length || voiceChoice.matched, play, pause, resume, stop, toggle }),
-    [supported, speaking, paused, hasVoice, voices.length, voiceChoice.matched, play, pause, resume, stop, toggle],
+    () => ({ supported, speaking, paused, hasVoice, hasVoiceFor, hasGenderVoice: !voices.length || voiceChoice.matched, play, pause, resume, stop, toggle }),
+    [supported, speaking, paused, hasVoice, hasVoiceFor, voices.length, voiceChoice.matched, play, pause, resume, stop, toggle],
   )
 
   return <SpeechContext.Provider value={value}>{children}</SpeechContext.Provider>
