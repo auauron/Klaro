@@ -66,6 +66,7 @@ filipino:
   fees: 'Nakalista sa e-learning manual ng LTO ang ₱250 para sa Student Permit (₱100 application fee + ₱150 permit fee) at ₱685 para sa bagong Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). Kung magkaiba ang halaga, ang LTO Citizen''s Charter ang masusunod. Kumpirmahin ang kasalukuyang bayarin sa LTO bago magbayad.'
 scope: Student permit and first non-professional driver's license
 checked: '2026-12-10'
+verification: verified
 notice: 'This guide covers the student permit and the first non-professional license. Requirements for professional licenses, conductor''s licenses and renewals are on the LTO portal. If fees differ, the LTO Citizen''s Charter prevails.'
 simple:
   - 'A driver''s license comes in stages: first a Student Permit (SP), then a Non-Professional (NPDL) or Professional (PDL) driver''s license.'

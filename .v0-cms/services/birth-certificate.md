@@ -54,6 +54,7 @@ filipino:
   fees: 'Ayon sa Citizen''s Charter ng PSA, ₱155 bawat kopya (₱125 processing fee at ₱30 documentary stamp tax). Mas mahal kung online na may delivery sa bahay: ₱330 bawat kopya sa PSA Serbilis at ₱365 sa PSAHelpline. Kumpirmahin ang kasalukuyang halaga bago magbayad.'
 scope: Birth certificate requests
 checked: '2026-12-08'
+verification: verified
 simple:
   - You can get a copy online with home delivery, or in person at a PSA outlet (Census Serbilis Center).
   - Going in person? Book an appointment first at appointment.psa.gov.ph.

@@ -1,34 +1,49 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Accessibility, CircleHelp, ClipboardList, Coins, Ear, FileText, HeartHandshake, MapPin,
-  Maximize2, MessageCircle, MessageSquareText,
+  Maximize2, MessageCircle, MessageCircleQuestion, MessageSquareText, Repeat, Sparkles,
 } from 'lucide-react'
+import type { Service } from '@/lib/service-schema'
+import { localize } from '@/lib/localize'
 import { copy, type Language } from './klaro-copy'
 import { useKlaroSpeech } from './speech-provider'
 import { ReadAloud } from './read-aloud'
 import { useKlaroSettings } from './settings-provider'
 import { ShowMessage } from './show-message'
+import { iconFor, toneFor } from './service-icons'
 
 const phraseTones = ['tone-blue', 'tone-green', 'tone-orange', 'tone-purple', 'tone-pink', 'tone-teal']
-const phraseIcons = [FileText, CircleHelp, ClipboardList, HeartHandshake, MessageCircle, Accessibility, Ear, MessageSquareText, Coins, MapPin]
+const generalIcons = [FileText, CircleHelp, ClipboardList, HeartHandshake, MessageCircle, Accessibility, Ear, MessageSquareText, Coins, MapPin, MessageCircleQuestion, Repeat]
 
 /**
- * Alternative communication help: choose a phrase or type a message, then show
- * it full screen to staff at a counter. Kept from the original Klaro.
+ * Express your need: pick a topic (general, or one of the four services),
+ * tap a phrase or type one, then show it full screen to staff or have it
+ * read aloud. Service phrases come from each guide, in both languages, so the
+ * other language can be shown underneath for the staff.
  */
-export function CommunicationBoard() {
+export function CommunicationBoard({ services = [] }: { services?: Service[] }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
   const speech = useKlaroSpeech()
+  const [topic, setTopic] = useState('general')
   const [message, setMessage] = useState('')
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
-
-  // A phrase from Klaro's own list can be shown in both languages.
   const other: Language = language === 'en' ? 'fil' : 'en'
-  const phraseIndex = t.phrases.indexOf(message.trim())
-  const translation = phraseIndex >= 0 ? copy[other].phrases[phraseIndex] : undefined
+
+  const withPhrases = useMemo(() => services.filter(service => service.phrases?.length), [services])
+  // The phrases for the chosen topic, in the current language and the other one.
+  const phraseSet = useMemo(() => {
+    const service = withPhrases.find(item => item.slug === topic)
+    if (!service) return { current: t.phrases, other: copy[other].phrases }
+    return { current: localize(service, language).phrases ?? [], other: localize(service, other).phrases ?? [] }
+  }, [withPhrases, topic, language, other, t.phrases])
+
+  // A phrase from the lists can be shown in both languages; typed text is shown as typed.
+  const phraseIndex = phraseSet.current.indexOf(message.trim())
+  const otherText = phraseIndex >= 0 ? phraseSet.other[phraseIndex] : undefined
+  const translation = otherText && otherText !== message.trim() ? otherText : undefined
 
   return (
     <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
@@ -39,30 +54,56 @@ export function CommunicationBoard() {
           <p className="text-muted-foreground">{t.expressText}</p>
         </div>
       </div>
-      <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2">
-        {t.phrases.map((text, index) => {
-          const Icon = phraseIcons[index] ?? MessageCircle
+
+      {withPhrases.length > 0 && (
+        <div className="mt-5">
+          <p id="phrase-topic" className="text-sm font-black uppercase tracking-[.14em] text-muted-foreground">{t.topic}</p>
+          <div role="group" aria-labelledby="phrase-topic" className="mt-2 flex flex-wrap gap-2">
+            {[{ slug: 'general', title: t.general }, ...withPhrases.map(service => ({ slug: service.slug, title: localize(service, language).title }))].map(item => {
+              const selected = topic === item.slug
+              const Icon = item.slug === 'general' ? Sparkles : iconFor(item.slug)
+              const tone = item.slug === 'general' ? 'tone-pink' : toneFor(item.slug)
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setTopic(item.slug)}
+                  className={`${tone} inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-extrabold transition ${selected ? 'border-tone bg-tone text-tone-on' : 'border-border bg-card hover:border-tone'}`}
+                >
+                  <Icon size={18} aria-hidden="true" /> {item.title}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2">
+        {phraseSet.current.map((text, index) => {
+          const Icon = topic === 'general' ? generalIcons[index] ?? MessageCircle : MessageCircle
+          const tone = topic === 'general' ? phraseTones[index % phraseTones.length] : toneFor(topic)
           return (
-            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${phraseTones[index % phraseTones.length]} flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-3 py-3 text-center font-extrabold leading-snug transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
+            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-3 py-3 text-center text-lg font-extrabold leading-snug transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-tone-soft text-tone"><Icon size={24} aria-hidden="true" /></span>
               {text}
             </button>
           )
         })}
       </div>
+
       <label htmlFor="message" className="mt-5 block font-extrabold">{t.message}</label>
       <textarea id="message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={t.placeholder} className="mt-2 w-full resize-y rounded-xl border border-border bg-card p-3 text-lg leading-relaxed text-foreground placeholder:text-muted-foreground" />
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 font-extrabold text-primary-foreground disabled:bg-muted disabled:text-muted-foreground">
+        <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="tone-blue inline-flex min-h-12 items-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground">
           <Maximize2 size={18} aria-hidden="true" /> {t.show}
         </button>
         {speech.supported && <ReadAloud text={message} />}
-        {speech.supported && translation && <ReadAloud text={translation} lang={other} label={other === 'fil' ? t.readFilipino : t.readEnglish} />}
-        <button type="button" onClick={() => setMessage('')} disabled={!message} className="min-h-12 rounded-xl border border-border px-4 font-extrabold disabled:text-muted-foreground">{t.clear}</button>
+        {speech.supported && translation && <ReadAloud text={translation} lang={other} label={other === 'fil' ? t.readFilipino : t.readEnglish} className="tone-teal" />}
+        <button type="button" onClick={() => setMessage('')} disabled={!message} className="min-h-12 rounded-xl border-2 border-border px-4 font-extrabold disabled:text-muted-foreground">{t.clear}</button>
       </div>
-      <p className="mt-2 text-muted-foreground">{t.showHint}</p>
-      {!speech.supported && <p className="mt-1 text-muted-foreground">{t.noSpeech}</p>}
-      {speech.supported && !speech.hasVoiceFor('fil') && (language === 'fil' || translation) && <p className="mt-1 text-muted-foreground">{t.noVoice}</p>}
+      {!speech.supported && <p className="mt-2 text-muted-foreground">{t.noSpeech}</p>}
+      {speech.supported && !speech.hasVoiceFor('fil') && (language === 'fil' || translation) && <p className="mt-2 text-muted-foreground">{t.noVoice}</p>}
 
       {shown && <ShowMessage message={shown.message} translation={shown.translation} language={language} onClose={() => setShown(null)} />}
     </section>
