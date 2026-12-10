@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookmarkCheck, Building2, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
+import { BookmarkCheck, Building2, MessageCircle, NotebookPen, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
 import { copy } from './klaro-copy'
 import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
@@ -32,12 +32,16 @@ export function useNavLinks() {
   const t = copy[language]
   const pathname = usePathname()
   const isGuide = pathname.startsWith('/services/') && !pathname.startsWith('/services/national') && !pathname.startsWith('/services/local')
+  // sub: shown nested under Services in the sidebar; left out of the phone bar,
+  // where Services stays highlighted for them instead (inServices).
   return [
-    { href: '/', icon: Home, label: t.home, tone: 'tone-blue', active: pathname === '/' },
-    { href: '/services', icon: LayoutGrid, label: t.services, tone: 'tone-teal', active: pathname === '/services' || isGuide },
-    { href: '/services/national', icon: Landmark, label: t.national, tone: 'tone-purple', active: pathname.startsWith('/services/national') },
-    { href: '/services/local', icon: Building2, label: t.local, tone: 'tone-orange', active: pathname.startsWith('/services/local') },
-    { href: '/my-klaro', icon: BookmarkCheck, label: t.myKlaro, tone: 'tone-pink', active: pathname === '/my-klaro' },
+    { href: '/', icon: Home, label: t.home, short: t.home, tone: 'tone-blue', active: pathname === '/', sub: false, inServices: false },
+    { href: '/services', icon: LayoutGrid, label: t.services, short: t.services, tone: 'tone-teal', active: pathname === '/services' || isGuide, sub: false, inServices: pathname.startsWith('/services') },
+    { href: '/services/national', icon: Landmark, label: t.national, short: t.national, tone: 'tone-purple', active: pathname.startsWith('/services/national'), sub: true, inServices: false },
+    { href: '/services/local', icon: Building2, label: t.local, short: t.local, tone: 'tone-orange', active: pathname.startsWith('/services/local'), sub: true, inServices: false },
+    { href: '/express', icon: MessageCircle, label: t.express, short: t.expressShort, tone: 'tone-pink', active: pathname === '/express', sub: false, inServices: false },
+    { href: '/notes', icon: NotebookPen, label: t.importantNotes, short: t.notesTitle, tone: 'tone-green', active: pathname === '/notes', sub: false, inServices: false },
+    { href: '/my-klaro', icon: BookmarkCheck, label: t.myKlaro, short: t.myKlaro, tone: 'tone-purple', active: pathname === '/my-klaro', sub: false, inServices: false },
   ]
 }
 
@@ -68,17 +72,17 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
     <div className="flex flex-col gap-6">
       <nav aria-label={t.mainNav}>
         <ul className="flex flex-col gap-1">
-          {links.map(({ href, icon: Icon, label, tone, active }) => (
+          {links.map(({ href, icon: Icon, label, tone, active, sub }) => (
             <li key={href} className={tone}>
               <Link
                 href={href}
                 onClick={onNavigate}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 transition ${active ? 'bg-tone-soft font-black text-tone' : 'font-bold text-foreground hover:bg-muted'}`}
+                className={`relative flex items-center gap-3 rounded-xl py-2 pr-3 transition ${sub ? 'ml-6 min-h-11 border-l-2 border-border pl-4' : 'min-h-12 pl-3'} ${active ? 'bg-tone-soft font-black text-tone' : 'font-bold text-foreground hover:bg-muted'}`}
               >
-                {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-1.5 rounded-full bg-tone" />}
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-tone text-tone-on' : 'bg-tone-soft text-tone'}`}>
-                  <Icon size={20} aria-hidden="true" />
+                {active && !sub && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-1.5 rounded-full bg-tone" />}
+                <span className={`flex shrink-0 items-center justify-center rounded-lg ${sub ? 'h-8 w-8' : 'h-9 w-9'} ${active ? 'bg-tone text-tone-on' : 'bg-tone-soft text-tone'}`}>
+                  <Icon size={sub ? 18 : 20} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 [overflow-wrap:normal]">{label}</span>
               </Link>

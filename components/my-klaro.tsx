@@ -2,15 +2,15 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, BookmarkCheck, Check, CircleAlert, FileCheck2, History, Minus, Trash2, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BookmarkCheck, Check, CircleAlert, FileCheck2, History, Minus, NotebookPen, Trash2, X, type LucideIcon } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
-import { PROGRESS_STEPS, useMyKlaro, type DocumentStatus } from './my-klaro-store'
+import { MAX_NOTES, PROGRESS_STEPS, useMyKlaro, type DocumentStatus } from './my-klaro-store'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
-import { SavedNotes } from './saved-notes'
+import { FeatureCard } from './feature-card'
 
 // Common documents people are asked for. Only names: no numbers, photos or uploads.
 const documentIds = ['national-id', 'birth-certificate', 'philhealth-id', 'drivers-license', 'barangay-clearance', 'other-id']
@@ -28,7 +28,7 @@ const headingIcon = 'flex h-11 w-11 shrink-0 items-center justify-center rounded
 export function MyKlaro({ services }: { services: Service[] }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
-  const { documents, saved, recent, progress, setDocument, toggleSaved, clearAll } = useMyKlaro()
+  const { documents, saved, recent, progress, notes, setDocument, toggleSaved, clearAll } = useMyKlaro()
   const [confirming, setConfirming] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -108,7 +108,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
         </section>
       )}
 
-      <SavedNotes services={services} />
+      <FeatureCard href="/notes" icon={NotebookPen} tone="tone-green" title={t.importantNotes} extra={t.notesCount(notes.length, MAX_NOTES)} text={t.notesPageIntro} action={t.openNotes} />
 
       <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
         <h2 id="documents-title" className={heading}><span className={headingIcon}><FileCheck2 size={22} aria-hidden="true" /></span> {t.myDocuments}</h2>

@@ -23,7 +23,8 @@ const generalIcons = [FileText, CircleHelp, ClipboardList, HeartHandshake, Messa
  * read aloud. Service phrases come from each guide, in both languages, so the
  * other language can be shown underneath for the staff.
  */
-export function CommunicationBoard({ services = [] }: { services?: Service[] }) {
+export function CommunicationBoard({ services = [], asPage = false }: { services?: Service[]; asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2'
   const { language } = useKlaroSettings()
   const t = copy[language]
   const speech = useKlaroSpeech()
@@ -50,8 +51,8 @@ export function CommunicationBoard({ services = [] }: { services?: Service[] }) 
       <div className="flex flex-col items-start gap-3 @2xl:flex-row">
         <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
-          <h2 id="communicate-title" className="break-words text-2xl font-black">{t.express}</h2>
-          <p className="text-muted-foreground">{t.expressText}</p>
+          <Heading id="communicate-title" className="break-words text-2xl font-black @2xl:text-3xl">{t.express}</Heading>
+          <p className="text-muted-foreground">{asPage ? t.expressPageIntro : t.expressText}</p>
         </div>
       </div>
 

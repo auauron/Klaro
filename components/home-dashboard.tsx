@@ -2,14 +2,13 @@
 
 import { useMemo } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Building2, Landmark, Search, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Building2, Landmark, MessageCircle, NotebookPen, Search, type LucideIcon } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
 import { ServiceCard } from './service-card'
-import { CommunicationBoard } from './communication-board'
+import { FeatureCard } from './feature-card'
 import { ContinueCard } from './continue-card'
-import { StaffNotes } from './staff-notes'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
@@ -116,9 +115,10 @@ export function HomeDashboard({ services }: { services: Service[] }) {
         </div>
       </section>
 
-      <CommunicationBoard services={services} />
-
-      <StaffNotes />
+      <section aria-label={t.express} className="grid grid-cols-1 gap-4 @3xl:grid-cols-2">
+        <FeatureCard href="/express" icon={MessageCircle} tone="tone-pink" title={t.express} text={t.expressPageIntro} action={t.openExpress} />
+        <FeatureCard href="/notes" icon={NotebookPen} tone="tone-green" title={t.importantNotes} text={t.notesPageIntro} action={t.openNotes} />
+      </section>
     </div>
   )
 }
