@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Building2, Landmark } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
@@ -16,6 +16,8 @@ import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { VerificationSummary } from './verification'
 import { SaveService } from './save-service'
+import { ProgressTracker } from './progress-tracker'
+import { useMyKlaro } from './my-klaro-store'
 
 /**
  * One service guide as a full page, with the same structure for every
@@ -30,6 +32,9 @@ export function ServicePage({ service }: { service: Service }) {
   const other = language === 'en' ? 'fil' : 'en'
   const otherText = useMemo(() => service.filipino ? guideText(localize(service, other), other) : '', [service, other])
   const speech = useKlaroSpeech()
+  // Remember this guide for "Continue where you left off" (on this device only).
+  const { markViewed } = useMyKlaro()
+  useEffect(() => { markViewed(service.slug) }, [service.slug, markViewed])
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
   const national = service.level === 'National'
@@ -110,6 +115,8 @@ export function ServicePage({ service }: { service: Service }) {
           </ul>
         </nav>
       )}
+
+      <ProgressTracker slug={service.slug} sections={sections} language={language} />
 
       <ServiceGuideDetails service={localized} language={language} onAsk={askFromGuide} />
       {!service.sources?.length && <p className="text-sm leading-relaxed text-muted-foreground">{t.unverified}</p>}

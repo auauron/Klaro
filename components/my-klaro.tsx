@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, BookmarkCheck, Check, CircleAlert, FileCheck2, Minus, Trash2, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BookmarkCheck, Check, CircleAlert, FileCheck2, History, Minus, Trash2, X, type LucideIcon } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
-import { useMyKlaro, type DocumentStatus } from './my-klaro-store'
+import { PROGRESS_STEPS, useMyKlaro, type DocumentStatus } from './my-klaro-store'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 
@@ -27,7 +27,7 @@ const headingIcon = 'flex h-11 w-11 shrink-0 items-center justify-center rounded
 export function MyKlaro({ services }: { services: Service[] }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
-  const { documents, saved, setDocument, toggleSaved, clearAll } = useMyKlaro()
+  const { documents, saved, recent, progress, setDocument, toggleSaved, clearAll } = useMyKlaro()
   const [confirming, setConfirming] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -35,6 +35,11 @@ export function MyKlaro({ services }: { services: Service[] }) {
     () => saved.map(slug => services.find(service => service.slug === slug)).filter((service): service is Service => Boolean(service)).map(service => localize(service, language)),
     [saved, services, language],
   )
+  const recentServices = useMemo(
+    () => recent.map(slug => services.find(service => service.slug === slug)).filter((service): service is Service => Boolean(service)).map(service => localize(service, language)),
+    [recent, services, language],
+  )
+  const progressText = (slug: string) => t.progressCount(progress[slug]?.length ?? 0, PROGRESS_STEPS)
   const statusNames: Record<DocumentStatus, string> = { have: t.haveIt, need: t.needIt, na: t.notApplicable }
   const have = documentIds.filter(id => documents[id] === 'have').length
   const need = documentIds.filter(id => documents[id] === 'need').length
@@ -59,6 +64,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-black leading-snug">{service.title}</span>
                   <span className="block text-muted-foreground">{service.office}</span>
+                  <span className="block text-sm font-black text-tone">{progressText(service.slug)}</span>
                 </span>
                 <span className="flex w-full flex-wrap gap-2">
                   <Link href={`/services/${service.slug}`} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-tone px-4 font-extrabold text-tone-on">
@@ -80,6 +86,26 @@ export function MyKlaro({ services }: { services: Service[] }) {
           </div>
         )}
       </section>
+
+      {recentServices.length > 0 && (
+        <section aria-labelledby="recent-title" className="tone-purple rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <h2 id="recent-title" className={heading}><span className={headingIcon}><History size={22} aria-hidden="true" /></span> {t.recentlyViewed}</h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {recentServices.map(service => (
+              <li key={service.slug} className={toneFor(service.slug)}>
+                <Link href={`/services/${service.slug}`} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-3 transition hover:border-tone">
+                  <span className="flex h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1"><ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-black leading-snug">{service.title}</span>
+                    <span className="block text-sm font-bold text-tone">{progressText(service.slug)}</span>
+                  </span>
+                  <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-tone" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <h2 id="documents-title" className={heading}><span className={headingIcon}><FileCheck2 size={22} aria-hidden="true" /></span> {t.myDocuments}</h2>
