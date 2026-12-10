@@ -31,7 +31,6 @@ export function ContinueCard({ services, language }: { services: Service[]; lang
           <History size={16} aria-hidden="true" /> {t.continueTitle}
         </h2>
         <p className="mt-1 text-xl font-black leading-snug">{service.title}</p>
-        <p className="font-bold text-muted-foreground">{t.progressCount(done, PROGRESS_STEPS)}</p>
       </div>
       <Link href={`/services/${service.slug}`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-tone px-6 font-extrabold text-tone-on @2xl:w-auto">
         {t.continueButton} <span className="sr-only">: {service.title}</span> <ArrowRight size={18} aria-hidden="true" />

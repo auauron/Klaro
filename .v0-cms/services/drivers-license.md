@@ -102,6 +102,75 @@ prices:
     amount: "₱685"
 fees: 'LTO''s e-learning manual lists ₱250 for a Student Permit (₱100 application fee + ₱150 permit fee) and ₱685 for a new Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). If amounts differ, the LTO Citizen''s Charter prevails. Confirm the current fees with the LTO before paying.'
 original: 'A new DL is valid for five (5) years reckoned from the date of birth of the licensee, unless sooner revoked or suspended.'
+guide:
+  options:
+    - id: "student-permit"
+      title: "Student Permit"
+      summary: "The first stage. You need it before any driver's license."
+      price: "Student Permit"
+      requirements:
+        - title: "Birth certificate or passport"
+          detail: "PSA or local civil registry authenticated birth certificate, or your passport."
+          icon: "id"
+        - title: "Medical certificate"
+          detail: "From an LTO-accredited medical clinic."
+          icon: "medical"
+        - title: "APL form"
+          detail: "A duly accomplished Application for Permits and Licenses."
+          icon: "form"
+        - title: "15-hour Theoretical Driving Course"
+          detail: "Completed before you apply."
+          icon: "course"
+        - title: "Marriage certificate"
+          detail: "Married women: PSA marriage certificate."
+          conditional: true
+          icon: "document"
+        - title: "Parent or guardian consent"
+          detail: "If you are under 18."
+          more: "Bring the consent with the parent's or guardian's valid government ID bearing photo and signature."
+          conditional: true
+          icon: "person"
+        - title: "TIN"
+          detail: "If you are employed."
+          conditional: true
+          icon: "document"
+      steps:
+        - title: "Finish the 15-hour Theoretical Driving Course"
+        - title: "Get a medical certificate"
+          detail: "From an LTO-accredited medical clinic."
+        - title: "Apply for the Student Permit"
+          detail: "Bring your documents and medical certificate."
+          more: "Follow the current LTO Citizen's Charter for the application."
+    - id: "non-professional"
+      title: "First Non-Professional Driver's License"
+      summary: "For Student Permit holders getting their first license."
+      price: "New Driver's License"
+      requirements:
+        - title: "Student Permit"
+          detail: "Valid, and held for at least one month."
+          icon: "id"
+        - title: "Practical Driving Course certificate"
+          detail: "Proof that you completed the course."
+          more: "From an LTO-accredited driving school, LTO Driver's Education Center or LTO-accredited TESDA training center."
+          icon: "course"
+        - title: "APL form"
+          detail: "A duly accomplished Application for Permits and Licenses."
+          icon: "form"
+        - title: "Medical certificate"
+          detail: "From an LTO-accredited medical clinic."
+          icon: "medical"
+        - title: "Parent or guardian consent"
+          detail: "If you are 17."
+          conditional: true
+          icon: "person"
+      steps:
+        - title: "Hold your Student Permit for at least one month"
+        - title: "Finish the Practical Driving Course"
+          detail: "At an LTO-accredited driving school."
+        - title: "Pass the theoretical and practical exams"
+          detail: "The automated theoretical exam, then the practical exam."
+        - title: "Apply for the license"
+          detail: "With your Student Permit, APL form and medical certificate."
 sources:
   - label: LTO licensing overview (license types)
     url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9FFEEEF31440E02E0530D28780AEEFC'

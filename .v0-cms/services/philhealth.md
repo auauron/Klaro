@@ -66,6 +66,37 @@ steps:
   - Informal economy members are instructed to pay the necessary premium contribution using their PhilHealth ID number.
 fees: Contributions depend on membership category and applicable rates. Confirm the current amount and schedule with PhilHealth.
 original: 'Fill out two (2) copies of the PhilHealth Member Registration Form (PMRF)'
+guide:
+  options:
+    - id: "employed"
+      title: "I am employed"
+      summary: "Your employer's HR registers you (formal economy)."
+      requirements:
+        - title: "PMRF form"
+          detail: "The PhilHealth Member Registration Form, filled out."
+          icon: "form"
+        - title: "Your PhilHealth number (PIN)"
+          detail: "If you already have one, give it to your new employer instead."
+          conditional: true
+          icon: "id"
+      steps:
+        - title: "Fill out the PMRF"
+        - title: "Give it to your employer's HR"
+        - title: "Wait for your Member Data Record and PhilHealth ID card"
+    - id: "informal"
+      title: "I have no employer"
+      summary: "Self-employed or informal work: you register yourself (informal economy)."
+      requirements:
+        - title: "Two copies of the PMRF"
+          detail: "The PhilHealth Member Registration Form, filled out."
+          icon: "form"
+      steps:
+        - title: "Fill out two copies of the PMRF"
+        - title: "Submit them at a PhilHealth office"
+          detail: "A Local Health Insurance Office (LHIO) or PhilHealth Express."
+        - title: "Get your Member Data Record and PhilHealth ID card"
+        - title: "Pay your contributions"
+          detail: "Using your PhilHealth number."
 sources:
   - label: PhilHealth formal economy registration
     url: https://www.philhealth.gov.ph/members/formal/registration.php
