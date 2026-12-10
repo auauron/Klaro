@@ -17,6 +17,8 @@ const csp = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Hide the Next.js "N" development indicator; it sat over the phone bottom bar while developing.
+  devIndicators: false,
   outputFileTracingIncludes: { '/**': ['./.v0-cms/**/*.md'] },
   async headers() {
     return [{ source: '/:path*', headers: [

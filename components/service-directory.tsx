@@ -5,7 +5,7 @@ import { Building2, Landmark, LayoutGrid, Search } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
-import { ServiceCard } from './service-card'
+import { ServiceRow } from './service-card'
 import { useKlaroSettings } from './settings-provider'
 
 /**
@@ -44,21 +44,34 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
   const HeadingIcon = level === 'Local' ? Building2 : level === 'National' ? Landmark : LayoutGrid
   const headingTone = level === 'Local' ? 'tone-orange' : level === 'National' ? 'tone-purple' : 'tone-teal'
 
+  // Phones and tablets: the top bar already names the page, so the search comes
+  // first, then one metadata line, the filter, and compact rows. Wide screens
+  // keep the full heading.
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="services-title">
-        <div className={`${headingTone} flex flex-col items-start gap-3 @2xl:flex-row @2xl:items-center @2xl:gap-4`}>
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md">
+        <div className={`${headingTone} flex flex-col items-start lg:mb-5 lg:flex-row lg:items-center lg:gap-4`}>
+          <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md lg:flex">
             <HeadingIcon size={32} aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <h1 id="services-title" className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{heading}</h1>
-            <p className="mt-1 text-lg text-muted-foreground">{intro}</p>
+            <h1 id="services-title" className="sr-only lg:not-sr-only lg:text-4xl lg:font-black">{heading}</h1>
+            <p className="mt-1 hidden text-lg text-muted-foreground lg:block">{intro}</p>
           </div>
         </div>
 
+        <div className="relative">
+          <Search size={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <label htmlFor="search" className="sr-only">{t.search}</label>
+          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full rounded-2xl border border-border bg-card py-3 pl-12 pr-4 text-base font-bold text-foreground placeholder:text-muted-foreground lg:py-4 lg:text-lg" />
+        </div>
+        <p className="mt-2 text-sm font-bold text-muted-foreground">
+          <span className="lg:hidden">{intro} • </span>
+          <span aria-live="polite">{t.results(filtered.length)}</span>
+        </p>
+
         {!level && (
-          <div role="group" aria-label={t.filter} className="mt-4 flex w-fit flex-wrap rounded-xl border border-border bg-card p-1">
+          <div role="group" aria-label={t.filter} className="mt-3 flex w-fit flex-wrap rounded-xl border border-border bg-card p-1">
             {(['All', 'National', 'Local'] as const).map(item => (
               <button
                 key={item}
@@ -73,15 +86,9 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
           </div>
         )}
 
-        <div className="relative mt-5">
-          <Search size={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <label htmlFor="search" className="sr-only">{t.search}</label>
-          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full rounded-2xl border border-border bg-card py-4 pl-12 pr-4 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
-        </div>
-        <p aria-live="polite" className="mt-3 text-sm font-bold text-muted-foreground">{t.results(filtered.length)}</p>
-        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
+        <ul className="mt-4 grid grid-cols-1 gap-3 @3xl:grid-cols-2">
           {filtered.map(service => (
-            <li key={service.slug}><ServiceCard service={service} language={language} /></li>
+            <li key={service.slug}><ServiceRow service={service} language={language} /></li>
           ))}
         </ul>
         {filtered.length === 0 && <p className="mt-4 rounded-2xl bg-card p-6 text-center text-muted-foreground">{t.noResults}</p>}

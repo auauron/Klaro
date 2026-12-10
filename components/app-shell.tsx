@@ -1,12 +1,12 @@
 'use client'
 
 import { useRef, useState, type ReactNode } from 'react'
-import { Accessibility, ArrowUp } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
 import { Brand, SidebarContent } from './sidebar'
 import { AccessibilityPanel } from './accessibility-panel'
-import { HeaderBack } from './header-back'
+import { MobileTopBar } from './header-back'
 import { MobileNav } from './mobile-nav'
 import { SelectToSpeech } from './select-to-speech'
 import { ContrastFilters } from './contrast-filters'
@@ -38,13 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SidebarContent idPrefix="side" onOpenSettings={openSettings} />
           </aside>
 
-          <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-card/95 px-3 py-2 backdrop-blur lg:hidden">
-            <HeaderBack />
-            <div className="min-w-0 flex-1"><Brand /></div>
-            <button type="button" onClick={openSettings} aria-haspopup="dialog" aria-expanded={settingsOpen} aria-label={t.openMenu} className="tone-pink inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone">
-              <Accessibility size={24} aria-hidden="true" />
-            </button>
-          </header>
+          <MobileTopBar onOpenSettings={openSettings} settingsOpen={settingsOpen} />
 
           {/* Bottom padding on phones keeps the last content clear of the bottom navigation. */}
           <div className="flex min-h-screen min-w-0 flex-1 flex-col pb-24 lg:pb-0">

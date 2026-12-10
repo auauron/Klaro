@@ -27,7 +27,7 @@ export function MobileNav() {
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-16 flex-col items-center justify-center gap-1 px-1 py-2 text-center text-sm leading-tight [overflow-wrap:normal] ${current ? 'font-black text-tone' : 'font-bold text-muted-foreground'}`}
               >
-                <span className={`flex h-8 w-12 items-center justify-center rounded-full ${current ? 'bg-tone text-tone-on' : ''}`}>
+                <span className={`flex h-8 w-12 items-center justify-center rounded-full ${current ? 'bg-tone-soft text-tone' : ''}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 {short}

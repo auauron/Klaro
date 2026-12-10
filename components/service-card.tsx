@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Building2, Landmark } from 'lucide-react'
+import { ArrowRight, Building2, ChevronRight, Landmark } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { copy, type Language } from './klaro-copy'
 import { toneFor } from './service-icons'
@@ -33,6 +33,35 @@ export function ServiceCard({ service, language }: { service: Service; language:
           {t.view} <ArrowRight size={18} aria-hidden="true" className="transition group-hover:translate-x-1" />
         </span>
       </span>
+    </Link>
+  )
+}
+
+/**
+ * Compact row for one service, used in the service lists: picture on the left,
+ * name, office and level in the middle, and a chevron on the right. The whole
+ * row is the link.
+ */
+export function ServiceRow({ service, language }: { service: Service; language: Language }) {
+  const t = copy[language]
+  const national = service.level === 'National'
+  return (
+    <Link
+      href={`/services/${service.slug}`}
+      className={`${toneFor(service.slug)} group flex h-full flex-row items-center gap-4 rounded-2xl border border-border bg-card p-4 transition hover:border-tone hover:shadow-md`}
+    >
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-border">
+        <ServiceArt slug={service.slug} sizes="64px" className="h-full w-full" />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <span className="text-base font-bold leading-snug">{service.title}</span>
+        <span className="text-sm leading-snug text-muted-foreground">{service.office}</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-tone-soft px-2 py-0.5 text-xs font-extrabold text-tone">
+          {national ? <Landmark size={12} aria-hidden="true" /> : <Building2 size={12} aria-hidden="true" />}
+          {national ? t.national : t.local}
+        </span>
+      </span>
+      <ChevronRight size={22} aria-hidden="true" className="shrink-0 text-tone transition group-hover:translate-x-0.5" />
     </Link>
   )
 }
