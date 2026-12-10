@@ -1,123 +1,350 @@
 # Klaro
 
-**Your Service Beyond Words.** Klaro helps people in the Philippines find a government service, understand what to prepare, and ask for help at the counter. It works in English and Filipino, and every page can be read aloud, enlarged, and changed to a higher-contrast or color-blind-friendly view.
+<p align="center">
+  <img src="public/klaro-text-with-tagline.png" alt="Klaro: Service Beyond Words." width="360">
+</p>
 
-Klaro does not issue documents or submit applications, and it is not an official government website. It points people to the official office or website, and always says when a detail still needs confirming.
+<p align="center"><b>Your Service Beyond Words.</b></p>
 
-## What is in the app
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#setup-and-run">Setup</a> ·
+  <a href="#known-limitations">Limitations</a>
+</p>
 
-The app covers exactly four services:
+---
 
-| Service | Level |
-| --- | --- |
-| PSA Birth Certificate | National |
-| PhilHealth Membership | National |
-| Driver's License | National |
-| Barangay Clearance (Barangay San Juan, Molo, Iloilo City) | Local |
+## Screenshots
 
-Pages:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light mode, with the Continue where you left off card"><br><sub><b>Home</b>: search, continue where you left off, popular services, and Express your need.</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-dark.png" alt="Home page in dark mode"><br><sub><b>Dark mode</b>: a dark navy theme built for readability, not an inverted light one.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/guide-barangay-clearance.png" alt="Barangay Clearance guide marked Needs confirmation"><br><sub><b>Service guide</b>: verification status, official sources, and clearly marked unconfirmed local details.</sub></td>
+    <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Your progress tracker on a service guide"><br><sub><b>Your progress</b>: four preparation steps you tick yourself, each linking to the part of the guide that helps.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/my-klaro.png" alt="My Klaro page with saved services and document checklist"><br><sub><b>My Klaro</b>: saved services and a personal document checklist, kept on this device.</sub></td>
+    <td width="50%"><img src="docs/screenshots/express-your-need.png" alt="Express your need phrase board with topics"><br><sub><b>Express your need</b>: service-specific phrases for the counter, shown in large text or read aloud.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/accessibility-panel-dark.png" alt="Accessibility settings panel in dark mode" width="60%"><br><sub><b>Accessibility settings</b>: language, appearance, contrast, text size, reading aloud and the magnifier, in a panel that slides in from the side (or rises from the bottom on phones).</sub></td>
+  </tr>
+</table>
 
-| Page | Address |
-| --- | --- |
-| Home | `/` |
-| All services | `/services` |
-| National services | `/services/national` |
-| Local services | `/services/local` |
-| One service guide | `/services/birth-certificate`, `/services/philhealth`, `/services/drivers-license`, `/services/barangay-clearance` |
-| Accessibility settings | `/accessibility` |
+---
 
-Accessibility features:
+## What Klaro is
 
-- English and Filipino, with real translated labels (not machine translation at runtime).
-- Text sizes of 100%, 125%, 150%, 170% and 200%.
-- Standard, high and low contrast themes.
-- Protanopia, deuteranopia and tritanopia simulation filters, plus grayscale. These are real color remapping filters, not tints.
-- Read aloud with Play, Pause, Resume and Stop on every guide, the phrase board, the full-screen message and the whole page.
-- Optional select-to-speech: select any text and it is read out.
-- A movable screen magnifier that can be used with the mouse or arrow keys.
-- A persistent accessibility button on every page that opens all controls, including Reset display.
-- Large tap targets, visible focus, keyboard operation, and dialogs that keep focus inside and close with Escape.
+Klaro helps people in the Philippines find a government service, understand what to prepare, and ask for help at the counter. It is built for people who find long forms, complicated instructions or speaking up difficult, including people who are deaf or hard of hearing, people with reading difficulties, and people who cannot speak but can read.
 
-Settings are saved in the browser (`localStorage`) on that device only. There is no account and no server.
+Klaro is a guide, not a government service. It does not issue documents, submit applications or approve anything. It points people to the official office or website, and it always says when a detail still needs confirming.
 
-## Run it on your computer
+## Background
 
-You need [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io).
+Government services in the Philippines are spread across national agencies (PSA, PhilHealth, LTO) and local government units. Each has its own rules, forms and office hours, and the official pages are often long and hard to follow. Many people only learn what they need after they have already queued at the counter.
 
-```bash
-pnpm install   # download the packages (first time only)
-pnpm dev       # start the app at http://localhost:3000
-pnpm build     # check that everything compiles before you push
-pnpm start     # serve the production build
+Klaro puts the most common steps in one place, in plain language, in English and Filipino, with a visual checklist and a way to show a message to staff without speaking. It was built as an accessibility-first project for a hackathon, with the aim that every feature works without an account and without sending personal information anywhere.
+
+### Scope
+
+Klaro covers exactly four services. Do not add others without checking with the project owner.
+
+| Service | Level | Office |
+| --- | --- | --- |
+| PSA Birth Certificate | National | Philippine Statistics Authority |
+| PhilHealth Membership | National | PhilHealth |
+| Driver's License (student permit and first non-professional license) | National | Land Transportation Office (LTO) |
+| Barangay Clearance | Local | Barangay San Juan Hall, Molo, Iloilo City |
+
+### Verification status
+
+Every guide shows how far it can be trusted:
+
+- **Verified from official source**: checked against the official sources listed on the guide, with the date it was checked.
+- **Needs confirmation**: not yet confirmed with the office. Barangay Clearance is marked this way, because barangays set their own requirements and fees.
+- **Not yet verified**: no check has been recorded.
+
+News articles are kept apart from official sources and labelled as news references.
+
+---
+
+## Features
+
+### Finding a service
+- **Search** on the home page and on the services page. Search also matches old agency names and Filipino words (`keywords` in each guide).
+- **Browse by level**: national and local services each have their own page.
+- **Continue where you left off**: the home page shows the guide you opened last, with your progress.
+
+### Service guides
+Each guide is one page with the same structure:
+- A short description and the main button (the official website, or a tap-to-call link).
+- **Verification**: status, date checked, responsible office, scope, official sources and any news references.
+- **In simple words**: a plain-language summary that is read aloud on request.
+- **Ask the staff**: questions you can tap to show full screen at the counter.
+- **What to prepare**: a checklist with progress, remembered on your device.
+- **What to do**: numbered steps.
+- **Who this applies to**, **Fees** (large price tags where the official source gives a fixed amount), and a **Before you go** reminder.
+- **Your progress**: four preparation steps you tick yourself. It does not mean the application was submitted or approved.
+- **Save** to My Klaro.
+
+### Express your need
+A board for alternative communication, on the home page:
+- Choose a topic (General, or one of the four services) and tap a phrase, or type your own message.
+- **Show to staff** opens the message in very large text, with the Filipino version underneath when the phrase has one.
+- **Read aloud** and **Read in Filipino** with Pause and Stop.
+
+### My Klaro (`/my-klaro`)
+A personal checklist and saved list. No account is needed.
+- **Saved services**, with Open guide and Remove.
+- **Recently viewed**.
+- **My documents**: mark each document as *Have it*, *Need it* or *Not applicable*. This is only a personal checklist. Klaro never asks for ID numbers, photos or uploads, and never checks whether a document is valid.
+- **Clear My Klaro data** removes all of it (and the guide checklist ticks) after a confirmation. Display settings are kept.
+
+### Accessibility
+- **English and Filipino**, switched from the sidebar, the settings panel or the Accessibility page. Interface labels and service guides are translated; guides without a Filipino version say so.
+- **Text size** from 100% to 200%, with layouts that grow instead of breaking.
+- **Light, Dark and System default** appearance. System default follows the device, and is the starting choice.
+- **Contrast**: Standard, High and Low, each with its own light and dark version.
+- **Color filters** for protanopia, deuteranopia and tritanopia, and **grayscale**.
+- **Read aloud** of guides, phrases and whole pages, with Pause, Resume and Stop. Choose a **Female or Male** voice.
+- **Read selected text aloud** (select-to-speech).
+- **Screen magnifier** that follows the pointer or the arrow keys, and also enlarges the sidebar.
+- **Reset** returns every setting to its default.
+- Settings are saved on the device and apply to every page, including after a reload.
+- Keyboard use throughout: a skip link, visible focus, dialogs that keep focus inside and close with Escape.
+
+Settings and My Klaro data are stored only in the browser (`localStorage`). Nothing is sent to a server.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Content
+    MD[".v0-cms/services/*.md<br/>one file per guide"]
+    SCHEMA["lib/service-schema.ts<br/>field rules"]
+  end
+  subgraph App["Next.js app (static pages)"]
+    LAYOUT["Root layout<br/>start-up script:<br/>theme, contrast, text size"]
+    SHELL["AppShell<br/>sidebar, header, footer"]
+    PAGES["Pages<br/>home, services, guides,<br/>My Klaro, accessibility"]
+    STATE["SettingsProvider<br/>and SpeechProvider"]
+  end
+  subgraph Browser["On the device only"]
+    LS[("localStorage<br/>klaro-settings, klaro-my,<br/>checklist ticks")]
+    VOICES["Browser voices<br/>Web Speech API"]
+  end
+  MD --> SCHEMA --> PAGES
+  LAYOUT --> SHELL --> PAGES
+  STATE --> SHELL
+  PAGES <--> STATE
+  STATE <--> LS
+  STATE --> VOICES
 ```
 
-The app is fully static. There is no database, login or backend.
+### Tech stack
+- **Next.js 16** (App Router), **React 19**, **TypeScript**
+- **Tailwind CSS 4** with CSS variables for colors (`app/globals.css`)
+- **lucide-react** icons
+- **v0-cms** for reading the service guides, with **zod** rules for their fields (`lib/service-schema.ts`)
+- Browser **Web Speech API** for reading aloud, using the voices installed on the device
+- **pnpm** as the package manager
+
+There is no database, no login, and no backend API. The app is built as static pages.
+
+### Folder layout
+
+```
+app/                      Routes and global styles
+  layout.tsx              Root layout; start-up script that sets theme, contrast and text size before the first paint
+  page.tsx                Home (/)
+  services/page.tsx       All services (/services)
+  services/national/      National services
+  services/local/         Local services
+  services/[slug]/        One service guide, built from .v0-cms/services
+  accessibility/          Accessibility settings
+  my-klaro/               My Klaro
+  not-found.tsx           Page not found
+  globals.css             Colors, themes, contrast modes, color filters, focus styles
+  assets/icons/           Illustrations of the four documents
+components/               Shared UI (see "Where things are" below)
+lib/
+  service-schema.ts       Rules for every field in a guide
+  cms.ts                  Loads guides through v0-cms
+  localize.ts             Chooses the Filipino text of a guide where it exists
+.v0-cms/services/         The four service guides (Markdown, one file per service)
+public/                   Logos and images
+```
+
+### How a page is built
+1. The **root layout** (`app/layout.tsx`) runs a small script before anything is painted. It reads the saved settings and sets the theme, contrast and text size on `<html>`, so there is no flash of the wrong look.
+2. **`SettingsProvider`** (`components/settings-provider.tsx`) holds every display setting in one place and saves changes. Any component reads them with `useKlaroSettings()`.
+3. **`SpeechProvider`** (`components/speech-provider.tsx`) owns reading aloud, so a reading can continue across pop-ups and is stopped when the page changes.
+4. **`AppShell`** (`components/app-shell.tsx`) draws the sidebar on wide screens, the top bar and menu on phones, and the footer. The magnifier can enlarge everything inside it.
+5. The **page** (for example `app/services/[slug]/page.tsx`) loads its data from `cms` and renders a component such as `ServicePage`.
+
+### Data flow for a service guide
+1. Each `.v0-cms/services/<slug>.md` file is checked against `lib/service-schema.ts` when the app builds. A missing field, an unsafe link (not `https://`) or a wrong date format stops the build with a message.
+2. `app/services/[slug]/page.tsx` builds one page per file (`generateStaticParams`). Any other address returns not found.
+3. `localize()` swaps in the Filipino fields when the language is Filipino and a translation exists.
+4. Verification status is decided by `statusOf()` in `components/verification.tsx`. A guide only counts as verified when it has a checked date and at least one official source.
+
+### Storage on the device
+| Key | Holds |
+| --- | --- |
+| `klaro-settings` | Language, contrast, text size, theme, reading speed, voice, select-to-speech |
+| `klaro-my` | Documents marked, saved services, recently viewed guides, preparation progress |
+| `klaro-checklist-<slug>` | Ticked items in a guide's "What to prepare" list |
+
+Data that is damaged or unexpected is ignored, not shown as an error. `components/my-klaro-store.ts` is the only place that reads or writes `klaro-my`.
+
+---
+
+## Setup and run
+
+### What you need
+- **Node.js 20.9 or newer** (required by Next.js 16; the project was tested with Node 24).
+- **pnpm** (`npm install -g pnpm`, or see pnpm.io).
+- A modern browser: Chrome, Edge, Firefox or Safari. Read aloud depends on the browser and the device's voices. Microsoft Edge on Windows has Filipino voices built in.
+
+### Steps
+
+1. **Get the code.**
+   ```bash
+   git clone <repository-url> klaro
+   cd klaro
+   ```
+
+2. **Install the packages.**
+   ```bash
+   pnpm install
+   ```
+
+3. **Start the development server.**
+   ```bash
+   pnpm dev
+   ```
+   Open **http://localhost:3000** in the browser. Changes you save reload automatically.
+
+4. **Check that it builds** before you commit or push. This also checks every service guide.
+   ```bash
+   pnpm build
+   ```
+
+5. **Run the built version** (optional, closer to how it will be deployed).
+   ```bash
+   pnpm start
+   ```
+   This serves the output of `pnpm build` at http://localhost:3000.
+
+### Environment variables
+None are needed to run locally. `VERCEL_PROJECT_PRODUCTION_URL` is read only to set the address used in link previews when deployed on Vercel; it falls back to a default when unset.
+
+### Troubleshooting
+- **Port 3000 is busy:** run `pnpm dev -p 3001` and open http://localhost:3001.
+- **A guide shows "not found" after you added it:** check that the file is in `.v0-cms/services/` and ends in `.md`, then run `pnpm build` and read the error it prints.
+- **Build fails with a schema error:** the message names the field. Check it against `lib/service-schema.ts`.
+- **Reading aloud is silent or uses an English voice for Filipino:** the browser has no Filipino voice installed. Use Microsoft Edge on Windows, or add a Filipino voice in your device's text-to-speech settings.
+- **Settings look wrong after testing:** clear the site's data in the browser, or use **Reset** in the accessibility settings.
+
+---
+
+## Editing content
+
+Each guide is a Markdown file with fields at the top. The full list and the rules are in `lib/service-schema.ts`.
+
+Rules for guide content:
+
+- Write requirements, fees and steps only from an official source, and list that source under `sources`.
+- Set `checked` (as `'YYYY-MM-DD'`) only on the day you actually check the guide.
+- Set `verification` to `verified`, `needs-confirmation` or `not-verified`.
+- If a detail is not confirmed, say so with `notice` and leave the detail out. Do not guess a fee or a requirement.
+- Put news articles under `news`, never under `sources`.
+- `simple` is the plain-language version. Write it only from the official details in the same file, and have a person compare the two.
+- `channels` says how the service is completed: `online`, `portal`, `office` or `contact`.
+- `phone` makes the main button a tap-to-call link, for example `'+63333331111,812'` (the comma waits, then dials the extension).
+- `source` is the official website the main button opens. Links must start with `https://`.
+- `prices` lists fixed amounts shown as large price tags. Only use amounts that also appear in the official fee text.
+- `location` is used for local services.
+- `keywords` are extra search words, such as old agency names or Filipino terms.
+- Put the Filipino version of each field under `filipino`. Anything missing is shown in English.
+
+Adding a new Markdown file creates its route automatically. Home-page featured services are set by `FEATURED_SLUGS` in `components/home-dashboard.tsx`.
+
+---
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
-| Service guides (the content) | `.v0-cms/services/*.md`, one file per service |
-| Rules for what a guide may contain | `lib/service-schema.ts` |
-| Loading guides and their routes | `lib/cms.ts` and `app/services/[slug]/page.tsx` |
-| Words on the page, in English and Filipino | `components/klaro-copy.ts` |
-| Home page and service cards | `components/home-dashboard.tsx`, `components/service-card.tsx` |
-| Service directory (search and filters) | `components/service-directory.tsx` |
-| One full service guide page | `components/service-page.tsx`, `components/service-details.tsx` |
-| Page frame: header, navigation, footer | `components/app-shell.tsx` |
-| Saved settings and shared dialog behaviour | `components/hooks.ts`, `components/settings-provider.tsx` |
-| Accessibility controls (shared by the page and the menu) | `components/settings-controls.tsx` |
-| Floating accessibility button and menu | `components/accessibility-menu.tsx` |
+| Service guide content | `.v0-cms/services/*.md` |
+| Rules for guide fields | `lib/service-schema.ts` |
+| Loading guides and their pages | `lib/cms.ts`, `app/services/[slug]/page.tsx` |
+| Words on the page (English and Filipino) | `components/klaro-copy.ts` |
+| Home page | `components/home-dashboard.tsx` |
+| Continue where you left off | `components/continue-card.tsx` |
+| Service cards and directory | `components/service-card.tsx`, `components/service-directory.tsx` |
+| Service guide page | `components/service-page.tsx`, `components/service-details.tsx` |
+| Verification labels and sources panel | `components/verification.tsx` |
+| Progress tracker on a guide | `components/progress-tracker.tsx` |
+| Express your need (phrase board) | `components/communication-board.tsx` |
+| Full-screen message for staff | `components/show-message.tsx` |
+| My Klaro page | `components/my-klaro.tsx`, `components/my-klaro-store.ts` |
+| Save button on a guide | `components/save-service.tsx` |
+| Page frame, header and footer | `components/app-shell.tsx` |
+| Sidebar and quick settings | `components/sidebar.tsx` |
+| Settings state and saving | `components/hooks.ts`, `components/settings-provider.tsx` |
+| Accessibility settings (page and panel) | `components/settings-controls.tsx`, `components/accessibility-panel.tsx`, `components/display-settings.tsx` |
+| Language, theme and flag controls | `components/language-toggle.tsx`, `components/theme-toggle.tsx`, `components/flags.tsx` |
+| Contrast modes, color filters, colors | `app/globals.css`, `components/contrast-filters.tsx` |
 | Reading aloud | `components/speech-provider.tsx`, `components/read-aloud.tsx`, `components/select-to-speech.tsx` |
-| Contrast themes and color filters | `app/globals.css`, `components/contrast-filters.tsx` |
 | Screen magnifier | `components/screen-magnifier.tsx` |
-| Full-screen "Show to staff" message | `components/show-message.tsx` |
-| Colors, spacing and text-size rules | `app/globals.css` |
+| Page not found | `app/not-found.tsx`, `components/not-found-message.tsx` |
 
-## Editing a service guide
+---
 
-Each guide is a Markdown file with fields at the top. Read `lib/service-schema.ts` for the full list.
+## Accessibility notes for developers
 
-The important rules:
+- Use the existing color tokens (`--ui-*` and `--tone-*`) instead of fixed colors, so both light and dark themes and every contrast mode work. Text on a solid color fill uses `text-tone-on`.
+- Do not rely on color alone. Pair every color with an icon and words.
+- Icons inside buttons need an `aria-hidden="true"` attribute. Icon-only buttons need an `aria-label`.
+- Any new dialog must use the shared `useDialog` helper in `components/hooks.ts`, so focus is kept inside and Escape closes it.
+- Text must still fit at 200% size. Test at a phone width (about 390px).
+- Reading aloud uses the browser's own voices. Do not add an outside speech service without checking the privacy rules first.
 
-- Only write requirements, fees and steps that you checked on an official source, and list that source under `sources`.
-- Update `checked` (as `'YYYY-MM-DD'`) every time you re-check a guide.
-- If a detail is not confirmed, say so with `notice` and leave the detail out. Do not guess a fee or a requirement.
-- `simple` is the plain-language version. Write it only from the official details in the same file, and have a person compare the two.
-- `channels` says how the service is completed: `online`, `portal`, `office` or `contact`.
-- `phone` makes the main button a tap-to-call link. Write it like `'+63333331111,812'` (the comma waits, then dials the extension).
-- `source` is the official website the main button opens. Links must start with `https://`, or the build fails.
-- `location` is used for local services, for example `Barangay San Juan Hall (Molo, Iloilo City)`.
-- `keywords` are extra search words, such as old agency names (NSO) or Filipino terms.
-- Put the Filipino version of each field under `filipino`. Anything missing there is shown in English, and the guide says so.
+## Privacy
 
-A guide opens at `/services/<file-name-without-.md>`, for example `/services/birth-certificate`.
+- No account, login, or password.
+- No ID uploads. My Klaro does not store ID numbers, photos, disability information or other sensitive personal data.
+- No analytics or tracking scripts.
+- Everything a person enters (settings, checklists, saved services, document statuses) stays in their browser.
 
-Adding a new Markdown file creates its route automatically. The category pages group guides by `level`, but the home page's featured list is set in `components/home-dashboard.tsx` (`FEATURED_SLUGS`). Klaro's current scope is the four services listed above, so check with the project owner before adding another.
+## Testing before you push
 
-## Accessibility details
+Run `pnpm build`, then check in the browser:
 
-- Contrast is applied with `data-contrast` on the `<html>` element. Color-blind filters are SVG color matrices in `components/contrast-filters.tsx`, applied to the page content so the fixed accessibility controls stay readable.
-- Text size changes the root font size, so the layout grows with it. Long words and web addresses wrap and hyphenate instead of pushing the page sideways.
-- Read aloud uses the voices installed on the device through the browser. If no Filipino voice is installed, the app says so; it never uses an outside service.
-- The floating menu and the Accessibility page use the same controls (`components/settings-controls.tsx`), so a change in one appears in both.
-- Reset display restores English, Standard contrast, 100% text, select-to-speech off and the magnifier off.
+- Each page in English and Filipino. Labels should change, not just the selector.
+- 200% text at a phone width. Nothing should scroll sideways.
+- Each contrast mode, each color filter and grayscale, in light and dark.
+- Keyboard only: Tab through each page, open the accessibility controls and close them with Escape.
+- Read aloud on a guide: Play, Pause, Resume, Stop, and navigating away while it reads.
+- My Klaro: save a guide, mark documents, reload, then Clear and confirm everything is removed.
+- Express your need: pick a topic, tap a phrase, Show to staff, close with Escape.
+- Browser console: no errors.
 
-## Checking your changes
+## Known limitations
 
-Before pushing:
+- Read aloud depends on the voices installed on the device. Some devices have no Filipino voice.
+- Guides are only as current as their `checked` date. Re-check them against the official sources regularly.
+- Barangay Clearance requirements and fees are not confirmed by the barangay. Always ask the office.
+- The app does not translate every guide into Filipino. Missing translations are shown in English and marked as such.
 
-```bash
-pnpm build
-```
+## Acknowledgements
 
-Then, in the browser:
-
-- Open every page in English and Filipino and check the labels really change.
-- Set 200% text at a phone width (about 390px) and check nothing scrolls sideways.
-- Try each contrast mode and each color filter.
-- Use only the keyboard: Tab to the skip link, open the accessibility menu, move through every control, and close it with Escape.
-- On a guide, use Play, Pause, Resume and Stop, then change page while it is reading.
-- Tick a checklist item, reload, and check it is still ticked.
-- Choose a phrase on the home page, open "Show to staff", and close it with Escape.
-- Watch the browser console for errors.
+Built for a hackathon. Service information comes from the official sources linked in each guide. Klaro is not affiliated with the Philippine Statistics Authority, PhilHealth, the Land Transportation Office, or Barangay San Juan.
