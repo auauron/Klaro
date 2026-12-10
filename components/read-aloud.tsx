@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Square, Volume2 } from 'lucide-react'
 import { copy, type Language } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
@@ -23,11 +23,24 @@ export function ReadAloud({ text, label, lang, className = '' }: { text: string;
   const t = copy[language]
   const [mine, setMine] = useState(false)
   useEffect(() => { if (!speech.speaking) setMine(false) }, [speech.speaking])
+
+  // The buttons swap (Read aloud <-> Pause and Stop). When the focused one
+  // disappears, keep keyboard focus here on the new first button, so focus is
+  // never lost (and Escape and Tab keep working inside dialogs).
+  const focusedInside = useRef(false)
+  const first = useRef<HTMLButtonElement>(null)
+  const focusProps = { onFocus: () => { focusedInside.current = true }, onBlur: () => { focusedInside.current = false } }
+  useEffect(() => {
+    if (focusedInside.current && first.current && document.activeElement !== first.current && (document.activeElement === document.body || !document.activeElement)) first.current.focus()
+  }, [speech.speaking, mine])
+
   if (!speech.supported) return null
 
   if (!speech.speaking || !mine) {
     return (
       <button
+        ref={first}
+        {...focusProps}
         type="button"
         onClick={() => { speech.play(text, lang); setMine(true) }}
         disabled={!text.trim()}
@@ -39,8 +52,8 @@ export function ReadAloud({ text, label, lang, className = '' }: { text: string;
   }
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <button type="button" onClick={speech.paused ? speech.resume : speech.pause} className={`${speech.paused ? 'tone-green' : 'tone-orange'} ${base}`}>
+    <div {...focusProps} className={`flex flex-wrap items-center gap-2 ${className}`}>
+      <button ref={first} type="button" onClick={speech.paused ? speech.resume : speech.pause} className={`${speech.paused ? 'tone-green' : 'tone-orange'} ${base}`}>
         {speech.paused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
         {speech.paused ? t.resume : t.pause}
       </button>

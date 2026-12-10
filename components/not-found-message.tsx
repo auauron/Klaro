@@ -1,0 +1,37 @@
+'use client'
+
+import Link from 'next/link'
+import { ArrowRight, BookmarkCheck, Home, LayoutGrid, SearchX } from 'lucide-react'
+import { copy } from './klaro-copy'
+import { useKlaroSettings } from './settings-provider'
+
+/** A friendly "page not found" with clear ways back, in the chosen language. */
+export function NotFoundMessage() {
+  const { language } = useKlaroSettings()
+  const t = copy[language]
+  const links = [
+    { href: '/', label: t.home, icon: Home, tone: 'tone-blue' },
+    { href: '/services', label: t.services, icon: LayoutGrid, tone: 'tone-teal' },
+    { href: '/my-klaro', label: t.myKlaro, icon: BookmarkCheck, tone: 'tone-pink' },
+  ]
+  return (
+    <div className="mx-auto max-w-2xl">
+      <div className="tone-orange flex items-center gap-4">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md"><SearchX size={32} aria-hidden="true" /></span>
+        <h1 className="text-3xl font-black sm:text-4xl">{t.notFoundTitle}</h1>
+      </div>
+      <p className="mt-4 text-lg leading-relaxed">{t.notFoundText}</p>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+        {links.map(({ href, label, icon: Icon, tone }) => (
+          <li key={href} className={tone}>
+            <Link href={href} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-4 font-extrabold transition hover:border-tone">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={20} aria-hidden="true" /></span>
+              <span className="flex-1">{label}</span>
+              <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-tone" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

@@ -8,6 +8,7 @@ import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
 import { ServiceCard } from './service-card'
 import { CommunicationBoard } from './communication-board'
+import { ContinueCard } from './continue-card'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
@@ -87,6 +88,8 @@ export function HomeDashboard({ services }: { services: Service[] }) {
         </div>
       </section>
 
+      <ContinueCard services={services} language={language} />
+
       <section aria-labelledby="popular-title">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -112,7 +115,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
         </div>
       </section>
 
-      <CommunicationBoard />
+      <CommunicationBoard services={services} />
     </div>
   )
 }

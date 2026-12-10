@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Building2, Landmark } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
@@ -14,6 +14,10 @@ import { ServiceAction } from './service-action'
 import { ShowMessage } from './show-message'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
+import { VerificationSummary } from './verification'
+import { SaveService } from './save-service'
+import { ProgressTracker } from './progress-tracker'
+import { useMyKlaro } from './my-klaro-store'
 
 /**
  * One service guide as a full page, with the same structure for every
@@ -28,6 +32,9 @@ export function ServicePage({ service }: { service: Service }) {
   const other = language === 'en' ? 'fil' : 'en'
   const otherText = useMemo(() => service.filipino ? guideText(localize(service, other), other) : '', [service, other])
   const speech = useKlaroSpeech()
+  // Remember this guide for "Continue where you left off" (on this device only).
+  const { markViewed } = useMyKlaro()
+  useEffect(() => { markViewed(service.slug) }, [service.slug, markViewed])
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
   const national = service.level === 'National'
@@ -71,10 +78,12 @@ export function ServicePage({ service }: { service: Service }) {
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">{localized.title}</h1>
             <p className="mt-1 text-lg font-bold text-muted-foreground">{localized.office}</p>
           </div>
+          <SaveService slug={service.slug} />
         </div>
 
         <div className="flex flex-col gap-4 p-5 sm:p-7">
           {language === 'fil' && !hasTranslation && <p className="font-bold">{t.fallback}</p>}
+          <VerificationSummary service={localized} language={language} />
           <p className="text-xl leading-relaxed">{localized.description}</p>
           <div className="flex flex-wrap gap-3">
             <ServiceAction service={localized} language={language} />
@@ -106,6 +115,8 @@ export function ServicePage({ service }: { service: Service }) {
           </ul>
         </nav>
       )}
+
+      <ProgressTracker slug={service.slug} sections={sections} language={language} />
 
       <ServiceGuideDetails service={localized} language={language} onAsk={askFromGuide} />
       {!service.sources?.length && <p className="text-sm leading-relaxed text-muted-foreground">{t.unverified}</p>}

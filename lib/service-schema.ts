@@ -41,8 +41,16 @@ export const serviceSchema = z.object({
   // A phone number to call, written for a tel: link. A comma waits, then dials the local extension: '+63333331111,812'.
   phone: z.string().regex(/^\+\d{8,15}(,\d{1,6})?$/).optional(),
   checked: z.iso.date().optional(),
+  // How far the guide can be trusted, shown as a label on the guide:
+  // verified = checked against the official sources listed below;
+  // needs-confirmation = not yet confirmed with the office (e.g. local requirements);
+  // not-verified = no check recorded. A guide with no status counts as not verified.
+  verification: z.enum(['verified', 'needs-confirmation', 'not-verified']).optional(),
   original: z.string().optional(),
+  // Official government sources only.
   sources: z.array(z.object({ label: z.string(), url: httpsUrl })).optional(),
+  // News reports used for context. Never shown as official sources.
+  news: z.array(z.object({ label: z.string(), url: httpsUrl })).optional(),
   filipino: z.object(translatable).partial().extend({ title: z.string(), office: z.string(), description: z.string(), action: z.string() }).optional(),
 })
 
