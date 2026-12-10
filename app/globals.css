@@ -14,10 +14,22 @@
   --color-accent: var(--ui-accent);
   --color-accent-foreground: var(--ui-accent-foreground);
   --color-destructive: var(--ui-destructive);
+  /* A component sets one tone class (tone-blue, tone-green...) and then uses
+     bg-tone, text-tone and bg-tone-soft. Every tone passes 4.5:1 for text on
+     white and on its own soft background, in every contrast mode. */
+  --color-tone: var(--tone);
+  --color-tone-soft: var(--tone-soft);
 }
+.tone-blue { --tone: var(--t-blue); --tone-soft: var(--t-blue-soft); }
+.tone-green { --tone: var(--t-green); --tone-soft: var(--t-green-soft); }
+.tone-orange { --tone: var(--t-orange); --tone-soft: var(--t-orange-soft); }
+.tone-purple { --tone: var(--t-purple); --tone-soft: var(--t-purple-soft); }
+.tone-pink { --tone: var(--t-pink); --tone-soft: var(--t-pink-soft); }
+.tone-teal { --tone: var(--t-teal); --tone-soft: var(--t-teal-soft); }
+
 :root {
   color-scheme: light;
-  --ui-background: #f2f6fc;
+  --ui-background: #f4f7fc;
   --ui-foreground: #142a4a;
   --ui-primary: #1157ba;
   --ui-primary-foreground: #ffffff;
@@ -29,6 +41,14 @@
   --ui-accent: #f7c94e;
   --ui-accent-foreground: #142a4a;
   --ui-destructive: #d83c42;
+  --t-blue: #1157ba; --t-blue-soft: #e3eefc;
+  --t-green: #0b7244; --t-green-soft: #dcf5e8;
+  --t-orange: #ad4205; --t-orange-soft: #fdebd8;
+  --t-purple: #6a3cbc; --t-purple-soft: #eee7fb;
+  --t-pink: #b8175a; --t-pink-soft: #fce4ef;
+  --t-teal: #0b6e88; --t-teal-soft: #dbf2f7;
+  --tone: var(--t-blue); --tone-soft: var(--t-blue-soft);
+  --hero: linear-gradient(135deg, #1157ba 0%, #4b3fc0 65%, #6a3cbc 100%);
 }
 [data-contrast='low'] {
   --ui-background: #e8edf1;
@@ -43,6 +63,13 @@
   --ui-accent: #e8d59c;
   --ui-accent-foreground: #24394c;
   --ui-destructive: #a9323b;
+  --t-blue: #315c87; --t-blue-soft: #dfe7ed;
+  --t-green: #3b6650; --t-green-soft: #dde8e1;
+  --t-orange: #855130; --t-orange-soft: #ece2d8;
+  --t-purple: #5a4a80; --t-purple-soft: #e4e0ec;
+  --t-pink: #864060; --t-pink-soft: #ecdfe5;
+  --t-teal: #34606b; --t-teal-soft: #dce7ea;
+  --hero: linear-gradient(135deg, #315c87, #4d5680);
 }
 [data-contrast='high'] {
   --ui-background: #ffffff;
@@ -57,7 +84,17 @@
   --ui-accent: #ffdc45;
   --ui-accent-foreground: #000000;
   --ui-destructive: #a71919;
+  --t-blue: #003b87; --t-blue-soft: #ffffff;
+  --t-green: #00502b; --t-green-soft: #ffffff;
+  --t-orange: #7a2a00; --t-orange-soft: #ffffff;
+  --t-purple: #3d1a80; --t-purple-soft: #ffffff;
+  --t-pink: #7a0035; --t-pink-soft: #ffffff;
+  --t-teal: #004556; --t-teal-soft: #ffffff;
+  --hero: #003b87;
 }
+/* In high contrast, soft color fills become white with a solid outline. */
+[data-contrast='high'] .bg-tone-soft { box-shadow: inset 0 0 0 2px var(--tone); }
+
 /* Color-blind simulations and grayscale, applied to the page content. The
    magnifier preview lives outside the filtered wrapper, so it gets the same
    filter applied to its copy. */

@@ -11,6 +11,7 @@ import { ReadAloud } from './read-aloud'
 import { useKlaroSettings } from './settings-provider'
 import { ShowMessage } from './show-message'
 
+const phraseTones = ['tone-blue', 'tone-green', 'tone-orange', 'tone-purple', 'tone-pink', 'tone-teal']
 const phraseIcons = [FileText, CircleHelp, ClipboardList, HeartHandshake, MessageCircle, Accessibility, Ear, MessageSquareText, Coins, MapPin]
 
 /**
@@ -32,18 +33,18 @@ export function CommunicationBoard() {
   return (
     <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-primary"><MessageCircle size={22} aria-hidden="true" /></span>
+        <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-white"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
-          <h2 id="communicate-title" className="break-words text-xl font-black">{t.express}</h2>
-          <p className="mt-1 leading-relaxed text-muted-foreground">{t.expressText}</p>
+          <h2 id="communicate-title" className="break-words text-2xl font-black">{t.express}</h2>
+          <p className="text-muted-foreground">{t.expressText}</p>
         </div>
       </div>
       <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2">
         {t.phrases.map((text, index) => {
           const Icon = phraseIcons[index] ?? MessageCircle
           return (
-            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-background px-3 py-3 text-center font-extrabold leading-snug transition hover:border-primary hover:bg-muted aria-pressed:border-2 aria-pressed:border-primary aria-pressed:bg-muted">
-              <Icon size={24} className="text-primary" aria-hidden="true" />
+            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${phraseTones[index % phraseTones.length]} flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-3 py-3 text-center font-extrabold leading-snug transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-tone-soft text-tone"><Icon size={24} aria-hidden="true" /></span>
               {text}
             </button>
           )

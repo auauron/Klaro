@@ -13,6 +13,7 @@ import { ChannelBadges } from './channel-badges'
 import { guideText, ServiceGuideDetails } from './service-details'
 import { ServiceAction } from './service-action'
 import { ShowMessage } from './show-message'
+import { iconFor, toneFor } from './service-icons'
 
 /** One service guide as a full page, with the same structure for every service. */
 export function ServicePage({ service }: { service: Service }) {
@@ -23,6 +24,7 @@ export function ServicePage({ service }: { service: Service }) {
   const [shown, setShown] = useState<{ message: string; translation?: string } | null>(null)
   const hasTranslation = Boolean(service.filipino)
   const level = service.level === 'National' ? t.national : t.local
+  const Icon = iconFor(service.slug)
 
   // A question from this guide can be shown to staff in both languages.
   const askFromGuide = (phrase: string, index: number) => {
@@ -36,10 +38,18 @@ export function ServicePage({ service }: { service: Service }) {
         <ArrowLeft size={18} aria-hidden="true" /> {t.backToServices}
       </Link>
 
-      <header className="mt-3 rounded-3xl border border-border bg-card p-5 sm:p-7">
-        <span className="rounded-full bg-muted px-3 py-1 text-sm font-extrabold text-primary">{level} {t.service}</span>
-        <h1 className="mt-3 text-2xl font-black sm:text-3xl">{localized.title}</h1>
-        <p className="mt-1 font-bold text-muted-foreground">{localized.office}</p>
+      <header className={`${toneFor(service.slug)} mt-3 overflow-hidden rounded-3xl border border-border bg-card`}>
+        <div className="flex items-center gap-4 bg-tone-soft p-5 sm:p-7">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-white shadow-md sm:h-20 sm:w-20">
+            <Icon size={36} aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <span className="inline-block rounded-full bg-card px-3 py-1 text-sm font-extrabold text-tone">{level} {t.service}</span>
+            <h1 className="mt-2 text-2xl font-black sm:text-3xl">{localized.title}</h1>
+            <p className="mt-1 font-bold text-muted-foreground">{localized.office}</p>
+          </div>
+        </div>
+        <div className="p-5 sm:p-7 sm:pt-5">
         {language === 'fil' && !hasTranslation && <p className="mt-3 font-bold">{t.fallback}</p>}
         <ChannelBadges channels={service.channels} language={language} className="mt-4" />
         <p className="mt-4 text-lg leading-relaxed">{localized.description}</p>
@@ -48,6 +58,7 @@ export function ServicePage({ service }: { service: Service }) {
         {speech.supported && !speech.hasVoice && language === 'fil' && <p className="mt-2 text-sm text-muted-foreground">{t.noVoice}</p>}
 
         <ServiceAction service={localized} language={language} className="mt-5" />
+        </div>
       </header>
 
       <div className="mt-5 rounded-3xl border border-border bg-card p-5 sm:p-7">

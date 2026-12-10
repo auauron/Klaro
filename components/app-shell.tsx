@@ -1,89 +1,76 @@
 'use client'
 
-import { useRef, type ReactNode } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Accessibility, ArrowUp, Building2, Home, Landmark } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
+import { Accessibility, ArrowUp, Menu } from 'lucide-react'
 import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
-import { AccessibilityToolbar } from './accessibility-toolbar'
-import { AccessibilityMenu } from './accessibility-menu'
+import { AccessibilityPanel } from './accessibility-menu'
+import { Brand, SidebarContent } from './sidebar'
+import { Drawer } from './drawer'
 import { SelectToSpeech } from './select-to-speech'
 import { ContrastFilters } from './contrast-filters'
 import { ScreenMagnifier } from './screen-magnifier'
 
 /**
- * The frame around every page: header with the main navigation, quick display
- * options, the page itself, and the footer. The magnifier can enlarge any page
- * because the content wrapper lives here.
+ * The frame around every page. Wide screens get a fixed sidebar with the
+ * navigation and quick display settings; phones get a slim top bar with a
+ * menu button and an accessibility button, always in the same place.
  */
 export function AppShell({ children }: { children: ReactNode }) {
-  const settings = useKlaroSettings()
-  const { language, magnifier, setMagnifier } = settings
+  const { language, magnifier, setMagnifier } = useKlaroSettings()
   const t = copy[language]
-  const pathname = usePathname()
   const magnifierSource = useRef<HTMLDivElement>(null)
+  const [navOpen, setNavOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
-  const isServicePage = pathname.startsWith('/services/') && !pathname.startsWith('/services/national') && !pathname.startsWith('/services/local')
-  const links = [
-    { href: '/', icon: Home, label: t.home, active: pathname === '/' },
-    { href: '/services', icon: Landmark, label: t.services, active: pathname === '/services' || isServicePage },
-    { href: '/services/national', icon: Landmark, label: t.national, active: pathname.startsWith('/services/national') },
-    { href: '/services/local', icon: Building2, label: t.local, active: pathname.startsWith('/services/local') },
-    { href: '/accessibility', icon: Accessibility, label: t.accessibility, active: pathname === '/accessibility' },
-  ]
+  const openSettings = () => { setNavOpen(false); setSettingsOpen(true) }
+  const iconButton = 'inline-flex h-12 w-12 items-center justify-center rounded-xl'
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ContrastFilters />
       <a href="#main-content" className="sr-only z-50 rounded-xl bg-accent px-5 py-3 font-extrabold text-accent-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t.skip}</a>
 
-      <div data-page-content>
-        <header className="border-b border-border bg-card">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-            <Link href="/" className="flex items-center gap-2">
-              <img src="/klaro-logo-96.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full" />
-              <span>
-                <span className="block text-2xl font-black tracking-tight text-primary">klaro<span className="text-destructive">.</span></span>
-                <span className="block text-[.65rem] font-extrabold uppercase tracking-[.1em] text-muted-foreground">{t.brand}</span>
-              </span>
-            </Link>
-            <nav aria-label={t.mainNav} className="w-full lg:w-auto">
-              <ul className="flex flex-wrap gap-1 lg:gap-2">
-                {links.map(({ href, icon: Icon, label, active }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      aria-current={active ? 'page' : undefined}
-                      className={`flex min-h-12 shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-bold lg:px-4 ${active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
-                    >
-                      <Icon size={18} aria-hidden="true" className="shrink-0" /> <span className="[overflow-wrap:anywhere]">{label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+      <div data-page-content className="lg:flex">
+        {/* Sticky rather than fixed, so it keeps working inside the color filter wrapper. */}
+        <aside className="sticky top-0 hidden h-screen w-[300px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-border bg-card p-4 lg:flex">
+          <div className="px-1 pt-1"><Brand /></div>
+          <SidebarContent idPrefix="side" onOpenSettings={openSettings} />
+        </aside>
+
+        <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-card/95 px-4 py-2 backdrop-blur lg:hidden">
+          <div className="min-w-0 flex-1"><Brand /></div>
+          <button type="button" onClick={openSettings} aria-haspopup="dialog" aria-label={t.openMenu} className={`${iconButton} tone-pink bg-tone-soft text-tone`}>
+            <Accessibility size={24} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => setNavOpen(true)} aria-haspopup="dialog" aria-expanded={navOpen} aria-label={t.openNav} className={`${iconButton} bg-primary text-primary-foreground`}>
+            <Menu size={24} aria-hidden="true" />
+          </button>
         </header>
 
-        <AccessibilityToolbar />
-
-        <div ref={magnifierSource} data-magnifier-source>
-          <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
+        <div ref={magnifierSource} data-magnifier-source className="flex min-h-screen min-w-0 flex-1 flex-col">
+          <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-10">
             {children}
           </main>
 
-          <footer className="border-t border-border px-4 pb-24 pt-6 sm:px-6">
-            <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-4 leading-relaxed text-muted-foreground">
-              <p className="max-w-2xl"><strong className="text-foreground">{t.footerLead}</strong> {t.footer}</p>
+          <footer className="border-t border-border px-4 py-6 sm:px-6 lg:px-10">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-muted-foreground">
+              <p><strong className="text-foreground">{t.footerLead}</strong> {t.footer}</p>
               <a href="#main-content" className="inline-flex min-h-11 items-center gap-1 font-extrabold text-primary">{t.top} <ArrowUp size={16} aria-hidden="true" /></a>
             </div>
           </footer>
         </div>
       </div>
 
-      {pathname !== '/accessibility' && <AccessibilityMenu />}
-      <SelectToSpeech />      <ScreenMagnifier active={magnifier} setActive={setMagnifier} sourceRef={magnifierSource} />
+      {navOpen && (
+        <Drawer side="left" title={t.mainNav} titleId="nav-drawer-title" closeLabel={t.closeNav} onClose={() => setNavOpen(false)} hideTitle>
+          <div className="mb-5 px-1"><Brand onNavigate={() => setNavOpen(false)} /></div>
+          <SidebarContent idPrefix="drawer" onNavigate={() => setNavOpen(false)} onOpenSettings={openSettings} />
+        </Drawer>
+      )}
+      {settingsOpen && <AccessibilityPanel onClose={() => setSettingsOpen(false)} />}
+      <SelectToSpeech />
+      <ScreenMagnifier active={magnifier} setActive={setMagnifier} sourceRef={magnifierSource} />
     </div>
   )
 }

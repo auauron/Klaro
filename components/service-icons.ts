@@ -8,6 +8,18 @@ const serviceIcons: Record<string, LucideIcon> = {
   'barangay-clearance': Building2,
 }
 
+/** A color for each service. Always paired with its icon and name, never the only clue. */
+const serviceTones: Record<string, string> = {
+  'birth-certificate': 'tone-blue',
+  philhealth: 'tone-green',
+  'drivers-license': 'tone-orange',
+  'barangay-clearance': 'tone-purple',
+}
+
 export function iconFor(slug: string): LucideIcon {
   return serviceIcons[slug] ?? Landmark
+}
+
+export function toneFor(slug: string): string {
+  return serviceTones[slug] ?? 'tone-teal'
 }

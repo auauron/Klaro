@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Building2, Landmark, Search, ShieldCheck } from 'lucide-react'
+import { Building2, Landmark, LayoutGrid, Search, ShieldCheck } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { channels } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
@@ -9,6 +9,8 @@ import { copy } from './klaro-copy'
 import { channelIcons } from './channel-badges'
 import { ServiceCard } from './service-card'
 import { useKlaroSettings } from './settings-provider'
+
+const channelTones = ['tone-blue', 'tone-teal', 'tone-purple', 'tone-orange']
 
 /**
  * The service directory: search plus large visual cards. Used for all services
@@ -43,16 +45,21 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
 
   const heading = level === 'National' ? t.nationalServices : level === 'Local' ? t.localServices : t.servicesTitle
   const intro = level === 'National' ? t.nationalText : level === 'Local' ? t.localText : t.serviceText
-  const HeadingIcon = level === 'Local' ? Building2 : Landmark
+  const HeadingIcon = level === 'Local' ? Building2 : level === 'National' ? Landmark : LayoutGrid
+  const headingTone = level === 'Local' ? 'tone-orange' : level === 'National' ? 'tone-purple' : 'tone-teal'
 
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="services-title">
-        <p className="flex items-center gap-2 text-sm font-black uppercase tracking-[.14em] text-primary">
-          <HeadingIcon size={18} aria-hidden="true" /> {level ? (level === 'National' ? t.national : t.local) : t.services}
-        </p>
-        <h1 id="services-title" className="mt-2 text-3xl font-black">{heading}</h1>
-        <p className="mt-1 leading-relaxed text-muted-foreground">{intro}</p>
+        <div className={`${headingTone} flex items-center gap-4`}>
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-white shadow-md">
+            <HeadingIcon size={32} aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h1 id="services-title" className="text-3xl font-black sm:text-4xl">{heading}</h1>
+            <p className="mt-1 text-lg text-muted-foreground">{intro}</p>
+          </div>
+        </div>
 
         {!level && (
           <div role="group" aria-label={t.filter} className="mt-4 flex w-fit flex-wrap rounded-xl border border-border bg-card p-1">
@@ -87,16 +94,22 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
       <section aria-label={t.howTo} className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card p-5">
           <h2 className="text-lg font-black">{t.howTo}</h2>
-          <ul className="mt-3 flex flex-col gap-2">
-            {channels.map(channel => {
+          <ul className="mt-3 grid gap-2">
+            {channels.map((channel, index) => {
               const Icon = channelIcons[channel]
-              return <li key={channel} className="flex items-center gap-2"><Icon size={18} aria-hidden="true" className="shrink-0 text-primary" /> {t.channelLabels[channel]}</li>
+              return (
+                <li key={channel} className={`${channelTones[index % channelTones.length]} flex items-center gap-3 font-bold`}>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tone-soft text-tone"><Icon size={18} aria-hidden="true" /></span>
+                  {t.channelLabels[channel]}
+                </li>
+              )
             })}
           </ul>
         </div>
-        <div className="rounded-3xl border border-border bg-card p-5">
-          <h2 className="flex items-center gap-2 text-lg font-black"><ShieldCheck size={20} aria-hidden="true" className="shrink-0 text-primary" /> {t.original}</h2>
-          <p className="mt-2 leading-relaxed text-muted-foreground">{t.originalText}</p>
+        <div className="tone-green rounded-3xl border border-border bg-tone-soft p-5">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-tone text-white"><ShieldCheck size={24} aria-hidden="true" /></span>
+          <h2 className="mt-3 text-lg font-black">{t.original}</h2>
+          <p className="mt-1 text-foreground">{t.originalText}</p>
         </div>
       </section>
     </div>
