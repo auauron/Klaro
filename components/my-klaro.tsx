@@ -20,7 +20,7 @@ const statusLook: Record<DocumentStatus, { tone: string; icon: LucideIcon }> = {
   na: { tone: 'tone-teal', icon: Minus },
 }
 
-const heading = 'flex items-center gap-3 text-2xl font-black'
+const heading = 'flex flex-col items-start gap-2 text-xl font-black @2xl:flex-row @2xl:items-center @2xl:gap-3 @2xl:text-2xl'
 const headingIcon = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on'
 
 /** My KlaroPH: saved guides and a personal document checklist, kept on this device only. */
@@ -46,21 +46,21 @@ export function MyKlaro({ services }: { services: Service[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="tone-pink flex items-center gap-4">
+      <div className="tone-pink flex flex-col items-start gap-3 @2xl:flex-row @2xl:items-center @2xl:gap-4">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md"><BookmarkCheck size={32} aria-hidden="true" /></span>
         <div className="min-w-0">
-          <h1 className="text-3xl font-black sm:text-4xl">{t.myKlaro}</h1>
+          <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.myKlaro}</h1>
           <p className="mt-1 text-lg text-muted-foreground">{t.myKlaroIntro}</p>
         </div>
       </div>
 
-      <section aria-labelledby="saved-title" className="tone-blue rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <section aria-labelledby="saved-title" className="tone-blue rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
         <h2 id="saved-title" className={heading}><span className={headingIcon}><BookmarkCheck size={22} aria-hidden="true" /></span> {t.savedServices}</h2>
         {savedServices.length ? (
-          <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-3 @3xl:grid-cols-2">
             {savedServices.map(service => (
               <li key={service.slug} className={`${toneFor(service.slug)} flex flex-wrap items-center gap-4 rounded-2xl bg-tone-soft p-4`}>
-                <span className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-1.5"><ServiceArt slug={service.slug} sizes="80px" className="h-full w-full" /></span>
+                <span className="hidden h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 @2xl:flex"><ServiceArt slug={service.slug} sizes="80px" className="h-full w-full" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-black leading-snug">{service.title}</span>
                   <span className="block text-muted-foreground">{service.office}</span>
@@ -88,13 +88,13 @@ export function MyKlaro({ services }: { services: Service[] }) {
       </section>
 
       {recentServices.length > 0 && (
-        <section aria-labelledby="recent-title" className="tone-purple rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+        <section aria-labelledby="recent-title" className="tone-purple rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
           <h2 id="recent-title" className={heading}><span className={headingIcon}><History size={22} aria-hidden="true" /></span> {t.recentlyViewed}</h2>
-          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-2 @2xl:grid-cols-2">
             {recentServices.map(service => (
               <li key={service.slug} className={toneFor(service.slug)}>
                 <Link href={`/services/${service.slug}`} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-3 transition hover:border-tone">
-                  <span className="flex h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1"><ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" /></span>
+                  <span className="hidden h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1 @2xl:flex"><ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-black leading-snug">{service.title}</span>
                     <span className="block text-sm font-bold text-tone">{progressText(service.slug)}</span>
@@ -107,7 +107,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
         </section>
       )}
 
-      <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
         <h2 id="documents-title" className={heading}><span className={headingIcon}><FileCheck2 size={22} aria-hidden="true" /></span> {t.myDocuments}</h2>
         <p className="mt-2 text-muted-foreground">{t.myDocumentsNote}</p>
         <p aria-live="polite" className="mt-3 text-lg font-black text-tone">{t.documentCounts(have, need)}</p>
@@ -115,9 +115,9 @@ export function MyKlaro({ services }: { services: Service[] }) {
           {documentIds.map(id => {
             const current = documents[id]
             return (
-              <li key={id} className="flex flex-col gap-3 rounded-2xl border-2 border-border p-4 lg:flex-row lg:items-center">
+              <li key={id} className="flex flex-col gap-3 rounded-2xl border-2 border-border p-4 @4xl:flex-row @4xl:items-center">
                 <span id={`doc-${id}`} className="flex-1 text-lg font-extrabold">{t.documentNames[id]}</span>
-                <div role="group" aria-labelledby={`doc-${id}`} className="grid grid-cols-3 gap-2 lg:w-[26rem]">
+                <div role="group" aria-labelledby={`doc-${id}`} className="grid grid-cols-1 gap-2 @2xl:grid-cols-3 @4xl:w-[26rem]">
                   {(['have', 'need', 'na'] as DocumentStatus[]).map(status => {
                     const { tone, icon: Icon } = statusLook[status]
                     const selected = current === status
@@ -141,7 +141,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
         </ul>
       </section>
 
-      <section aria-labelledby="clear-title" className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+      <section aria-labelledby="clear-title" className="rounded-3xl border border-border bg-card p-5 @2xl:p-6">
         <h2 id="clear-title" className="sr-only">{t.clearData}</h2>
         {!confirming ? (
           <button type="button" onClick={() => { setConfirming(true); setMessage('') }} className="tone-pink inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-tone px-5 font-extrabold text-tone">

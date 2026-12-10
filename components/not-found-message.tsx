@@ -16,12 +16,12 @@ export function NotFoundMessage() {
   ]
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="tone-orange flex items-center gap-4">
+      <div className="tone-orange flex flex-col items-start gap-4 @2xl:flex-row @2xl:items-center">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md"><SearchX size={32} aria-hidden="true" /></span>
-        <h1 className="text-3xl font-black sm:text-4xl">{t.notFoundTitle}</h1>
+        <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.notFoundTitle}</h1>
       </div>
       <p className="mt-4 text-lg leading-relaxed">{t.notFoundText}</p>
-      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-3">
         {links.map(({ href, label, icon: Icon, tone }) => (
           <li key={href} className={tone}>
             <Link href={href} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-4 font-extrabold transition hover:border-tone">

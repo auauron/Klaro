@@ -44,8 +44,8 @@ export function sectionsFor(service: Service): GuideSection[] {
 function Card({ section, title, children, note, source }: { section: GuideSection; title: string; children: ReactNode; note?: string; source?: ReactNode }) {
   const { tone, icon: Icon } = guideSections[section]
   return (
-    <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6`}>
-      <h2 id={`guide-${section}-title`} className="flex items-center gap-3 text-xl font-black">
+    <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6`}>
+      <h2 id={`guide-${section}-title`} className="flex flex-col items-start gap-2 text-lg font-black @2xl:flex-row @2xl:items-center @2xl:gap-3 @2xl:text-xl">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={22} aria-hidden="true" /></span>
         {title}
       </h2>
@@ -64,7 +64,7 @@ function NumberedList({ items }: { items: string[] }) {
         <li key={item} className="relative flex gap-4 pb-5 last:pb-0">
           {index < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.1rem] top-10 w-0.5 bg-tone-soft" />}
           <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tone text-lg font-black text-tone-on">{index + 1}</span>
-          <span className="pt-1 text-lg leading-relaxed">{item}</span>
+          <span className="min-w-0 pt-1 text-lg leading-relaxed">{item}</span>
         </li>
       ))}
     </ol>
@@ -76,7 +76,7 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
   const { ticked, toggle } = useChecklist(slug)
   const done = items.filter((_, index) => ticked.includes(index)).length
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="sr-only">{t.prepare}</legend>
       <p className="text-muted-foreground">{hint}</p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -90,9 +90,9 @@ function Checklist({ slug, hint, items, language }: { slug: string; hint: string
           const checked = ticked.includes(index)
           return (
             <li key={item}>
-              <label className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 text-lg leading-relaxed transition ${checked ? 'border-tone bg-tone-soft' : 'border-border hover:border-tone'}`}>
+              <label className={`flex min-h-14 cursor-pointer flex-wrap items-start gap-3 rounded-2xl border-2 p-3 text-lg leading-relaxed @2xl:p-4 transition ${checked ? 'border-tone bg-tone-soft' : 'border-border hover:border-tone'}`}>
                 <input type="checkbox" checked={checked} onChange={() => toggle(index)} className="mt-1 h-6 w-6 shrink-0 accent-[var(--tone)]" />
-                <span className="min-w-0 flex-1">{item}</span>
+                <span className="min-w-0 flex-1 basis-40">{item}</span>
                 {checked && (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tone px-2.5 py-0.5 text-sm font-black text-tone-on">
                     <Check size={14} aria-hidden="true" /> {t.ready}
@@ -154,7 +154,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 
       {has('ask') && (
         <Card section="ask" title={t.askStaff} note={t.askStaffHint}>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 @2xl:grid-cols-2">
             {service.phrases!.map((phrase, index) => (
               <button
                 key={phrase}
@@ -163,7 +163,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
                 className="flex min-h-14 flex-wrap items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone"
               >
                 <MessageCircle size={22} aria-hidden="true" className="shrink-0 text-tone" />
-                <span className="min-w-0 flex-1">{phrase}</span>
+                <span className="min-w-0 flex-1 basis-40">{phrase}</span>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-tone px-2 py-1 text-sm font-black text-tone-on">
                   <Maximize2 size={14} aria-hidden="true" /> {t.showIt}
                 </span>

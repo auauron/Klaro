@@ -30,8 +30,9 @@ export function statusLabel(status: VerificationStatus, language: Language) {
 export function StatusTag({ status, language, size = 'normal' }: { status: VerificationStatus; language: Language; size?: 'small' | 'normal' }) {
   const { tone, icon: Icon } = looks[status]
   return (
-    <span className={`${tone} inline-flex w-fit items-center gap-1.5 rounded-full bg-tone font-black text-tone-on ${size === 'small' ? 'px-2.5 py-0.5 text-sm' : 'px-3 py-1'}`}>
-      <Icon size={size === 'small' ? 14 : 18} aria-hidden="true" /> {statusLabel(status, language)}
+    <span className={`${tone} inline-flex max-w-full w-fit items-start gap-1.5 rounded-2xl bg-tone text-left font-black text-tone-on ${size === 'small' ? 'px-2.5 py-0.5 text-sm' : 'px-3 py-1 text-sm @2xl:text-base'}`}>
+      <Icon size={size === 'small' ? 14 : 18} aria-hidden="true" className="mt-0.5 shrink-0" />
+      <span className="min-w-0">{statusLabel(status, language)}</span>
     </span>
   )
 }
@@ -60,12 +61,12 @@ export function VerificationPanel({ service, language }: { service: Service; lan
   const status = statusOf(service)
   const explanation = status === 'verified' ? t.verifiedText : status === 'needs-confirmation' ? t.needsConfirmationText : t.notVerifiedText
   return (
-    <section id="guide-sources" aria-labelledby="guide-sources-title" className="scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+    <section id="guide-sources" aria-labelledby="guide-sources-title" className="scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm @2xl:p-6">
       <h2 id="guide-sources-title" className="text-xl font-black">{t.verificationTitle}</h2>
       <div className="mt-3"><StatusTag status={status} language={language} /></div>
       <p className="mt-2 text-lg leading-relaxed">{explanation}</p>
 
-      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <dl className="mt-4 grid grid-cols-1 gap-3 @2xl:grid-cols-2">
         <div className="rounded-2xl bg-muted p-4">
           <dt className="text-sm font-black uppercase tracking-wide text-muted-foreground">{t.responsibleOffice}</dt>
           <dd className="mt-1 text-lg font-bold">{service.office}</dd>
@@ -75,7 +76,7 @@ export function VerificationPanel({ service, language }: { service: Service; lan
           <dd className="mt-1 text-lg font-bold">{service.checked ? formatDate(service.checked, language) : t.notVerified}</dd>
         </div>
         {service.scope && (
-          <div className="rounded-2xl bg-muted p-4 sm:col-span-2">
+          <div className="rounded-2xl bg-muted p-4 @2xl:col-span-2">
             <dt className="text-sm font-black uppercase tracking-wide text-muted-foreground">{t.scope}</dt>
             <dd className="mt-1 font-bold">{service.scope}{service.location && !service.scope.includes(service.location) ? ` (${service.location})` : ''}</dd>
           </div>

@@ -164,6 +164,8 @@ const en = {
   // Service guide
   service: 'service',
   backToServices: 'Back to all services',
+  back: 'Back',
+  goBack: 'Go back to the previous page',
   before: 'Before you go',
   beforeText: 'Requirements and fees can change. Check with the office first.',
   beforeLocal: 'Requirements and fees can change and vary by place. Check with the office first.',
@@ -381,6 +383,8 @@ const fil: Copy = {
 
   service: 'na serbisyo',
   backToServices: 'Bumalik sa lahat ng serbisyo',
+  back: 'Bumalik',
+  goBack: 'Bumalik sa nakaraang pahina',
   before: 'Bago pumunta',
   beforeText: 'Maaaring magbago ang mga kailangan at bayad. Kumpirmahin muna sa opisina.',
   beforeLocal: 'Maaaring magbago at mag-iba ayon sa lugar ang mga kailangan at bayad. Kumpirmahin muna sa opisina.',

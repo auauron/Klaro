@@ -22,7 +22,7 @@ export function ContinueCard({ services, language }: { services: Service[]; lang
   const done = progress[service.slug]?.length ?? 0
 
   return (
-    <section aria-labelledby="continue-title" className={`${toneFor(service.slug)} flex flex-wrap items-center gap-4 rounded-3xl border-2 border-tone bg-tone-soft p-4 sm:p-5`}>
+    <section aria-labelledby="continue-title" className={`${toneFor(service.slug)} flex flex-wrap items-center gap-4 rounded-3xl border-2 border-tone bg-tone-soft p-4 @2xl:p-5`}>
       <span className="flex h-20 w-24 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-sm">
         <ServiceArt slug={service.slug} sizes="96px" className="h-full w-full" />
       </span>
@@ -33,7 +33,7 @@ export function ContinueCard({ services, language }: { services: Service[]; lang
         <p className="mt-1 text-xl font-black leading-snug">{service.title}</p>
         <p className="font-bold text-muted-foreground">{t.progressCount(done, PROGRESS_STEPS)}</p>
       </div>
-      <Link href={`/services/${service.slug}`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-tone px-6 font-extrabold text-tone-on sm:w-auto">
+      <Link href={`/services/${service.slug}`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-tone px-6 font-extrabold text-tone-on @2xl:w-auto">
         {t.continueButton} <span className="sr-only">: {service.title}</span> <ArrowRight size={18} aria-hidden="true" />
       </Link>
     </section>

@@ -58,7 +58,7 @@ export function Drawer({ side, title, titleId, closeLabel, closeText, onClose, c
             </button>
           </div>
         </div>
-        <div className="flex-1 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
+        <div className="@container flex-1 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>
   )

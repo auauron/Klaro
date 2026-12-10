@@ -188,11 +188,10 @@
 [data-contrast='tritanopia'] [data-magnifier-lens] [data-magnifier-source] { filter: url(#klaro-tritanopia); }
 [data-contrast='grayscale'] [data-magnifier-lens] [data-magnifier-source] { filter: grayscale(1); }
 * { box-sizing: border-box; }
-/* Long words and web addresses wrap instead of pushing the page sideways when
-   the text size is enlarged. This also keeps dialogs and menus inside the
-   screen, since they render outside the page content wrapper. Hyphenation
-   makes the breaks at the largest sizes easier to read. */
-body { overflow-wrap: anywhere; hyphens: auto; }
+/* Text wraps between words, never in the middle of one. Only something longer
+   than a whole line (such as a web address) is broken, as a last resort, so
+   it never pushes the page sideways. */
+body { overflow-wrap: break-word; hyphens: manual; }
 body { margin: 0; background: var(--ui-background); color: var(--ui-foreground); }
 button, input, textarea, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
@@ -215,3 +214,26 @@ button { cursor: pointer; }
 }
 html { scroll-behavior: smooth; }
 svg.lucide { zoom: var(--text-scale, 1); }
+
+/* Browsers give fieldsets a minimum width as wide as their content, which pushes checklists off small screens. */
+fieldset { min-width: 0; }
+
+/* On phones, the largest text sizes are capped at 150%. At 170% or 200% a
+   phone line holds only about ten large letters, so words like
+   "Transportation" would have to be split. Tablets and computers get the
+   full size chosen. The setting itself is kept, so it applies again on a
+   wider screen. */
+@media (max-width: 480px) {
+  html[style*="font-size: 170%"], html[style*="font-size: 200%"] {
+    font-size: 150% !important;
+    --text-scale: 1.5 !important;
+  }
+}
+/* The smallest phones (360px wide or less) fit only about nine large letters
+   per line at 150%, so larger sizes are capped at 125% there. */
+@media (max-width: 360px) {
+  html[style*="font-size: 150%"], html[style*="font-size: 170%"], html[style*="font-size: 200%"] {
+    font-size: 125% !important;
+    --text-scale: 1.25 !important;
+  }
+}

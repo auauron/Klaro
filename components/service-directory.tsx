@@ -47,12 +47,12 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="services-title">
-        <div className={`${headingTone} flex items-center gap-4`}>
+        <div className={`${headingTone} flex flex-col items-start gap-3 @2xl:flex-row @2xl:items-center @2xl:gap-4`}>
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md">
             <HeadingIcon size={32} aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <h1 id="services-title" className="text-3xl font-black sm:text-4xl">{heading}</h1>
+            <h1 id="services-title" className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{heading}</h1>
             <p className="mt-1 text-lg text-muted-foreground">{intro}</p>
           </div>
         </div>

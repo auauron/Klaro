@@ -16,6 +16,7 @@ import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
 import { VerificationSummary } from './verification'
 import { SaveService } from './save-service'
+import { FloatingBack } from './floating-back'
 import { ProgressTracker } from './progress-tracker'
 import { useMyKlaro } from './my-klaro-store'
 
@@ -60,28 +61,29 @@ export function ServicePage({ service }: { service: Service }) {
   }
 
   return (
-    <article className="mx-auto flex max-w-4xl flex-col gap-5">
-      <Link href="/services" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-card px-4 font-extrabold text-primary shadow-sm hover:bg-muted">
-        <ArrowLeft size={18} aria-hidden="true" /> {t.backToServices}
+    <article className="mx-auto flex max-w-4xl flex-col gap-5 pb-20 lg:pb-0">
+      <Link href="/services" className="inline-flex min-h-12 w-fit max-w-full items-center gap-2 rounded-xl border-2 border-primary bg-card px-4 py-2 font-extrabold text-primary shadow-sm hover:bg-muted">
+        <ArrowLeft size={20} aria-hidden="true" className="shrink-0" /> {t.backToServices}
       </Link>
+      <FloatingBack />
 
       <header className={`${toneFor(service.slug)} rounded-3xl border border-border bg-card shadow-sm`}>
-        <div className="flex flex-wrap items-center gap-5 rounded-t-3xl bg-tone-soft p-5 sm:p-7">
-          <span className="flex h-28 w-36 max-w-full shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md sm:h-32 sm:w-44">
+        <div className="flex flex-col gap-5 rounded-t-3xl bg-tone-soft p-4 @2xl:flex-row @2xl:flex-wrap @2xl:items-center @2xl:p-7">
+          <span className="flex h-32 w-full max-w-xs items-center justify-center self-center rounded-2xl bg-white p-2 shadow-md @2xl:h-32 @2xl:w-44 @2xl:shrink-0 @2xl:self-auto">
             <ServiceArt slug={service.slug} sizes="180px" priority className="h-full w-full" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 @2xl:flex-1">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-sm font-extrabold text-tone">
               {national ? <Landmark size={14} aria-hidden="true" /> : <Building2 size={14} aria-hidden="true" />}
               {national ? t.national : t.local} {t.service}
             </span>
-            <h1 className="mt-2 text-3xl font-black sm:text-4xl">{localized.title}</h1>
+            <h1 className="mt-2 text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{localized.title}</h1>
             <p className="mt-1 text-lg font-bold text-muted-foreground">{localized.office}</p>
           </div>
-          <SaveService slug={service.slug} />
+          <div className="w-full @2xl:w-auto [&>button]:w-full @2xl:[&>button]:w-auto"><SaveService slug={service.slug} /></div>
         </div>
 
-        <div className="flex flex-col gap-4 p-5 sm:p-7">
+        <div className="flex flex-col gap-4 p-4 @2xl:p-7">
           {language === 'fil' && !hasTranslation && <p className="font-bold">{t.fallback}</p>}
           <VerificationSummary service={localized} language={language} />
           <p className="text-xl leading-relaxed">{localized.description}</p>
@@ -121,7 +123,7 @@ export function ServicePage({ service }: { service: Service }) {
       <ServiceGuideDetails service={localized} language={language} onAsk={askFromGuide} />
       {!service.sources?.length && <p className="text-sm leading-relaxed text-muted-foreground">{t.unverified}</p>}
 
-      <div className={`${toneFor(service.slug)} flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-tone-soft p-5 sm:p-6`}>
+      <div className={`${toneFor(service.slug)} flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-tone-soft p-5 @2xl:p-6`}>
         <p className="text-lg font-black">{localized.title}</p>
         <ServiceAction service={localized} language={language} />
       </div>

@@ -9,7 +9,7 @@ import { ContrastSelect } from './contrast-select'
 import { LanguageToggle } from './language-toggle'
 import { ThemeToggle } from './theme-toggle'
 
-const labelClass = 'flex min-w-0 items-center gap-3 text-lg font-extrabold'
+const labelClass = 'flex min-w-0 flex-col items-start gap-2 text-lg font-extrabold @2xl:flex-row @2xl:items-center @2xl:gap-3'
 const selectClass = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-bold text-foreground'
 const groupClass = 'text-sm font-black uppercase tracking-[.14em] text-muted-foreground'
 const cardClass ='rounded-2xl border border-border bg-card p-4 shadow-sm'
@@ -71,7 +71,7 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
   }
 
   return (
-    <div className={`grid grid-cols-1 items-start gap-6 ${wide ? 'lg:grid-cols-2' : ''}`}>
+    <div className={`grid grid-cols-1 items-start gap-6 ${wide ? '@4xl:grid-cols-2' : ''}`}>
       <div className="flex flex-col gap-4">
       <h2 className={groupClass}>{t.display}</h2>
       <section className={`${cardClass} tone-blue`}>
@@ -172,7 +172,7 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
             ends={[t.slower, t.faster]}
             onChange={value => update({ speechRate: value })}
           />
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-2 @2xl:grid-cols-2">
             <button type="button" onClick={() => speech.play(copy.en.voiceSample, 'en')} className={`${buttonClass} w-full`}>
               <Play size={18} aria-hidden="true" /> {t.tryEnglish}
             </button>
@@ -216,7 +216,7 @@ export function SettingsControls({ idPrefix = 'settings', layout = 'page' }: { i
       )}
       </div>
 
-      <button type="button" onClick={reset} className={`${buttonClass} ${wide ? 'lg:col-span-2 lg:justify-self-start' : ''}`}>
+      <button type="button" onClick={reset} className={`${buttonClass} ${wide ? '@4xl:col-span-2 @4xl:justify-self-start' : ''}`}>
         <RotateCcw size={18} aria-hidden="true" /> {t.reset}
       </button>
     </div>

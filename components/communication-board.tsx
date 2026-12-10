@@ -46,8 +46,8 @@ export function CommunicationBoard({ services = [] }: { services?: Service[] }) 
   const translation = otherText && otherText !== message.trim() ? otherText : undefined
 
   return (
-    <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
-      <div className="flex items-start gap-3">
+    <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+      <div className="flex flex-col items-start gap-3 @2xl:flex-row">
         <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
           <h2 id="communicate-title" className="break-words text-2xl font-black">{t.express}</h2>
@@ -79,7 +79,7 @@ export function CommunicationBoard({ services = [] }: { services?: Service[] }) 
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,10.5rem),1fr))] gap-2">
         {phraseSet.current.map((text, index) => {
           const Icon = topic === 'general' ? generalIcons[index] ?? MessageCircle : MessageCircle
           const tone = topic === 'general' ? phraseTones[index % phraseTones.length] : toneFor(topic)
