@@ -14,7 +14,7 @@ function DetailList({ title, items, ordered = false }: { title: string; items?: 
   const List = ordered ? 'ol' : 'ul'
   return (
     <section className="mt-5">
-      <h4 className="font-extrabold">{title}</h4>
+      <h3 className="font-extrabold">{title}</h3>
       <List className={`mt-2 flex flex-col gap-2 pl-5 leading-relaxed text-foreground ${ordered ? 'list-decimal' : 'list-disc'}`}>
         {items.map(item => <li key={item}>{item}</li>)}
       </List>
@@ -58,7 +58,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 
       {service.simple?.length ? (
         <section className="mt-5 rounded-2xl bg-muted p-4">
-          <h3 className="text-lg font-black">{t.simple}</h3>
+          <h2 className="text-lg font-black">{t.simple}</h2>
           <ol className="mt-3 flex flex-col gap-3">
             {service.simple.map((line, index) => (
               <li key={line} className="flex gap-3 leading-relaxed">
@@ -73,7 +73,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 
       {service.phrases?.length ? (
         <section className="mt-5">
-          <h3 className="text-lg font-black">{t.askStaff}</h3>
+          <h2 className="text-lg font-black">{t.askStaff}</h2>
           <p className="mt-1 text-muted-foreground">{t.askStaffHint}</p>
           <div className="mt-3 flex flex-col gap-2">
             {service.phrases.map((phrase, index) => (
@@ -93,7 +93,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
 
       {service.sources?.length ? (
         <div className="mt-6 border-t border-border pt-5">
-          <h3 className="text-lg font-black">{t.details}</h3>
+          <h2 className="text-lg font-black">{t.details}</h2>
           {service.scope && <p className="mt-2 font-extrabold text-primary">{t.scope}: {service.scope}</p>}
           {service.location && <p className="mt-1 font-bold">{t.location}: {service.location}</p>}
           {service.checked && <p className="mt-1 text-muted-foreground">{t.checked}: {formatDate(service.checked, language)}</p>}
@@ -102,19 +102,19 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
           <DetailList title={t.steps} items={service.steps} ordered />
           {service.fees && (
             <section className="mt-5">
-              <h4 className="font-extrabold">{t.fees}</h4>
+              <h3 className="font-extrabold">{t.fees}</h3>
               <p className="mt-2 leading-relaxed">{service.fees}</p>
             </section>
           )}
           {service.original && (
             <section className="mt-5 rounded-2xl bg-muted p-4">
-              <h4 className="font-extrabold">{t.sourceText}</h4>
+              <h3 className="font-extrabold">{t.sourceText}</h3>
               <blockquote lang="en" className="mt-2 leading-relaxed">“{service.original}”</blockquote>
               <p className="mt-2 text-muted-foreground">{t.excerpt} <span lang="en">{service.sources[0].label}</span>.</p>
             </section>
           )}
           <section className="mt-5">
-            <h4 className="font-extrabold">{t.sources}</h4>
+            <h3 className="font-extrabold">{t.sources}</h3>
             <ul className="mt-2 flex flex-col gap-1">
               {service.sources.map(source => (
                 <li key={source.url}>

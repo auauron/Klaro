@@ -87,6 +87,9 @@ export function ScreenMagnifier({ active, setActive, sourceRef }: {
     }
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        // When a dialog (such as the accessibility menu) is open, Escape closes
+        // that dialog first and leaves the magnifier running.
+        if (document.querySelector('[role="dialog"]')) return
         setActive(false)
         return
       }
@@ -103,7 +106,7 @@ export function ScreenMagnifier({ active, setActive, sourceRef }: {
     updateMirror()
     document.addEventListener('pointermove', move)
     document.addEventListener('pointerdown', move)
-    document.addEventListener('keydown', keydown)
+    document.addEventListener('keydown', keydown, true)
     source.addEventListener('input', scheduleUpdate)
     source.addEventListener('change', scheduleUpdate)
     window.addEventListener('scroll', onScroll, true)
@@ -113,7 +116,7 @@ export function ScreenMagnifier({ active, setActive, sourceRef }: {
       cancelAnimationFrame(frame)
       document.removeEventListener('pointermove', move)
       document.removeEventListener('pointerdown', move)
-      document.removeEventListener('keydown', keydown)
+      document.removeEventListener('keydown', keydown, true)
       source.removeEventListener('input', scheduleUpdate)
       source.removeEventListener('change', scheduleUpdate)
       window.removeEventListener('scroll', onScroll, true)

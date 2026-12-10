@@ -1,5 +1,5 @@
 ---
-title: Student Permit (Driver's License)
+title: Driver's License
 office: Land Transportation Office
 level: National
 category: IDs and licenses
@@ -13,69 +13,93 @@ keywords:
   - lisensya
   - LTO
   - student permit
+  - non-professional
+  - professional
+  - NPDL
+  - PDL
   - driving
   - pagmamaneho
-description: Start with official guidance for a student-driver's permit, one stage of the licensing process.
-action: Read LTO permit guidance
-source: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9FFEEEF31510E02E0530D28780AEEFC'
+  - theoretical driving course
+  - practical driving course
+description: 'Understand the LTO licensing path: student permit first, then a non-professional or professional driver''s license.'
+action: Read LTO licensing guidance
+source: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9D4A21D4CFD8212E0530D28780A769E'
 filipino:
-  title: Student Permit (Lisensya sa Pagmamaneho)
+  title: Driver's License (Lisensya sa Pagmamaneho)
   office: Land Transportation Office
-  description: Magsimula sa opisyal na gabay para sa student-driver's permit, isang yugto ng proseso sa pagkuha ng lisensya.
-  action: Basahin ang gabay ng LTO sa permit
-  scope: Bagong student-driver's permit lamang
+  description: 'Unawain ang landas sa pagkuha ng lisensya sa LTO: student permit muna, pagkatapos ay non-professional o professional driver''s license.'
+  action: Basahin ang gabay ng LTO sa paglilisensya
+  scope: Student permit at unang non-professional driver's license
+  notice: 'Saklaw ng gabay na ito ang student permit at unang non-professional license. Ang mga kinakailangan para sa professional license, conductor''s license at renewal ay nasa LTO portal. Kung magkaiba ang bayarin, ang LTO Citizen''s Charter ang masusunod.'
   simple:
-    - Ito ang unang hakbang sa pagkuha ng lisensya. Dapat 16 taong gulang ka man lang (Pilipino) o 18 (dayuhan).
-    - Tapusin muna ang 15-oras na Theoretical Driving Course.
-    - Kumuha ng medical certificate sa clinic na akreditado ng LTO at sagutan ang APL form.
-    - Dalhin ang iyong birth certificate o passport. Wala pang 18? Dalhin ang pahintulot ng magulang o guardian at ang kanilang valid ID.
-    - Tingnan ang LTO Citizen's Charter para sa kasalukuyang mga hakbang at bayad.
+    - 'May mga yugto ang pagkuha ng lisensya: una ang Student Permit (SP), pagkatapos ay Non-Professional (NPDL) o Professional (PDL) driver''s license.'
+    - 'Para sa SP: dapat 16 taong gulang ka man lang (Pilipino) o 18 (dayuhan), tapusin ang 15-oras na Theoretical Driving Course, at kumuha ng medical certificate sa klinikang akreditado ng LTO.'
+    - 'Hawakan ang SP nang hindi bababa sa isang buwan, pagkatapos ay tapusin ang Practical Driving Course sa driving school na akreditado ng LTO.'
+    - 'Ipasa ang theoretical at practical exam para makuha ang NPDL. Dapat 17 taong gulang ka man lang (Pilipino) o 18 (dayuhan).'
+    - 'Nakalista sa manual ng LTO ang ₱250 para sa SP at ₱685 para sa bagong driver''s license. Kumpirmahin ang kasalukuyang bayarin bago magbayad.'
   phrases:
     - Mag-aapply po ako ng student permit.
+    - Gusto ko pong mag-apply ng non-professional driver's license.
     - Saan po ako magpapa-medical exam?
-    - Aling window po ang para sa student permit?
+    - Aling window po ang para sa paglilisensya?
   eligibility:
-    - Ang Pilipinong aplikante ay dapat hindi bababa sa 16 taong gulang. Ang dayuhang aplikante ay dapat hindi bababa sa 18 taong gulang, nakatira na sa Pilipinas nang hindi bababa sa isang buwan, at may patunay ng pananatili nang hindi bababa sa anim na buwan.
-    - Ang aplikante ay dapat malusog sa katawan at pag-iisip, marunong bumasa at sumulat sa Filipino, English o isang pangunahing diyalekto, at walang hindi pa naaayos na paglabag sa trapiko.
-    - Dapat makumpleto ng aplikante ang 15-oras na Theoretical Driving Course.
+    - 'Student Permit: ang Pilipinong aplikante ay dapat hindi bababa sa 16 taong gulang. Ang dayuhang aplikante ay dapat hindi bababa sa 18, nakatira na sa Pilipinas nang hindi bababa sa isang buwan, at may patunay ng pananatili nang hindi bababa sa anim na buwan.'
+    - 'Student Permit: malusog sa katawan at pag-iisip, marunong bumasa at sumulat sa Filipino, English o isang pangunahing diyalekto, walang hindi pa naaayos na paglabag sa trapiko, at nakumpleto ang 15-oras na Theoretical Driving Course.'
+    - 'Non-Professional DL: hindi bababa sa 17 taong gulang (Pilipino; kailangan ng pahintulot ng magulang o guardian ang 17 anyos), 18 ang dayuhan; hawak ang SP nang hindi bababa sa isang buwan; naipasa ang Practical Driving Course, ang automated theoretical exam at ang practical exam.'
+    - 'Ang bagong driver''s license ay may bisa ng limang taon mula sa petsa ng kapanganakan ng may-ari. Kung walang paglabag sa panahong iyon, maaari itong i-renew nang sampung taon.'
   requirements:
-    - Nakumpletong Application for Permits and Licenses (APL) form at medical certificate mula sa akreditadong medical clinic.
-    - Birth certificate o passport, ayon sa naaangkop; may karagdagang dokumentong nakalista ang LTO para sa mga dayuhang aplikante at babaeng kasal.
-    - Ang aplikanteng wala pang 18 taong gulang ay nangangailangan ng pahintulot ng magulang o guardian at valid government-issued ID na may larawan at pirma.
-    - TIN, kung may trabaho.
+    - 'Student Permit: PSA o local civil registry authenticated na birth certificate, o passport. Para sa mga babaeng kasal: PSA marriage certificate. Kung wala pang 18: pahintulot ng magulang o guardian at valid government ID na may larawan at pirma.'
+    - Medical certificate mula sa klinikang medikal na akreditado ng LTO.
+    - 'Nakumpletong Application for Permits and Licenses (APL) form. TIN, kung may trabaho.'
+    - 'Non-Professional DL: valid na Student Permit na hawak nang hindi bababa sa isang buwan, at patunay na nakumpleto ang Practical Driving Course sa driving school, LTO Driver''s Education Center o TESDA training center na akreditado ng LTO.'
   steps:
-    - Kumpletuhin ang kinakailangang 15-oras na Theoretical Driving Course.
-    - Ihanda ang mga naaangkop na dokumento at medical certificate na nakalista ng LTO.
-    - Tingnan ang kasalukuyang LTO Citizen's Charter at sundin ang mga tagubilin sa aplikasyon.
-  fees: Walang nakasaad na bayarin para sa aplikasyong ito sa binanggit na gabay ng LTO. Kumpirmahin ang kasalukuyang bayarin sa LTO.
-scope: New student-driver's permit only
-checked: '2026-12-07'
+    - Kumpletuhin ang 15-oras na Theoretical Driving Course.
+    - 'Ihanda ang mga dokumento at medical certificate, pagkatapos ay mag-apply ng Student Permit ayon sa kasalukuyang LTO Citizen''s Charter.'
+    - Hawakan ang Student Permit nang hindi bababa sa isang buwan, pagkatapos ay kumpletuhin ang Practical Driving Course sa driving school na akreditado ng LTO.
+    - Ipasa ang automated theoretical examination at ang practical examination.
+    - Mag-apply ng Non-Professional Driver's License gamit ang iyong Student Permit, APL form at medical certificate.
+  fees: 'Nakalista sa e-learning manual ng LTO ang ₱250 para sa Student Permit (₱100 application fee + ₱150 permit fee) at ₱685 para sa bagong Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). Kung magkaiba ang halaga, ang LTO Citizen''s Charter ang masusunod. Kumpirmahin ang kasalukuyang bayarin sa LTO bago magbayad.'
+scope: Student permit and first non-professional driver's license
+checked: '2026-12-10'
+notice: 'This guide covers the student permit and the first non-professional license. Requirements for professional licenses, conductor''s licenses and renewals are on the LTO portal. If fees differ, the LTO Citizen''s Charter prevails.'
 simple:
-  - This is the first step to a driver's license. You must be at least 16 (Filipino) or 18 (foreigner).
-  - Finish the 15-hour Theoretical Driving Course first.
-  - Get a medical certificate from an LTO-accredited clinic and fill out the APL form.
-  - Bring your birth certificate or passport. Under 18? Bring a parent's or guardian's consent and their valid ID.
-  - Check the LTO Citizen's Charter for the current steps and fee.
+  - 'A driver''s license comes in stages: first a Student Permit (SP), then a Non-Professional (NPDL) or Professional (PDL) driver''s license.'
+  - 'For the SP: be at least 16 (Filipino) or 18 (foreigner), finish the 15-hour Theoretical Driving Course, and get a medical certificate from an LTO-accredited clinic.'
+  - 'Hold the SP for at least 1 month, then finish the Practical Driving Course at an LTO-accredited driving school.'
+  - 'Pass the theoretical and practical exams to get the NPDL. You must be at least 17 (Filipino) or 18 (foreigner).'
+  - 'LTO''s manual lists ₱250 for the SP and ₱685 for a new driver''s license. Confirm the current fees before paying.'
 phrases:
   - I am applying for a student permit.
+  - I want to apply for a non-professional driver's license.
   - Where do I take the medical exam?
-  - Which window is for student permits?
+  - Which window is for licensing?
 eligibility:
-  - Filipino applicants must be at least 16 years old. Foreign applicants must be at least 18, have been in the Philippines for at least one month, and have proof of a stay of at least six months.
-  - Applicants must be physically and mentally fit, able to read and write in Filipino, English or a major dialect, and have no unsettled traffic violations.
-  - Applicants must complete a 15-hour Theoretical Driving Course.
+  - 'Student Permit: Filipinos at least 16 years old. Foreigners at least 18, in the Philippines for at least one month, with proof of stay of at least six months.'
+  - 'Student Permit: physically and mentally fit to drive, able to read and write in Filipino, English or a major dialect, no unsettled traffic violations, and completed the 15-hour Theoretical Driving Course.'
+  - 'Non-Professional DL: at least 17 years old (Filipino; 17-year-olds need parental or guardian consent), foreigners at least 18; held the SP for at least one month; passed the Practical Driving Course, the automated theoretical exam and the practical exam.'
+  - 'A new driver''s license is valid for five years from the licensee''s date of birth. With no violations during that period, it can be renewed for ten years.'
 requirements:
-  - A duly accomplished Application for Permits and Licenses (APL) form and a medical certificate from an accredited medical clinic.
-  - Birth certificate or passport as applicable; the LTO lists additional documents for foreign applicants and married women.
-  - Applicants under 18 need parental or guardian consent with a valid government-issued ID bearing a photo and signature.
-  - TIN, if employed.
+  - 'Student Permit: PSA or local civil registry authenticated birth certificate, or passport. Married women: PSA marriage certificate. Under 18: parental or guardian consent with a valid government ID bearing photo and signature.'
+  - Medical certificate from an LTO-accredited medical clinic.
+  - 'Duly accomplished Application for Permits and Licenses (APL) form. TIN, if employed.'
+  - 'Non-Professional DL: valid Student Permit held for at least one month, and proof of completing the Practical Driving Course from an LTO-accredited driving school, LTO Driver''s Education Center or LTO-accredited TESDA training center.'
 steps:
-  - Complete the required 15-hour Theoretical Driving Course.
-  - Prepare the applicable documents and medical certificate listed by the LTO.
-  - Check the current LTO Citizen's Charter and follow its application instructions.
-fees: The cited LTO learning guide does not state a fee for this application. Confirm the current fee with the LTO.
-original: 'In this chapter, in case of conflict in text between this manual and the LTO Citizen’s Charter, the latter shall prevail.'
+  - Complete the 15-hour Theoretical Driving Course.
+  - 'Prepare the documents and medical certificate, then apply for the Student Permit following the current LTO Citizen''s Charter.'
+  - Hold the Student Permit for at least one month, then complete the Practical Driving Course at an LTO-accredited driving school.
+  - Pass the automated theoretical examination and the practical examination.
+  - Apply for the Non-Professional Driver's License with your Student Permit, APL form and medical certificate.
+fees: 'LTO''s e-learning manual lists ₱250 for a Student Permit (₱100 application fee + ₱150 permit fee) and ₱685 for a new Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). If amounts differ, the LTO Citizen''s Charter prevails. Confirm the current fees with the LTO before paying.'
+original: 'A new DL is valid for five (5) years reckoned from the date of birth of the licensee, unless sooner revoked or suspended.'
 sources:
+  - label: LTO licensing overview (license types)
+    url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9FFEEEF31440E02E0530D28780AEEFC'
   - label: LTO student-driver's permit guidance
     url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9FFEEEF31510E02E0530D28780AEEFC'
+  - label: LTO new driver's license guidance
+    url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9D4A21D4CFD8212E0530D28780A769E'
+  - label: LTO fees and other charges, new license
+    url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AACC12A23B4DC0692E0530D28780A86DF'
+  - label: LTO driver's license classification (vehicle categories)
+    url: 'https://portal.lto.gov.ph/ords/f?p=ELEARNING%3A100%3A0%3A%3A%3A%3AP100_TOPICS_FK%3AA9FFEEEF31470E02E0530D28780AEEFC'
 ---
