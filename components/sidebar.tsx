@@ -47,10 +47,9 @@ const sectionLabel = 'px-3 text-xs font-black uppercase tracking-[.14em] text-mu
  * wide screens and inside the menu drawer on phones. Active pages are marked
  * with weight, a side bar and aria-current, not only color.
  */
-export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
+export function SidebarContent({ idPrefix, onNavigate }: {
   idPrefix: string
   onNavigate?: () => void
-  onOpenSettings: () => void
 }) {
   const { language, contrast, textSize, update, reset, magnifier, setMagnifier } = useKlaroSettings()
   const t = copy[language]
@@ -133,9 +132,9 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={onOpenSettings} aria-haspopup="dialog" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-3 font-extrabold text-accent-foreground">
+          <Link href="/accessibility" onClick={onNavigate} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-3 font-extrabold text-accent-foreground">
             <Settings2 size={18} aria-hidden="true" /> {t.moreSettings}
-          </button>
+          </Link>
           <button type="button" onClick={reset} aria-label={t.reset} title={t.reset} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-card text-primary shadow-sm">
             <RotateCcw size={18} aria-hidden="true" />
           </button>

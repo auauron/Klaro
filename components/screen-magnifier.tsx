@@ -54,14 +54,31 @@ export function ScreenMagnifier({ active, setActive, sourceRef }: {
       const cloneElements = clone.querySelectorAll<HTMLElement>('*')
       const sourceRect = source.getBoundingClientRect()
       const sourceScale = sourceRect.width / source.offsetWidth || 1
+      const stickies: [HTMLElement, HTMLElement][] = []
       sourceElements.forEach((original, index) => {
         const copy = cloneElements[index]
         if (!copy) return
-        if (getComputedStyle(original).position === 'fixed') {
+        const position = getComputedStyle(original).position
+        if (position === 'fixed') {
           const rect = original.getBoundingClientRect()
           Object.assign(copy.style, { position: 'absolute', left: `${(rect.left - sourceRect.left) / sourceScale}px`, top: `${(rect.top - sourceRect.top) / sourceScale}px`, width: `${rect.width / sourceScale}px`, height: `${rect.height / sourceScale}px`, right: 'auto', bottom: 'auto' })
+        } else if (position === 'sticky') {
+          stickies.push([original, copy])
         }
       })
+      // Sticky elements (the sidebar and the phone top bar) stay on screen while
+      // the page scrolls, but in the static copy they would sit at the top of the
+      // page. Measure how far each one has been shifted and shift the copy too.
+      stickies.forEach(([original, copy]) => {
+        const stuck = original.getBoundingClientRect()
+        const inline = original.style.position
+        original.style.position = 'static'
+        const natural = original.getBoundingClientRect()
+        original.style.position = inline
+        Object.assign(copy.style, { position: 'relative', top: `${(stuck.top - natural.top) / sourceScale}px`, left: `${(stuck.left - natural.left) / sourceScale}px`, bottom: 'auto', right: 'auto' })
+      })
+      // The measuring above touched the page's own styles; those are not real changes.
+      if (stickies.length) observer.takeRecords()
       mirror.replaceChildren(clone)
       sourceElements.forEach((original, index) => {
         const copy = cloneElements[index]

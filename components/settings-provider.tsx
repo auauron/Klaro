@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useSettings, type Settings } from './hooks'
+import { defaults, useSettings, type Settings } from './hooks'
 
 type SettingsContextValue = Settings & {
   update: (change: Partial<Settings>) => void
@@ -18,7 +18,7 @@ const SettingsContext = createContext<SettingsContextValue | null>(null)
  * on this device (see useSettings).
  */
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const { language, contrast, textSize, selectToSpeech, update } = useSettings()
+  const { language, contrast, textSize, selectToSpeech, speechRate, update } = useSettings()
   const [magnifier, setMagnifier] = useState(false)
 
   // The contrast theme is applied to the whole document, on every page.
@@ -27,13 +27,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [contrast])
 
   const reset = useCallback(() => {
-    update({ language: 'en', contrast: 'standard', textSize: 100, selectToSpeech: false })
+    update(defaults)
     setMagnifier(false)
   }, [update])
 
   const value = useMemo(
-    () => ({ language, contrast, textSize, selectToSpeech, update, reset, magnifier, setMagnifier }),
-    [language, contrast, textSize, selectToSpeech, update, reset, magnifier],
+    () => ({ language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier, setMagnifier }),
+    [language, contrast, textSize, selectToSpeech, speechRate, update, reset, magnifier],
   )
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>

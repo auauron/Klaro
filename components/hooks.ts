@@ -6,9 +6,14 @@ import type { Language } from './klaro-copy'
 export const contrastModes = ['standard', 'high', 'low', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'] as const
 export type ContrastMode = (typeof contrastModes)[number]
 export const textSizes = [100, 125, 150, 170, 200] as const
-export type Settings = { language: Language; contrast: ContrastMode; textSize: number; selectToSpeech: boolean }
+export type Settings = { language: Language; contrast: ContrastMode; textSize: number; selectToSpeech: boolean; speechRate: number }
 
-const defaults: Settings = { language: 'en', contrast: 'standard', textSize: 100, selectToSpeech: false }
+// Reading speed, as the browser's speech engine understands them.
+export const speechRateRange = { min: 0.5, max: 2, step: 0.1, default: 0.9 }
+const clampTo = (range: { min: number; max: number; default: number }, value: unknown) =>
+  typeof value === 'number' && Number.isFinite(value) ? Math.min(range.max, Math.max(range.min, value)) : range.default
+
+export const defaults: Settings = { language: 'en', contrast: 'standard', textSize: 100, selectToSpeech: false, speechRate: speechRateRange.default }
 const SETTINGS_KEY = 'klaro-settings'
 
 /** Display settings that are remembered on this device between visits. */
@@ -18,7 +23,7 @@ export function useSettings() {
 
   // Load once in the browser. The server always renders the defaults.
   useEffect(() => {
-    let saved: { language?: string; contrast?: string; textSize?: number; selectToSpeech?: boolean } = {}
+    let saved: { language?: string; contrast?: string; textSize?: number; selectToSpeech?: boolean; speechRate?: number } = {}
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') } catch {}
     const prefersHigh = window.matchMedia?.('(prefers-contrast: more)').matches
     const prefersFil = navigator.language?.toLowerCase().startsWith('fil') || navigator.language?.toLowerCase().startsWith('tl')
@@ -30,6 +35,7 @@ export function useSettings() {
       contrast: contrastModes.includes(contrast as ContrastMode) ? contrast as ContrastMode : prefersHigh ? 'high' : 'standard',
       textSize: textSizes.includes(textSize as (typeof textSizes)[number]) ? textSize! : 100,
       selectToSpeech: saved.selectToSpeech === true,
+      speechRate: clampTo(speechRateRange, saved.speechRate),
     })
     setLoaded(true)
   }, [])

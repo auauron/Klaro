@@ -54,7 +54,7 @@ function splitText(text: string) {
  * accessibility menu, and stops when they move to another page.
  */
 export function SpeechProvider({ children }: { children: ReactNode }) {
-  const { language } = useKlaroSettings()
+  const { language, speechRate } = useKlaroSettings()
   const pathname = usePathname()
   const [supported, setSupported] = useState(true)
   const [speaking, setSpeaking] = useState(false)
@@ -106,7 +106,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
       chunks.forEach((chunk, index) => {
         const utterance = new SpeechSynthesisUtterance(chunk)
         utterance.lang = language === 'fil' ? 'fil-PH' : 'en-PH'
-        utterance.rate = 0.92
+        utterance.rate = speechRate
         if (voice) utterance.voice = voice
         if (index === chunks.length - 1) {
           utterance.onend = () => {
@@ -123,7 +123,7 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         synth.speak(utterance)
       })
     }, 0)
-  }, [language, voices])
+  }, [language, voices, speechRate])
 
   const pause = useCallback(() => {
     if (!('speechSynthesis' in window)) return
