@@ -38,7 +38,7 @@ export function CommunicationBoard() {
           <p className="mt-1 leading-relaxed text-muted-foreground">{t.expressText}</p>
         </div>
       </div>
-      <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-2">
+      <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-2">
         {t.phrases.map((text, index) => {
           const Icon = phraseIcons[index] ?? MessageCircle
           return (

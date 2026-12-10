@@ -70,6 +70,11 @@
 [data-contrast='tritanopia'] [data-magnifier-lens] [data-magnifier-source] { filter: url(#klaro-tritanopia); }
 [data-contrast='grayscale'] [data-magnifier-lens] [data-magnifier-source] { filter: grayscale(1); }
 * { box-sizing: border-box; }
+/* Long words and web addresses wrap instead of pushing the page sideways when
+   the text size is enlarged. This also keeps dialogs and menus inside the
+   screen, since they render outside the page content wrapper. Hyphenation
+   makes the breaks at the largest sizes easier to read. */
+body { overflow-wrap: anywhere; hyphens: auto; }
 body { margin: 0; background: var(--ui-background); color: var(--ui-foreground); }
 button, input, textarea, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }

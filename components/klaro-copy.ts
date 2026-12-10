@@ -50,8 +50,10 @@ const en = {
   popularText: 'Start with these common government services.',
   nationalServices: 'National Services',
   nationalText: 'From national government agencies, available wherever you live.',
+  viewAllNational: 'View all national services',
   localServices: 'Local Services',
   localText: 'From your local government unit.',
+  viewAllLocal: 'View all local services',
 
   // Communication
   express: 'Express your need',
@@ -174,8 +176,10 @@ const fil: Copy = {
   popularText: 'Magsimula sa mga karaniwang serbisyo ng pamahalaan.',
   nationalServices: 'Mga Pambansang Serbisyo',
   nationalText: 'Mula sa mga pambansang ahensya ng pamahalaan, kahit saan ka nakatira.',
+  viewAllNational: 'Tingnan lahat ng pambansang serbisyo',
   localServices: 'Mga Lokal na Serbisyo',
   localText: 'Mula sa iyong lokal na pamahalaan.',
+  viewAllLocal: 'Tingnan lahat ng lokal na serbisyo',
 
   express: 'Ipahayag ang kailangan',
   expressText: 'Pumili ng parirala o mag-type ng mensaheng maipapakita sa iba.',

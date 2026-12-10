@@ -48,16 +48,16 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="block text-[.65rem] font-extrabold uppercase tracking-[.1em] text-muted-foreground">{t.brand}</span>
               </span>
             </Link>
-            <nav aria-label={t.mainNav} className="w-full overflow-x-auto lg:w-auto">
-              <ul className="flex gap-1 lg:gap-2">
+            <nav aria-label={t.mainNav} className="w-full lg:w-auto">
+              <ul className="flex flex-wrap gap-1 lg:gap-2">
                 {links.map(({ href, icon: Icon, label, active }) => (
                   <li key={href}>
                     <Link
                       href={href}
                       aria-current={active ? 'page' : undefined}
-                      className={`flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 font-bold lg:px-4 ${active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
+                      className={`flex min-h-12 shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-bold lg:px-4 ${active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
                     >
-                      <Icon size={18} aria-hidden="true" /> {label}
+                      <Icon size={18} aria-hidden="true" className="shrink-0" /> <span className="[overflow-wrap:anywhere]">{label}</span>
                     </Link>
                   </li>
                 ))}
@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
 
-          <footer className="border-t border-border px-4 py-6 sm:px-6">
+          <footer className="border-t border-border px-4 pb-24 pt-6 sm:px-6">
             <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-4 leading-relaxed text-muted-foreground">
               <p className="max-w-2xl"><strong className="text-foreground">{t.footerLead}</strong> {t.footer}</p>
               <a href="#main-content" className="inline-flex min-h-11 items-center gap-1 font-extrabold text-primary">{t.top} <ArrowUp size={16} aria-hidden="true" /></a>
@@ -82,9 +82,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <AccessibilityMenu />
-      <SelectToSpeech />
-      <ScreenMagnifier active={magnifier} setActive={setMagnifier} sourceRef={magnifierSource} />
+      {pathname !== '/accessibility' && <AccessibilityMenu />}
+      <SelectToSpeech />      <ScreenMagnifier active={magnifier} setActive={setMagnifier} sourceRef={magnifierSource} />
     </div>
   )
 }

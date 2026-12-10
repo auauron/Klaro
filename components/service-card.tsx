@@ -17,8 +17,8 @@ export function ServiceCard({ service, language }: { service: Service; language:
       href={`/services/${service.slug}`}
       className="group flex h-full min-h-44 flex-col items-start rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:shadow-sm"
     >
-      <span className="flex w-full items-start justify-between gap-2">
-        <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${national ? 'bg-muted text-primary' : 'bg-accent/40 text-foreground'}`}>
+      <span className="flex w-full flex-wrap items-start justify-between gap-2">
+        <span className={`flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl ${national ? 'bg-muted text-primary' : 'bg-accent/40 text-foreground'}`}>
           <Icon size={28} aria-hidden="true" />
         </span>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-extrabold ${national ? 'bg-primary text-primary-foreground' : 'bg-accent text-accent-foreground'}`}>
@@ -28,7 +28,7 @@ export function ServiceCard({ service, language }: { service: Service; language:
       </span>
       <span className="mt-4 text-lg font-black leading-snug">{service.title}</span>
       <span className="mt-1 leading-relaxed text-muted-foreground">{service.office}</span>
-      <span className="mt-1 text-sm font-bold text-muted-foreground">{t.categories[service.category]}{service.location ? ` · ${service.location}` : ''}</span>
+      <span className="mt-1 text-sm font-bold text-muted-foreground">{t.categories[service.category]}</span>
       <span className="mt-auto inline-flex items-center gap-1 pt-3 font-extrabold text-primary group-hover:underline">
         {t.view} <ChevronRight size={16} aria-hidden="true" />
       </span>

@@ -24,7 +24,7 @@ export function AccessibilityMenu() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={t.openMenu}
-        className="fixed bottom-4 right-4 z-40 flex min-h-14 items-center gap-2 rounded-full bg-primary px-4 font-extrabold text-primary-foreground shadow-xl ring-2 ring-primary-foreground/40 hover:bg-primary/90 sm:bottom-6 sm:right-6"
+        className="fixed bottom-4 right-4 z-40 flex min-h-[56px] items-center gap-2 rounded-full bg-primary px-4 font-extrabold text-primary-foreground shadow-xl ring-2 ring-primary-foreground/40 hover:bg-primary/90 sm:bottom-6 sm:right-6"
       >
         <Accessibility size={26} aria-hidden="true" />
         <span className="hidden sm:inline">{t.accessibilityMenu}</span>
@@ -48,16 +48,16 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="accessibility-menu-title"
         onKeyDown={onKeyDown}
-        className="absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-3xl border border-border bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[27rem] sm:max-h-none sm:rounded-none sm:rounded-l-3xl sm:p-5"
+        className="absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-3xl border border-border bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[27rem] sm:max-h-none sm:rounded-none sm:rounded-l-3xl sm:p-5"
       >
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 id="accessibility-menu-title" className="text-xl font-black">{t.accessibilityTitle}</h2>
+        <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between gap-3 border-b border-border bg-background px-4 pb-3 pt-1 sm:-mx-5 sm:px-5">
+          <h2 id="accessibility-menu-title" className="min-w-0 text-lg font-black sm:text-xl">{t.accessibilityTitle}</h2>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label={t.closeMenu}
-            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+            className="inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
           >
             <X size={24} aria-hidden="true" />
           </button>

@@ -57,7 +57,13 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
         {!level && (
           <div role="group" aria-label={t.filter} className="mt-4 flex w-fit flex-wrap rounded-xl border border-border bg-card p-1">
             {(['All', 'National', 'Local'] as const).map(item => (
-              <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`min-h-11 rounded-lg px-4 font-extrabold ${filter === item ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>
+              <button
+                key={item}
+                type="button"
+                aria-pressed={filter === item}
+                onClick={() => setFilter(item)}
+                className={`min-h-11 rounded-lg px-4 font-extrabold transition ${filter === item ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+              >
                 {item === 'All' ? t.all : item === 'National' ? t.national : t.local}
               </button>
             ))}
@@ -67,10 +73,10 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
         <div className="relative mt-5">
           <Search size={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <label htmlFor="search" className="sr-only">{t.search}</label>
-          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full rounded-2xl border border-border bg-card py-4 pl-12 pr-4 text-lg font-bold" />
+          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full rounded-2xl border border-border bg-card py-4 pl-12 pr-4 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
         </div>
-        <p aria-live="polite" className="sr-only">{query || effectiveFilter !== 'All' ? t.results(filtered.length) : ''}</p>
-        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3">
+        <p aria-live="polite" className="mt-3 text-sm font-bold text-muted-foreground">{t.results(filtered.length)}</p>
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
           {filtered.map(service => (
             <li key={service.slug}><ServiceCard service={service} language={language} /></li>
           ))}
