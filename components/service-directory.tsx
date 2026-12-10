@@ -47,8 +47,8 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="services-title">
-        <div className={`${headingTone} flex flex-col items-start gap-3 @2xl:flex-row @2xl:items-center @2xl:gap-4`}>
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md">
+        <div className={`${headingTone} flex flex-col items-start gap-3 @xs:flex-row @xs:gap-4 @2xl:items-center`}>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md @2xl:h-16 @2xl:w-16">
             <HeadingIcon size={32} aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -79,7 +79,7 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
           <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full rounded-2xl border border-border bg-card py-4 pl-12 pr-4 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
         </div>
         <p aria-live="polite" className="mt-3 text-sm font-bold text-muted-foreground">{t.results(filtered.length)}</p>
-        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3 @xl:gap-4">
           {filtered.map(service => (
             <li key={service.slug}><ServiceCard service={service} language={language} /></li>
           ))}

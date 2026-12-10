@@ -26,8 +26,8 @@ function LevelTile({ href, icon: Icon, tone, title, text, services }: {
   services: Service[]
 }) {
   return (
-    <Link href={href} className={`${tone} group flex flex-col items-start gap-3 rounded-3xl border border-border bg-card p-4 transition @2xl:flex-row @2xl:items-center @2xl:gap-4 @2xl:p-5 hover:-translate-y-0.5 hover:border-tone hover:shadow-md`}>
-      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on">
+    <Link href={href} className={`${tone} group flex flex-col items-start gap-3 rounded-3xl border border-border bg-card p-4 transition @xs:flex-row @xs:gap-4 @2xl:items-center @2xl:p-5 hover:-translate-y-0.5 hover:border-tone hover:shadow-md`}>
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on @2xl:h-16 @2xl:w-16">
         <Icon size={32} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
@@ -100,7 +100,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
             {t.explore} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-4">
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-3 @xl:gap-4">
           {featured.map(service => (
             <li key={service.slug}><ServiceCard service={service} language={language} /></li>
           ))}
