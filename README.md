@@ -115,14 +115,14 @@ A personal checklist and saved list. No account is needed.
 - **Light, Dark and System default** appearance. System default follows the device, and is the starting choice.
 - **Contrast**: Standard, High and Low, each with its own light and dark version.
 - **Color filters** for protanopia, deuteranopia and tritanopia, and **grayscale**.
-- **Read aloud** of guides, phrases and whole pages, with Pause, Resume and Stop. Choose a **Female or Male** voice.
+- **Read aloud** of guides, phrases and whole pages, with Pause, Resume and Stop. Choose a **Female or Male** voice. It uses Microsoft's natural Philippine voices (Rosa and James for English, Blessica and Angelo for Filipino), made by the app's server; if that fails, it uses the device's own voices and skips the robotic ones.
 - **Read selected text aloud** (select-to-speech).
 - **Screen magnifier** that follows the pointer or the arrow keys, and also enlarges the sidebar.
 - **Reset** returns every setting to its default.
 - Settings are saved on the device and apply to every page, including after a reload.
 - Keyboard use throughout: a skip link, visible focus, dialogs that keep focus inside and close with Escape.
 
-Settings and My KlaroPH data are stored only in the browser (`localStorage`). Nothing is sent to a server.
+Settings and My KlaroPH data are stored only in the browser (`localStorage`) and never sent to a server. Read aloud with natural voices sends only the text being read, to make the audio (see Privacy).
 
 ---
 
@@ -248,7 +248,16 @@ Data that is damaged or unexpected is ignored, not shown as an error. `component
    This serves the output of `pnpm build` at http://localhost:3000.
 
 ### Environment variables
-None are needed to run locally. `VERCEL_PROJECT_PRODUCTION_URL` is read only to set the address used in link previews when deployed on Vercel; it falls back to a default when unset.
+None are needed to run locally. Read aloud gets its natural voices from the free service behind Microsoft Edge's Read Aloud, through the `msedge-tts` package. It needs no account, but it is not an official API and could stop working; the app then falls back to the device's voices.
+
+For a dependable official service, set these two (in `.env.local`, never committed, and in the hosting provider's environment variables). The same voices then come from Azure Speech, whose free tier covers 500,000 characters a month:
+
+| Name | What it does |
+|---|---|
+| `AZURE_SPEECH_KEY` | Key 1 of an Azure Speech resource. |
+| `AZURE_SPEECH_REGION` | Its region, for example `southeastasia`. |
+
+`VERCEL_PROJECT_PRODUCTION_URL` is read only to set the address used in link previews when deployed on Vercel; it falls back to a default when unset.
 
 ### Troubleshooting
 - **Port 3000 is busy:** run `pnpm dev -p 3001` and open http://localhost:3001.
@@ -330,6 +339,7 @@ Adding a new Markdown file creates its route automatically. Home-page featured s
 - No ID uploads. My KlaroPH does not store ID numbers, photos, disability information or other sensitive personal data.
 - No analytics or tracking scripts.
 - Everything a person enters (settings, checklists, saved services, document statuses) stays in their browser.
+- The one exception is read aloud with natural voices: the text being read, including a typed Express message, is sent through the app's server to Microsoft's speech service to make the audio. It is not stored by the app.
 
 ## Testing before you push
 

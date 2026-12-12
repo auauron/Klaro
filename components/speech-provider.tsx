@@ -46,6 +46,22 @@ export function genderOf(voice: SpeechSynthesisVoice): VoiceGender | undefined {
   return undefined
 }
 
+// Novelty and old robotic voices that Macs and iPhones list alongside the real
+// ones. They are never chosen, so reading aloud never sounds like a robot.
+const roboticVoices = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed)\b/i
+// Higher-quality voices: Edge's online "Natural" voices, Google's voices, and
+// Apple's Enhanced and Premium voices.
+const naturalVoices = /natural|online|neural|premium|enhanced|siri|google/i
+
+function quality(voice: SpeechSynthesisVoice) {
+  let score = 0
+  if (naturalVoices.test(voice.name)) score += 4
+  const lang = voice.lang.replace('_', '-').toLowerCase()
+  if (lang.endsWith('-ph')) score += 2
+  if (/^en-(us|gb)/.test(lang)) score += 1
+  return score
+}
+
 /**
  * When the device has no voice of the chosen kind, a male reading uses the
  * default voice at a lower pitch, so it still sounds different. (Phones
@@ -111,12 +127,20 @@ function splitForStandIn(text: string): Part[] {
 
 const SpeechContext = createContext<SpeechValue | null>(null)
 const MAX_CHUNK = 180
+// Natural voices sound better with longer pieces, since they phrase whole
+// sentences together. The first piece is short, so reading starts quickly.
+const CLOUD_CHUNK = 450
+const FIRST_CHUNK = 120
+
+// A tiny silent sound. Playing it straight away, while the tap is still being
+// handled, lets iPhones play the natural voice when it arrives a moment later.
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='
 
 /**
  * Split long text into sentence-sized pieces. Some browsers cut off very long
  * utterances, so reading piece by piece also makes pause and resume reliable.
  */
-function splitText(text: string) {
+function splitText(text: string, size = MAX_CHUNK) {
   // A full stop only ends a sentence before a space, so web addresses (psa.gov.ph) and prices (155.00) stay whole.
   const sentences = text.replace(/\s+/g, ' ').trim().match(/(?:[^.!?]|[.!?](?!\s|$))+[.!?]*/g) ?? []
   const chunks: string[] = []
@@ -124,16 +148,16 @@ function splitText(text: string) {
   for (const sentence of sentences) {
     const piece = sentence.trim()
     if (!piece) continue
-    if (current && (current + ' ' + piece).length > MAX_CHUNK) {
+    if (current && (current + ' ' + piece).length > size) {
       chunks.push(current)
       current = piece
     } else {
       current = current ? `${current} ${piece}` : piece
     }
     // A single very long sentence still has to be broken into readable pieces.
-    while (current.length > MAX_CHUNK * 2) {
-      const cut = current.lastIndexOf(' ', MAX_CHUNK)
-      const at = cut > 0 ? cut : MAX_CHUNK
+    while (current.length > size * 2) {
+      const cut = current.lastIndexOf(' ', size)
+      const at = cut > 0 ? cut : size
       chunks.push(current.slice(0, at).trim())
       current = current.slice(at).trim()
     }
@@ -154,7 +178,22 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   const [speaking, setSpeaking] = useState(false)
   const [paused, setPaused] = useState(false)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
+  // Whether the natural (Azure) voices are set up on the server.
+  const [cloud, setCloud] = useState(false)
   const token = useRef(0)
+  const audio = useRef<HTMLAudioElement | null>(null)
+  const mode = useRef<'cloud' | 'browser'>('browser')
+  const finishPiece = useRef<(() => void) | null>(null)
+  const clips = useRef(new Map<string, Promise<string>>())
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/tts')
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => { if (active && data?.available) setCloud(true) })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) { setSupported(false); return }
@@ -171,14 +210,16 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     return () => { window.speechSynthesis.removeEventListener('voiceschanged', load); window.clearInterval(timer) }
   }, [])
 
-  // The best voice for a language, of the chosen kind when the device has one.
-  // Filipino uses fil or tl voices (Edge has Angelo and Blessica; Android has one).
-  // Without one, Filipino uses a stand-in voice (see FILIPINO_STAND_INS).
+  // Used when the natural voices cannot be reached: the best device voice for a
+  // language, of the chosen kind when the device has one. Filipino uses fil or
+  // tl voices (Edge has Angelo and Blessica; Android has one). Without one,
+  // Filipino uses a stand-in voice (see FILIPINO_STAND_INS).
   const pickVoice = useCallback((lang: Language) => {
     const inLanguage = (prefixes: string[]) => voices
       .filter(item => prefixes.some(prefix => langOf(item).startsWith(prefix)))
-      // Prefer Philippine voices, then the rest.
-      .sort((a, b) => Number(langOf(b).endsWith('-ph')) - Number(langOf(a).endsWith('-ph')))
+      .filter(item => !roboticVoices.test(item.name))
+      // Natural-sounding and Philippine voices first.
+      .sort((a, b) => quality(b) - quality(a))
     let forLanguage = inLanguage(lang === 'fil' ? ['fil', 'tl'] : ['en'])
     const native = forLanguage.length > 0
     if (!native && lang === 'fil') {
@@ -193,7 +234,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   const voiceChoice = useMemo(() => pickVoice(language), [pickVoice, language])
 
   // Before the browser has listed its voices, do not warn the user.
-  const hasVoiceFor = useCallback((lang: Language) => !voices.length || pickVoice(lang).native, [voices.length, pickVoice])
+  // With natural voices set up, every language and voice type is available.
+  const hasVoiceFor = useCallback((lang: Language) => cloud || !voices.length || pickVoice(lang).native, [cloud, voices.length, pickVoice])
   const hasVoice = hasVoiceFor(language)
 
   const stop = useCallback(() => {
@@ -201,30 +243,30 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
     setSpeaking(false)
     setPaused(false)
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    if (audio.current) audio.current.pause()
+    finishPiece.current?.()
+    finishPiece.current = null
   }, [])
 
-  const play = useCallback((text: string, readIn: Language = language) => {
-    if (!('speechSynthesis' in window)) return
-    const chunks = splitText(text)
-    if (!chunks.length) return
-    const synth = window.speechSynthesis
-    // Any older reading is discarded, and its callbacks are ignored.
-    token.current += 1
-    const current = token.current
-    synth.cancel()
+  const finished = useCallback((current: number) => {
+    if (current !== token.current) return
+    setSpeaking(false)
+    setPaused(false)
+  }, [])
 
+  /** Read with the device's own voices. */
+  const playBrowser = useCallback((chunks: string[], readIn: Language, current: number) => {
+    const synth = window.speechSynthesis
     const choice = pickVoice(readIn)
     const english = pickVoice('en')
+    mode.current = 'browser'
     // Without a Filipino voice, Filipino words go to the stand-in voice and
     // numbers and short forms to the English voice.
     const standIn = readIn === 'fil' && !choice.native
     const parts: Part[] = standIn && choice.voice
       ? chunks.flatMap(splitForStandIn)
       : chunks.map(chunk => ({ text: standIn ? sayLikeFilipino(chunk) : chunk, lang: readIn }))
-    if (!parts.length) return
-
-    setSpeaking(true)
-    setPaused(false)
+    if (!parts.length) { finished(current); return }
 
     // Chrome sometimes drops speech queued in the same tick as cancel().
     window.setTimeout(() => {
@@ -237,23 +279,98 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         utterance.pitch = voiceGender === 'male' && !matched ? LOWER_PITCH : 1
         if (voice) utterance.voice = voice
         if (index === parts.length - 1) {
-          utterance.onend = () => {
-            if (current !== token.current) return
-            setSpeaking(false)
-            setPaused(false)
-          }
-          utterance.onerror = () => {
-            if (current !== token.current) return
-            setSpeaking(false)
-            setPaused(false)
-          }
+          utterance.onend = () => finished(current)
+          utterance.onerror = () => finished(current)
         }
         synth.speak(utterance)
       })
     }, 0)
-  }, [language, pickVoice, speechRate, voiceGender])
+  }, [pickVoice, speechRate, voiceGender, finished])
+
+  /** Fetch one piece of natural speech. Pieces are kept, so replaying is instant. */
+  const fetchClip = useCallback((text: string, readIn: Language) => {
+    const key = `${readIn}|${voiceGender}|${speechRate}|${text}`
+    let clip = clips.current.get(key)
+    if (!clip) {
+      clip = fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, language: readIn, gender: voiceGender, rate: speechRate }),
+      }).then(async response => {
+        if (!response.ok) throw new Error(`Voice service ${response.status}`)
+        return URL.createObjectURL(await response.blob())
+      })
+      clip.catch(() => clips.current.delete(key))
+      clips.current.set(key, clip)
+      // Keep the most recent pieces only.
+      if (clips.current.size > 60) {
+        const oldest = clips.current.keys().next().value as string
+        clips.current.get(oldest)?.then(url => URL.revokeObjectURL(url)).catch(() => {})
+        clips.current.delete(oldest)
+      }
+    }
+    return clip
+  }, [voiceGender, speechRate])
+
+  /** Read with the natural voices, piece by piece, fetching the next piece while one plays. */
+  const playCloud = useCallback((text: string, readIn: Language, current: number) => {
+    const player = audio.current ?? (audio.current = new Audio())
+    mode.current = 'cloud'
+    // Start playing straight away, inside the tap, so phones allow the sound.
+    player.src = SILENCE
+    player.play().catch(() => {})
+
+    // A short first piece starts the reading quickly; the longer pieces after it
+    // are fetched while it plays.
+    const [first, ...rest] = splitText(text, FIRST_CHUNK)
+    const chunks = [first, ...splitText(rest.join(' '), CLOUD_CHUNK)]
+    void (async () => {
+      let next = fetchClip(chunks[0], readIn)
+      for (let index = 0; index < chunks.length; index += 1) {
+        let url: string
+        try {
+          url = await next
+        } catch {
+          // The voice service is unreachable: read the rest with the device's voices.
+          if (current !== token.current) return
+          if ('speechSynthesis' in window) playBrowser(splitText(chunks.slice(index).join(' ')), readIn, current)
+          else finished(current)
+          return
+        }
+        if (current !== token.current) return
+        if (index + 1 < chunks.length) next = fetchClip(chunks[index + 1], readIn)
+        const ended = new Promise<void>(resolve => {
+          finishPiece.current = resolve
+          player.onended = () => resolve()
+          player.onerror = () => resolve()
+        })
+        player.src = url
+        player.play().catch(() => finishPiece.current?.())
+        await ended
+        if (current !== token.current) return
+      }
+      finished(current)
+    })()
+  }, [fetchClip, playBrowser, finished])
+
+  const play = useCallback((text: string, readIn: Language = language) => {
+    if (!('speechSynthesis' in window) && !cloud) return
+    const chunks = splitText(text)
+    if (!chunks.length) return
+    // Any older reading is discarded, and its callbacks are ignored.
+    stop()
+    const current = token.current
+    setSpeaking(true)
+    setPaused(false)
+    if (cloud) playCloud(text, readIn, current)
+    else playBrowser(chunks, readIn, current)
+  }, [language, cloud, stop, playCloud, playBrowser])
 
   const pause = useCallback(() => {
+    if (mode.current === 'cloud') {
+      if (audio.current && !audio.current.paused) { audio.current.pause(); setPaused(true) }
+      return
+    }
     if (!('speechSynthesis' in window)) return
     if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
       window.speechSynthesis.pause()
@@ -262,6 +379,10 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const resume = useCallback(() => {
+    if (mode.current === 'cloud') {
+      if (audio.current?.paused) { audio.current.play().catch(() => {}); setPaused(false) }
+      return
+    }
     if (!('speechSynthesis' in window)) return
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume()
@@ -279,11 +400,14 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   // so the voice never continues with text that is no longer on screen.
   useEffect(() => { stop() }, [language, stop])
   useEffect(() => { stop() }, [pathname, stop])
-  useEffect(() => () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel() }, [])
+  useEffect(() => () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    audio.current?.pause()
+  }, [])
 
   const value = useMemo(
-    () => ({ supported, speaking, paused, hasVoice, hasVoiceFor, hasGenderVoice: !voices.length || voiceChoice.matched, play, pause, resume, stop, toggle }),
-    [supported, speaking, paused, hasVoice, hasVoiceFor, voices.length, voiceChoice.matched, play, pause, resume, stop, toggle],
+    () => ({ supported: supported || cloud, speaking, paused, hasVoice, hasVoiceFor, hasGenderVoice: cloud || !voices.length || voiceChoice.matched, play, pause, resume, stop, toggle }),
+    [supported, cloud, speaking, paused, hasVoice, hasVoiceFor, voices.length, voiceChoice.matched, play, pause, resume, stop, toggle],
   )
 
   return <SpeechContext.Provider value={value}>{children}</SpeechContext.Provider>
