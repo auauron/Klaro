@@ -114,9 +114,12 @@ export function HomeDashboard({ services }: { services: Service[] }) {
           </div>
         </section>
 
-        {/* Accessibility on the home page too, beside the hero on wide screens.
-            Every page also has the yellow Accessibility button in the top bar. */}
-        <section aria-labelledby="home-make-title" className="k-card-lg hidden rounded-[2rem] bg-[var(--ink-panel)] p-5 text-[var(--ink-panel-fg)] @4xl:block">
+        {/* Accessibility on the home page too, on computers. Whether it shows
+            depends on the screen width only, never on the text size, so it
+            never disappears while someone is changing the text size. With room
+            it sits beside the hero, otherwise below it. Phones use the yellow
+            Accessibility button in the top bar, which is on every page. */}
+        <section aria-labelledby="home-make-title" className="k-card-lg @container hidden rounded-[2rem] bg-[var(--ink-panel)] p-5 text-[var(--ink-panel-fg)] lg:block">
           <h2 id="home-make-title" className="text-2xl font-black">{t.makeItYours}</h2>
           <p className="mt-1 font-semibold text-[var(--ink-panel-muted)]">{t.makeItYoursText}</p>
           <div className="mt-4"><QuickSettings variant="tile" idPrefix="home" /></div>

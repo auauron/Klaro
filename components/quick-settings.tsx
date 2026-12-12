@@ -62,7 +62,9 @@ export function QuickSettings({ variant, idPrefix, onNavigate }: { variant: 'til
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    // One column in narrow places (the panel, beside the hero); two columns
+    // when there is room (below the hero with large text).
+    <div className="grid grid-cols-1 items-start gap-4 @xl:grid-cols-2 @xl:gap-x-6">
       <div>
         <p id={id('size')} className={groupLabel}><Type size={16} aria-hidden="true" /> {t.textSize} (%)</p>
         <div role="group" aria-labelledby={id('size')} className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))] gap-1.5">
@@ -121,7 +123,7 @@ export function QuickSettings({ variant, idPrefix, onNavigate }: { variant: 'til
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t-2 border-current/20 pt-3">
+      <div className="flex flex-wrap items-center gap-2 border-t-2 border-current/20 pt-3 @xl:col-span-2">
         <Link href="/accessibility" onClick={onNavigate} className="inline-flex min-h-11 flex-1 items-center gap-2 font-extrabold underline underline-offset-4">
           <Settings2 size={18} aria-hidden="true" /> {t.moreSettings}
         </Link>
