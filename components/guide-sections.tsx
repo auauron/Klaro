@@ -51,10 +51,10 @@ const icons: Record<NonNullable<GuideRequirement['icon']>, LucideIcon> = {
 /** A section card with an icon heading. */
 export function GuideCard({ id, tone, icon: Icon, title, children, aside }: { id: string; tone: string; icon: LucideIcon; title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${tone} scroll-mt-28 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${tone} scroll-mt-28 k-card rounded-3xl bg-card p-4 @2xl:p-6`}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 id={`${id}-title`} tabIndex={-1} className="flex items-center gap-3 text-xl font-black outline-none">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={20} aria-hidden="true" /></span>
+          <span className="k-line flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={20} aria-hidden="true" /></span>
           {title}
         </h2>
         {aside}
@@ -104,7 +104,7 @@ export function OptionPicker({ options, selected, onSelect, language }: {
               role="radio"
               aria-checked={active}
               onClick={() => onSelect(option.id)}
-              className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition ${active ? 'border-primary bg-muted' : 'border-border bg-card hover:border-primary'}`}
+              className={`flex items-start gap-3 rounded-2xl p-4 text-left transition ${active ? 'k-card bg-muted' : 'border-2 border-border bg-card hover:border-[var(--ink-line)]'}`}
             >
               <span aria-hidden="true" className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${active ? 'border-primary bg-primary text-primary-foreground' : 'border-border'}`}>
                 {active && <Check size={14} />}
@@ -138,7 +138,7 @@ export function RequirementsCard({ service, items, ticked, onToggle, language }:
     const Icon = item.icon ? icons[item.icon] : ListChecks
     return (
       <li key={`${index}-${item.title}`}>
-        <div className={`flex items-start gap-3 rounded-2xl border-2 p-3 transition ${checked ? 'border-tone bg-tone-soft' : 'border-border'}`}>
+        <div className={`flex items-start gap-3 rounded-2xl border-2 p-3 transition ${checked ? 'border-[var(--ink-line)] bg-tone-soft' : 'border-border bg-card'}`}>
           <input
             id={`req-${index}`}
             type="checkbox"
@@ -160,6 +160,13 @@ export function RequirementsCard({ service, items, ticked, onToggle, language }:
 
   return (
     <GuideCard id="guide-requirements" tone="tone-orange" icon={ListChecks} title={t.requirementsTitle} aside={<SourceNote service={service} language={language} />}>
+      {/* A rubber stamp once every required item is ticked. The progress line
+          below already says it in words, so the stamp is decoration only. */}
+      {done === total && total > 0 && (
+        <div aria-hidden="true" className="pointer-events-none mb-3 flex justify-end">
+          <span className="k-stamp mr-2 px-3 py-1 text-xl">{t.stampReady}<small className="block text-[0.6em] tracking-[.14em]">{t.stampVisit}</small></span>
+        </div>
+      )}
       <div className="flex items-center gap-3">
         <div aria-hidden="true" className="h-2.5 flex-1 overflow-hidden rounded-full bg-tone-soft">
           <div className="h-full rounded-full bg-tone transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
@@ -191,7 +198,7 @@ export function StepsCard({ service, steps, language }: { service: Service; step
         {steps.map((step, index) => (
           <li key={`${index}-${step.title}`} className="relative flex gap-3 pb-5 last:pb-0">
             {index < steps.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.05rem] top-10 w-0.5 bg-tone-soft" />}
-            <span aria-hidden="true" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tone text-lg font-black text-tone-on">{index + 1}</span>
+            <span aria-hidden="true" className="k-line relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tone text-lg font-black text-tone-on">{index + 1}</span>
             <div className="min-w-0 flex-1 pt-1">
               <p className="text-lg font-extrabold leading-snug">{step.title}</p>
               {step.detail && <p className="text-muted-foreground">{step.detail}</p>}
@@ -235,7 +242,7 @@ export function ExpressCard({ phrases, onAsk, onAskTyped, language }: { phrases:
       {phrases.length > 0 && (
         <div className="grid grid-cols-1 gap-2 @2xl:grid-cols-2">
           {phrases.map((phrase, index) => (
-            <button key={phrase} type="button" onClick={() => onAsk(phrase, index)} className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone">
+            <button key={phrase} type="button" onClick={() => onAsk(phrase, index)} className="k-btn flex min-h-14 items-center gap-3 rounded-2xl rounded-bl-md bg-tone-soft px-4 py-3 text-left text-lg font-bold">
               <span className="min-w-0 flex-1">{phrase}</span>
               <Maximize2 size={20} aria-hidden="true" className="shrink-0 text-tone" />
             </button>
@@ -253,7 +260,7 @@ export function ExpressCard({ phrases, onAsk, onAskTyped, language }: { phrases:
           onChange={event => setTyped(event.target.value)}
           maxLength={300}
           placeholder={t.orTypeOwn}
-          className="min-h-12 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-lg placeholder:text-muted-foreground"
+          className="k-line min-h-12 min-w-0 flex-1 rounded-xl bg-background px-3 text-lg placeholder:text-muted-foreground"
         />
         <button type="submit" disabled={!typed.trim()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground">
           <Maximize2 size={18} aria-hidden="true" /> {t.show}
@@ -267,7 +274,7 @@ export function ExpressCard({ phrases, onAsk, onAskTyped, language }: { phrases:
 export function ImportantInfo({ service, language, open, onToggle }: { service: Service; language: Language; open: boolean; onToggle: (open: boolean) => void }) {
   const t = copy[language]
   return (
-    <details id="guide-info" open={open} onToggle={event => onToggle((event.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-28 rounded-3xl border border-border bg-card shadow-sm">
+    <details id="guide-info" open={open} onToggle={event => onToggle((event.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-28 k-card rounded-3xl bg-card">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-3xl p-4 text-lg font-black @2xl:p-6 [&::-webkit-details-marker]:hidden">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary"><Info size={20} aria-hidden="true" /></span>
         <span className="flex-1">{t.importantInfo}</span>
@@ -332,11 +339,11 @@ export function StickyChecklist({ done, total, language }: { done: number; total
   }
   return (
     <Portal>
-      <div style={{ top }} className="fixed inset-x-0 z-20 px-3 pt-2 lg:left-[300px] lg:px-10">
+      <div style={{ top }} className="fixed inset-x-0 z-20 px-3 pt-2 lg:left-[var(--sidebar-w)] lg:px-10">
         <button
           type="button"
           onClick={goTo}
-          className="tone-orange mx-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border border-border bg-card/95 px-3 py-2 text-left shadow-lg backdrop-blur"
+          className="tone-orange mx-auto flex w-full max-w-4xl items-center gap-3 k-card rounded-2xl bg-card/95 px-3 py-2 text-left backdrop-blur"
         >
           {complete ? <CircleCheck size={20} aria-hidden="true" className="shrink-0 text-tone" /> : <Route size={20} aria-hidden="true" className="shrink-0 text-tone" />}
           <span className="min-w-0 flex-1">

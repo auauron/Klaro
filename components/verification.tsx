@@ -61,7 +61,7 @@ export function VerificationPanel({ service, language }: { service: Service; lan
   const status = statusOf(service)
   const explanation = status === 'verified' ? t.verifiedText : status === 'needs-confirmation' ? t.needsConfirmationText : t.notVerifiedText
   return (
-    <section id="guide-sources" aria-labelledby="guide-sources-title" className="scroll-mt-24 rounded-3xl border border-border bg-card p-5 shadow-sm @2xl:p-6">
+    <section id="guide-sources" aria-labelledby="guide-sources-title" className="scroll-mt-24 k-card rounded-3xl bg-card p-5 @2xl:p-6">
       <h2 id="guide-sources-title" className="text-xl font-black">{t.verificationTitle}</h2>
       <div className="mt-3"><StatusTag status={status} language={language} /></div>
       <p className="mt-2 text-lg leading-relaxed">{explanation}</p>

@@ -6,7 +6,7 @@ import { copy } from './klaro-copy'
 import { useKlaroSettings } from './settings-provider'
 
 /**
- * Back button for the top-left of the phone header, shown on every page except
+ * Back button for the top-left of the top bar, shown on every page except
  * Home. It returns to the previous KlaroPH page when there is one, otherwise
  * to the list of all services.
  */
@@ -30,7 +30,7 @@ export function HeaderBack() {
       onClick={goBack}
       title={t.goBack}
       aria-label={t.back}
-      className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 font-black text-primary-foreground"
+      className="k-btn inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 font-black text-primary-foreground"
     >
       {/* On very narrow phones only the arrow shows, so the logo has room. */}
       <ArrowLeft size={20} aria-hidden="true" /> <span className="max-[400px]:sr-only">{t.back}</span>

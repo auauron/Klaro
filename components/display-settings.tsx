@@ -13,7 +13,7 @@ export function DisplaySettings() {
   return (
     <div>
       <div className="tone-pink flex flex-col items-start gap-3 @xs:flex-row @xs:gap-4 @2xl:items-center">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md @2xl:h-16 @2xl:w-16">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center k-line rounded-2xl bg-tone text-tone-on @2xl:h-16 @2xl:w-16">
           <Accessibility size={32} aria-hidden="true" />
         </span>
         <div className="min-w-0">

@@ -16,7 +16,7 @@ export function ChannelTags({ service, language, className = '' }: { service: Pi
   return (
     <>
       {tags.map(({ key, icon: Icon, label }) => (
-        <span key={key} className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-0.5 text-xs font-extrabold text-foreground ${className}`}>
+        <span key={key} className={`inline-flex w-fit items-center gap-1.5 rounded-lg border-2 border-[var(--ink-line)] bg-card px-2 py-0.5 text-xs font-extrabold text-foreground ${className}`}>
           <Icon size={12} aria-hidden="true" /> {label}
         </span>
       ))}

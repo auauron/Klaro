@@ -47,14 +47,14 @@ export function MyKlaro({ services }: { services: Service[] }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="tone-pink flex flex-col items-start gap-3 @xs:flex-row @xs:gap-4 @2xl:items-center">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tone text-tone-on shadow-md @2xl:h-16 @2xl:w-16"><BookmarkCheck size={32} aria-hidden="true" /></span>
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center k-line rounded-2xl bg-tone text-tone-on @2xl:h-16 @2xl:w-16"><BookmarkCheck size={32} aria-hidden="true" /></span>
         <div className="min-w-0">
           <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.myKlaro}</h1>
           <p className="mt-1 text-lg text-muted-foreground">{t.myKlaroIntro}</p>
         </div>
       </div>
 
-      <section aria-labelledby="saved-title" className="tone-blue rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+      <section aria-labelledby="saved-title" className="tone-blue k-card rounded-3xl bg-card p-4 @2xl:p-6">
         <h2 id="saved-title" className={heading}><span className={headingIcon}><BookmarkCheck size={22} aria-hidden="true" /></span> {t.savedServices}</h2>
         {savedServices.length ? (
           <ul className="mt-4 grid grid-cols-1 gap-3 @3xl:grid-cols-2">
@@ -87,12 +87,12 @@ export function MyKlaro({ services }: { services: Service[] }) {
       </section>
 
       {recentServices.length > 0 && (
-        <section aria-labelledby="recent-title" className="tone-purple rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+        <section aria-labelledby="recent-title" className="tone-purple k-card rounded-3xl bg-card p-4 @2xl:p-6">
           <h2 id="recent-title" className={heading}><span className={headingIcon}><History size={22} aria-hidden="true" /></span> {t.recentlyViewed}</h2>
           <ul className="mt-4 grid grid-cols-1 gap-2 @2xl:grid-cols-2">
             {recentServices.map(service => (
               <li key={service.slug} className={toneFor(service.slug)}>
-                <Link href={`/services/${service.slug}`} className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft p-3 transition hover:border-tone">
+                <Link href={`/services/${service.slug}`} className="flex min-h-16 items-center gap-3 k-line rounded-2xl bg-tone-soft p-3 k-lift">
                   <span className="hidden h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1 @2xl:flex"><ServiceArt slug={service.slug} sizes="56px" className="h-full w-full" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-black leading-snug">{service.title}</span>
@@ -107,7 +107,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
 
       <FeatureCard href="/notes" icon={NotebookPen} tone="tone-green" title={t.importantNotes} extra={t.notesCount(notes.length, MAX_NOTES)} text={t.notesPageIntro} action={t.openNotes} />
 
-      <section aria-labelledby="documents-title" className="tone-green rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+      <section aria-labelledby="documents-title" className="tone-green k-card rounded-3xl bg-card p-4 @2xl:p-6">
         <h2 id="documents-title" className={heading}><span className={headingIcon}><FileCheck2 size={22} aria-hidden="true" /></span> {t.myDocuments}</h2>
         <p className="mt-2 text-muted-foreground">{t.myDocumentsNote}</p>
         <p aria-live="polite" className="mt-3 text-lg font-black text-tone">{t.documentCounts(have, need)}</p>
@@ -141,7 +141,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
         </ul>
       </section>
 
-      <section aria-labelledby="clear-title" className="rounded-3xl border border-border bg-card p-5 @2xl:p-6">
+      <section aria-labelledby="clear-title" className="k-card rounded-3xl bg-card p-5 @2xl:p-6">
         <h2 id="clear-title" className="sr-only">{t.clearData}</h2>
         {!confirming ? (
           <button type="button" onClick={() => { setConfirming(true); setMessage('') }} className="tone-pink inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-tone px-5 font-extrabold text-tone">

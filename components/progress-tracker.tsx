@@ -23,7 +23,7 @@ export function ProgressTracker({ slug, sections, language }: { slug: string; se
   ]
 
   return (
-    <section aria-labelledby="progress-title" className="tone-blue rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+    <section aria-labelledby="progress-title" className="tone-blue k-card rounded-3xl bg-card p-4 @2xl:p-6">
       <h2 id="progress-title" className="flex flex-col items-start gap-2 text-xl font-black @2xs:flex-row @2xs:items-center @2xs:gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Route size={22} aria-hidden="true" /></span>
         {t.yourProgress}

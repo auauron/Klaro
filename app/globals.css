@@ -5,6 +5,8 @@
 
 @theme inline {
   --font-sans: var(--font-nunito), Arial, sans-serif;
+  /* Small labels in the style of a printed government form or queue ticket. */
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
   --color-background: var(--ui-background);
   --color-foreground: var(--ui-foreground);
   --color-primary: var(--ui-primary);
@@ -35,17 +37,21 @@
 
 :root {
   color-scheme: light;
-  --ui-background: #f4f7fc;
-  --ui-foreground: #142a4a;
+  /* The sidebar grows with the text size (up to 420px), so its labels always fit. */
+  --sidebar-w: clamp(280px, 17.5rem, 420px);
+  /* Warm paper page, off-white cards and dark ink outlines, in the logo's
+     blue, red and yellow. */
+  --ui-background: #f6f2e8;
+  --ui-foreground: #14213d;
   --ui-primary: #1157ba;
   --ui-primary-foreground: #ffffff;
-  --ui-card: #ffffff;
-  --ui-card-foreground: #142a4a;
-  --ui-muted: #e9f1fb;
-  --ui-muted-foreground: #405574;
-  --ui-border: #d5e3f2;
-  --ui-accent: #f7c94e;
-  --ui-accent-foreground: #142a4a;
+  --ui-card: #fffdf8;
+  --ui-card-foreground: #14213d;
+  --ui-muted: #efe9dc;
+  --ui-muted-foreground: #3f4c66;
+  --ui-border: #d8cfbd;
+  --ui-accent: #f5c033;
+  --ui-accent-foreground: #14213d;
   --ui-destructive: #d83c42;
   --t-blue: #1157ba; --t-blue-soft: #e3eefc;
   --t-green: #0b7244; --t-green-soft: #dcf5e8;
@@ -54,8 +60,15 @@
   --t-pink: #b8175a; --t-pink-soft: #fce4ef;
   --t-teal: #0b6e88; --t-teal-soft: #dbf2f7;
   --tone: var(--t-blue); --tone-soft: var(--t-blue-soft); --tone-on: #ffffff;
-  --hero: linear-gradient(135deg, #1157ba 0%, #4b3fc0 65%, #6a3cbc 100%);
-  --focus-outline: #142a4a;
+  --hero: #1157ba;
+  --focus-outline: #14213d;
+  /* Ink: the outline and offset shadow of cards and buttons, and the dark
+     panels (the active page, "Make it yours"). */
+  --ink-line: #14213d;
+  --ink-shadow: #14213d;
+  --ink-strong: #14213d; --ink-strong-fg: #ffffff;
+  --ink-panel: #14213d; --ink-panel-fg: #ffffff; --ink-panel-muted: #c9d2e3;
+  --stripe: linear-gradient(90deg, #1157ba 0 33.3%, #d93a2f 33.3% 66.6%, #f5c033 66.6%);
 }
 [data-contrast='low'] {
   --ui-background: #e8edf1;
@@ -76,7 +89,12 @@
   --t-purple: #5a4a80; --t-purple-soft: #e4e0ec;
   --t-pink: #864060; --t-pink-soft: #ecdfe5;
   --t-teal: #34606b; --t-teal-soft: #dce7ea;
-  --hero: linear-gradient(135deg, #315c87, #4d5680);
+  --hero: #315c87;
+  --ink-line: #6f7f8c;
+  --ink-shadow: #b4c0c9;
+  --ink-strong: #3d4f60; --ink-strong-fg: #ffffff;
+  --ink-panel: #3d4f60; --ink-panel-fg: #f4f6f7; --ink-panel-muted: #d5dde3;
+  --stripe: linear-gradient(90deg, #315c87 0 33.3%, #a9323b 33.3% 66.6%, #e8d59c 66.6%);
 }
 [data-contrast='high'] {
   --ui-background: #ffffff;
@@ -98,6 +116,10 @@
   --t-pink: #7a0035; --t-pink-soft: #ffffff;
   --t-teal: #004556; --t-teal-soft: #ffffff;
   --hero: #003b87;
+  --ink-line: #000000;
+  --ink-shadow: #000000;
+  --ink-strong: #000000; --ink-strong-fg: #ffffff;
+  --ink-panel: #000000; --ink-panel-fg: #ffffff; --ink-panel-muted: #ffffff;
 }
 
 /* Dark appearance. Not an inversion: every color is chosen for a dark navy
@@ -125,8 +147,12 @@
   --t-pink: #ff92c0; --t-pink-soft: #3f182d;
   --t-teal: #6fd4ea; --t-teal-soft: #113443;
   --tone-on: #0b1324;
-  --hero: linear-gradient(135deg, #17418c 0%, #33318f 65%, #47298a 100%);
+  --hero: #17418c;
   --focus-outline: #ffffff;
+  --ink-line: #6b80a6;
+  --ink-shadow: #02050b;
+  --ink-strong: #e8eef8; --ink-strong-fg: #0d1525;
+  --ink-panel: #1d2d4d; --ink-panel-fg: #e8eef8; --ink-panel-muted: #b8c6dc;
 }
 [data-theme='dark'][data-contrast='low'] {
   --ui-background: #1a2029;
@@ -148,7 +174,11 @@
   --t-pink: #cfa1b6; --t-pink-soft: #35292f;
   --t-teal: #9ec3cb; --t-teal-soft: #25333a;
   --tone-on: #141b23;
-  --hero: linear-gradient(135deg, #2c4560, #3b3f5e);
+  --hero: #2c4560;
+  --ink-line: #56606d;
+  --ink-shadow: #11151b;
+  --ink-strong: #c8d1dc; --ink-strong-fg: #1a2029;
+  --ink-panel: #2a333e; --ink-panel-fg: #c8d1dc; --ink-panel-muted: #a2adba;
 }
 [data-theme='dark'][data-contrast='high'] {
   --ui-background: #000000;
@@ -172,9 +202,46 @@
   --tone-on: #000000;
   --hero: #0b2c66;
   --focus-outline: #ffffff;
+  --ink-line: #ffffff;
+  --ink-shadow: transparent;
+  --ink-strong: #ffffff; --ink-strong-fg: #000000;
+  --ink-panel: #000000; --ink-panel-fg: #ffffff; --ink-panel-muted: #ffffff;
 }
 /* In high contrast, soft color fills become plain (white or black) with a solid outline. */
 [data-contrast='high'] .bg-tone-soft { box-shadow: inset 0 0 0 2px var(--tone); }
+
+/* ---------- KlaroPH's look: ink outlines and offset shadows ----------
+   Cards and main buttons have a 2px ink outline and a solid shadow offset to
+   the bottom right, like a printed form or a ticket. Hover lifts a link card
+   a little; pressing a button pushes it into its shadow. */
+@layer components {
+  .k-card { border: 2px solid var(--ink-line); box-shadow: 4px 4px 0 var(--ink-shadow); }
+  .k-card-lg { border: 2px solid var(--ink-line); box-shadow: 6px 6px 0 var(--ink-shadow); }
+  .k-line { border: 2px solid var(--ink-line); }
+  .k-btn { border: 2px solid var(--ink-line); box-shadow: 3px 3px 0 var(--ink-shadow); transition: transform .12s ease, box-shadow .12s ease; }
+  .k-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink-shadow); }
+  .k-lift { transition: transform .15s ease, box-shadow .15s ease; }
+  .k-lift:hover { transform: translate(-2px, -3px); box-shadow: 7px 8px 0 var(--ink-shadow); }
+  /* The blue, red and yellow stripe from the logo, along the top of a card. */
+  .k-stripe { height: .625rem; background: var(--stripe); border-bottom: 2px solid var(--ink-line); }
+  /* Small capital labels in a typewriter font, like on a form or ticket. */
+  .k-kicker { font-family: var(--font-mono); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  /* A yellow highlighter over the last words of a heading, with dark ink
+     text on it, so the words stay easy to read in every mode. */
+  .k-mark { background: linear-gradient(transparent 8%, var(--ui-accent) 8% 94%, transparent 94%); color: var(--ui-accent-foreground); padding: 0 .12em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* A folder tab on top of a service card, saying National or Local. */
+  .k-tab { position: absolute; bottom: 100%; left: -2px; margin-bottom: -2px; border: 2px solid var(--ink-line); border-bottom: 0; border-radius: .6rem .6rem 0 0; background: var(--ui-card); }
+  /* "Ready for your visit" stamp, shown when every required item is ticked. */
+  .k-stamp { border: 4px solid var(--ui-destructive); color: var(--ui-destructive); border-radius: .6rem; transform: rotate(-10deg); font-family: var(--font-mono); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; text-align: center; }
+  @keyframes klaro-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.6); } }
+  .k-stamp { animation: klaro-stamp .25s ease-out; }
+  /* Queue-ticket notches on the left and right edges. */
+  .k-ticket { position: relative; }
+  .k-ticket::before, .k-ticket::after { content: ''; position: absolute; top: 50%; width: 1rem; height: 1rem; border-radius: 9999px; background: var(--ui-background); border: 2px solid var(--ink-line); transform: translateY(-50%); }
+  .k-ticket::before { left: -.6rem; clip-path: inset(0 0 0 50%); }
+  .k-ticket::after { right: -.6rem; clip-path: inset(0 50% 0 0); }
+}
+[data-contrast='high'] .k-card.bg-tone-soft, [data-contrast='high'] .k-card-lg.bg-tone-soft { box-shadow: 4px 4px 0 var(--ink-shadow); }
 
 /* Color-blind simulations and grayscale, applied to the page content. The
    magnifier preview lives outside the filtered wrapper, so it gets the same
@@ -193,12 +260,13 @@
    it never pushes the page sideways. */
 body { overflow-wrap: break-word; hyphens: manual; }
 body { margin: 0; background: var(--ui-background); color: var(--ui-foreground); }
-button, input, textarea, select { font: inherit; }
+/* In the base layer, so a button's own size and weight classes still apply. */
+@layer base { button, input, textarea, select { font: inherit; } }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 /* Focus: a ring in the page's own strong color plus a yellow halo, visible on light and dark. */
-:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: 2px; box-shadow: 0 0 0 5px #f7c94e; }
-::selection { background: #f7c94e; color: #142a4a; }
+:focus-visible { outline: 3px solid var(--focus-outline); outline-offset: 2px; box-shadow: 0 0 0 5px #f5c033; }
+::selection { background: #f5c033; color: #14213d; }
 /* Panels slide in from where they live, so it is clear where they went when closed. */
 @keyframes klaro-from-right { from { transform: translateX(100%); } }
 @keyframes klaro-from-left { from { transform: translateX(-100%); } }
@@ -228,6 +296,11 @@ fieldset { min-width: 0; }
     font-size: 150% !important;
     --text-scale: 1.5 !important;
   }
+}
+/* On phones with larger text, the Accessibility button in the top bar shows
+   its icon only (the word stays for screen readers), so the logo keeps room. */
+@media (max-width: 480px) {
+  html[style*="font-size"] .k-acc-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 /* The smallest phones (360px wide or less) fit only about nine large letters
    per line at 150%, so larger sizes are capped at 125% there. */

@@ -22,19 +22,19 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light mode, with the Continue where you left off card"><br><sub><b>Home</b>: search, continue where you left off, popular services, and Express your need.</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light mode, with the hero, search and the Make it yours panel"><br><sub><b>Home</b>: search, one tap to each guide, and the Make it yours accessibility panel beside it.</sub></td>
     <td width="50%"><img src="docs/screenshots/home-dark.png" alt="Home page in dark mode"><br><sub><b>Dark mode</b>: a dark navy theme built for readability, not an inverted light one.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/guide-barangay-clearance.png" alt="Barangay Clearance guide marked Needs confirmation"><br><sub><b>Service guide</b>: verification status, official sources, and clearly marked unconfirmed local details.</sub></td>
-    <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Requirements checklist on the PSA Birth Certificate guide"><br><sub><b>Requirements checklist</b>: choose how to apply, then tick off what you have. Ticks are remembered on this device.</sub></td>
+    <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Requirements checklist on the PSA Birth Certificate guide"><br><sub><b>Requirements checklist</b>: choose how to apply, then tick off what you have. A Ready stamp appears when everything required is ticked. Ticks are remembered on this device.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/my-klaro.png" alt="My KlaroPH page with saved services and document checklist"><br><sub><b>My KlaroPH</b>: saved services and a personal document checklist, kept on this device.</sub></td>
     <td width="50%"><img src="docs/screenshots/express-your-need.png" alt="Express your need phrase board with topics"><br><sub><b>Express your need</b>: service-specific phrases for the counter, shown in large text or read aloud.</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/accessibility-panel-dark.png" alt="Accessibility settings panel in dark mode" width="60%"><br><sub><b>Accessibility settings</b>: language, appearance, contrast, text size, reading aloud and the magnifier, in a panel that slides in from the side (or rises from the bottom on phones).</sub></td>
+    <td colspan="2"><img src="docs/screenshots/accessibility-panel-dark.png" alt="Make it yours accessibility panel in dark mode" width="60%"><br><sub><b>Make it yours</b>: opens from the yellow Accessibility button in the top bar of every page. Text size, language, contrast and color, dark mode, magnifier and reading aloud, in a panel that slides in from the side (or rises from the bottom on phones).</sub></td>
   </tr>
 </table>
 
@@ -109,7 +109,8 @@ A personal checklist and saved list. No account is needed.
 - **Clear My KlaroPH data** removes all of it (and the guide checklist ticks) after a confirmation. Display settings are kept.
 
 ### Accessibility
-- **English and Filipino**, switched from the sidebar, the settings panel or the Accessibility page. Interface labels and service guides are translated; guides without a Filipino version say so.
+- **Make it yours**: a yellow **Accessibility** button in the top bar of every page, on phones and computers, opens the most-used settings at once (text size, language, contrast and color, dark mode, magnifier, read aloud). The same settings sit beside the hero on the home page on wide screens.
+- **English and Filipino**, switched from the Make it yours panel or the Accessibility page. Interface labels and service guides are translated; guides without a Filipino version say so.
 - **Text size** from 100% to 200%, with layouts that grow instead of breaking.
 - **Light, Dark and System default** appearance. System default follows the device, and is the starting choice.
 - **Contrast**: Standard, High and Low, each with its own light and dark version.
@@ -189,7 +190,7 @@ public/                   Logos and images
 1. The **root layout** (`app/layout.tsx`) runs a small script before anything is painted. It reads the saved settings and sets the theme, contrast and text size on `<html>`, so there is no flash of the wrong look.
 2. **`SettingsProvider`** (`components/settings-provider.tsx`) holds every display setting in one place and saves changes. Any component reads them with `useKlaroSettings()`.
 3. **`SpeechProvider`** (`components/speech-provider.tsx`) owns reading aloud, so a reading can continue across pop-ups and is stopped when the page changes.
-4. **`AppShell`** (`components/app-shell.tsx`) draws the sidebar on wide screens, the top bar and menu on phones, and the footer. The magnifier can enlarge everything inside it.
+4. **`AppShell`** (`components/app-shell.tsx`) draws the top bar with Back and the Accessibility button on every screen, the sidebar on wide screens, the bottom navigation on phones, and the footer. The magnifier can enlarge everything inside it.
 5. The **page** (for example `app/services/[slug]/page.tsx`) loads its data from `cms` and renders a component such as `ServicePage`.
 
 ### Data flow for a service guide
@@ -302,7 +303,8 @@ Adding a new Markdown file creates its route automatically. Home-page featured s
 | My KlaroPH page | `components/my-klaro.tsx`, `components/my-klaro-store.ts` |
 | Save button on a guide | `components/save-service.tsx` |
 | Page frame, header and footer | `components/app-shell.tsx` |
-| Sidebar and quick settings | `components/sidebar.tsx` |
+| Sidebar navigation | `components/sidebar.tsx` |
+| Make it yours (quick accessibility settings) | `components/quick-settings.tsx` |
 | Settings state and saving | `components/hooks.ts`, `components/settings-provider.tsx` |
 | Accessibility settings (page and panel) | `components/settings-controls.tsx`, `components/accessibility-panel.tsx`, `components/display-settings.tsx` |
 | Language, theme and flag controls | `components/language-toggle.tsx`, `components/theme-toggle.tsx`, `components/flags.tsx` |

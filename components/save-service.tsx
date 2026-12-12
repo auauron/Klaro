@@ -16,7 +16,7 @@ export function SaveService({ slug }: { slug: string }) {
       type="button"
       aria-pressed={isSaved}
       onClick={() => toggleSaved(slug)}
-      className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl border-2 px-4 font-extrabold transition ${isSaved ? 'border-tone bg-tone text-tone-on' : 'border-tone bg-card text-tone hover:bg-tone-soft'}`}
+      className={`k-btn inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl px-4 font-extrabold ${isSaved ? 'bg-tone text-tone-on' : 'bg-card text-tone hover:bg-tone-soft'}`}
     >
       {isSaved ? <BookmarkCheck size={20} aria-hidden="true" /> : <Bookmark size={20} aria-hidden="true" />}
       {isSaved ? t.saved : t.save}

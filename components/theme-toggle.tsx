@@ -19,7 +19,7 @@ export function ThemeToggle({ labelledBy }: { labelledBy: string }) {
 
   return (
     <>
-      <div role="group" aria-labelledby={labelledBy} className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-card p-1">
+      <div role="group" aria-labelledby={labelledBy} className="grid grid-cols-3 gap-1 k-line rounded-xl bg-card p-1">
         {themeChoices.map(choice => {
           const Icon = icons[choice]
           const selected = theme === choice

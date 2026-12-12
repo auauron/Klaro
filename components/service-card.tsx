@@ -7,11 +7,13 @@ import { ServiceArt } from './service-art'
 import { ChannelTags } from './channel-tags'
 
 /**
- * Visual card for one service. Each service has its own color, always paired
- * with its picture and name. The level is written out, not only colored.
- * On phones it is a compact row with the picture beside the text, so all four
- * services fit on about one screen; with large text, or on wider screens, the
- * picture goes on top again.
+ * Visual card for one service, drawn like a folder: a tab on top says National
+ * or Local, in words. Each service has its own color, always paired with its
+ * picture and name. A wide card (a phone's full width) is a compact row with
+ * the picture beside the text, so all four services fit on about one screen;
+ * a narrow card (in a grid, or with large text) puts the picture on top. The
+ * card measures its own width in rem, so this follows the text size too.
+ * Leave room above it (about 2rem) for the tab.
  */
 export function ServiceCard({ service, language }: { service: Service; language: Language }) {
   const t = copy[language]
@@ -19,26 +21,23 @@ export function ServiceCard({ service, language }: { service: Service; language:
   return (
     <Link
       href={`/services/${service.slug}`}
-      className={`${toneFor(service.slug)} group flex h-full min-h-52 flex-col items-start overflow-hidden rounded-3xl @2xs:min-h-0 @2xs:flex-row @2xs:items-stretch @xl:min-h-52 @xl:flex-col @xl:items-start border border-border bg-card transition hover:-translate-y-1 hover:border-tone hover:shadow-lg`}
+      className={`${toneFor(service.slug)} k-card k-lift group @container relative flex h-full rounded-2xl rounded-tl-none bg-card`}
     >
-      <span className="block w-full bg-tone-soft p-4 @2xs:flex @2xs:w-28 @2xs:shrink-0 @2xs:items-center @2xs:p-2.5 @xl:block @xl:w-full @xl:p-4">
-        <span className="flex h-36 w-full items-center justify-center overflow-hidden rounded-2xl bg-white p-3 shadow-sm @2xs:h-20 @2xs:rounded-xl @2xs:p-1.5 @xl:h-36 @xl:rounded-2xl @xl:p-3">
-          <ServiceArt slug={service.slug} sizes="(min-width: 640px) 240px, 80vw" className="h-full w-full transition group-hover:scale-105" />
-        </span>
+      <span className="k-tab k-kicker inline-flex max-w-[calc(100%-2rem)] items-center gap-1.5 px-2.5 py-1 text-xs text-tone">
+        {national ? <Landmark size={14} aria-hidden="true" className="shrink-0" /> : <Building2 size={14} aria-hidden="true" className="shrink-0" />}
+        {national ? t.national : t.local}
       </span>
-      <span className="flex w-full min-w-0 flex-1 flex-col p-5 pt-4 @2xs:px-4 @2xs:py-3 @xl:p-5 @xl:pt-4">
-        <span className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-tone-soft px-3 py-1 text-sm font-extrabold text-tone">
-            {national ? <Landmark size={14} aria-hidden="true" /> : <Building2 size={14} aria-hidden="true" />}
-            {national ? t.national : t.local}
-          </span>
-          <ChannelTags service={service} language={language} className="py-1 text-sm" />
+      <span className="flex w-full min-w-0 flex-col overflow-hidden rounded-[14px] rounded-tl-none @min-[18rem]:flex-row">
+        <span className="flex h-36 shrink-0 items-center justify-center border-b-2 border-[var(--ink-line)] bg-tone-soft p-4 @min-[18rem]:h-auto @min-[18rem]:w-28 @min-[18rem]:border-b-0 @min-[18rem]:border-r-2 @min-[18rem]:p-2.5">
+          <ServiceArt slug={service.slug} sizes="(min-width: 640px) 240px, 80vw" className="h-full max-h-28 w-full -rotate-3 transition group-hover:rotate-0 group-hover:scale-105" />
         </span>
-        <span className="mt-2 text-lg font-black leading-snug @2xs:mt-1.5 @xl:mt-2">{service.title}</span>
-        <span className="mt-1 text-muted-foreground">{service.office}</span>
-        <span className="mt-auto block pt-4 font-extrabold text-tone @2xs:pt-2 @xl:pt-4">
-          {/* The arrow sits inline, so it stays with the last word when the label wraps. */}
-          {t.view} <ArrowRight size={18} aria-hidden="true" className="inline align-[-3px] transition group-hover:translate-x-1" />
+        <span className="flex min-w-0 flex-1 flex-col p-4 @min-[18rem]:py-3">
+          <span className="text-lg font-black leading-snug">{service.title}</span>
+          <span className="mt-0.5 font-semibold text-muted-foreground">{service.office}</span>
+          <span className="mt-2 flex flex-wrap gap-1.5"><ChannelTags service={service} language={language} /></span>
+          <span className="mt-auto flex items-center justify-between gap-2 pt-3 font-black">
+            {t.view} <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition group-hover:translate-x-1" />
+          </span>
         </span>
       </span>
     </Link>

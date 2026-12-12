@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
-import { ArrowLeft, Building2, Info, Landmark } from 'lucide-react'
+import { Building2, Info, Landmark } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { localize } from '@/lib/localize'
 import { copy } from './klaro-copy'
@@ -86,14 +85,11 @@ export function ServicePage({ service }: { service: Service }) {
 
   return (
     <article className="mx-auto flex max-w-4xl flex-col gap-5">
-      <Link href="/services" className="hidden min-h-12 w-fit max-w-full items-center gap-2 rounded-xl border-2 border-primary bg-card px-4 py-2 font-extrabold text-primary shadow-sm hover:bg-muted lg:inline-flex">
-        <ArrowLeft size={20} aria-hidden="true" className="shrink-0" /> {t.backToServices}
-      </Link>
-
       {/* 1. Overview */}
-      <header className={`${toneFor(service.slug)} rounded-3xl border border-border bg-card shadow-sm`}>
-        <div className="flex items-center gap-4 rounded-t-3xl bg-tone-soft p-4 @2xl:p-6">
-          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm @2xl:h-24 @2xl:w-28">
+      <header className={`${toneFor(service.slug)} k-card rounded-3xl bg-card`}>
+        {/* The picture goes above the name when the name would not fit beside it (large text on phones). */}
+        <div className="flex flex-col items-start gap-4 rounded-t-[22px] border-b-2 border-[var(--ink-line)] bg-tone-soft p-4 @xs:flex-row @xs:items-center @2xl:p-6">
+          <span className="k-line flex h-20 w-20 shrink-0 -rotate-3 items-center justify-center rounded-2xl bg-white p-1.5 @2xl:h-24 @2xl:w-28">
             <ServiceArt slug={service.slug} sizes="112px" priority className="h-full w-full" />
           </span>
           <div className="min-w-0 flex-1">

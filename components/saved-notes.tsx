@@ -42,7 +42,7 @@ export function SavedNotes({ services }: { services: Service[] }) {
   const chip = (selected: boolean) => `inline-flex min-h-11 items-center rounded-full border-2 px-4 font-extrabold ${selected ? 'border-tone bg-tone text-tone-on' : 'border-border bg-card hover:border-tone'}`
 
   return (
-    <section aria-labelledby="notes-saved-title" className="tone-green rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+    <section aria-labelledby="notes-saved-title" className="tone-green k-card rounded-3xl bg-card p-4 @2xl:p-6">
       <h2 id="notes-saved-title" className="flex flex-col items-start gap-2 text-xl font-black @2xl:flex-row @2xl:items-center @2xl:gap-3 @2xl:text-2xl">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><NotebookPen size={22} aria-hidden="true" /></span>
         {t.savedNotes}

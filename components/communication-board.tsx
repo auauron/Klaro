@@ -47,9 +47,9 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
   const translation = otherText && otherText !== message.trim() ? otherText : undefined
 
   return (
-    <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+    <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 k-card rounded-3xl bg-card p-4 @2xl:p-6">
       <div className="flex flex-col items-start gap-3 @2xs:flex-row">
-        <span className="tone-pink flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
+        <span className="tone-pink k-line flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
         <div className="min-w-0">
           <Heading id="communicate-title" className="break-words text-2xl font-black @2xl:text-3xl">{t.express}</Heading>
           <p className="text-muted-foreground">{asPage ? t.expressPageIntro : t.expressText}</p>
@@ -89,7 +89,7 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
           const Icon = topic === 'general' ? generalIcons[index] ?? MessageCircle : MessageCircle
           const tone = topic === 'general' ? phraseTones[index % phraseTones.length] : toneFor(topic)
           return (
-            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-background px-2 py-3 text-center font-extrabold leading-snug @lg:min-h-28 @lg:px-3 @lg:text-lg transition hover:border-tone aria-pressed:border-tone aria-pressed:bg-tone-soft`}>
+            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-border bg-background px-2 py-3 text-center font-extrabold leading-snug @lg:min-h-28 @lg:px-3 @lg:text-lg transition hover:border-[var(--ink-line)] aria-pressed:border-[var(--ink-line)] aria-pressed:bg-tone-soft aria-pressed:shadow-[3px_3px_0_var(--ink-shadow)]`}>
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-tone-soft text-tone @lg:h-11 @lg:w-11"><Icon size={22} aria-hidden="true" /></span>
               {text}
             </button>
@@ -98,9 +98,9 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
       </div>
 
       <label htmlFor="message" className="mt-5 block font-extrabold">{t.message}</label>
-      <textarea id="message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={t.placeholder} className="mt-2 w-full resize-y field-sizing-content min-h-28 rounded-xl border border-border bg-card p-3 text-lg leading-relaxed text-foreground placeholder:text-muted-foreground" />
+      <textarea id="message" value={message} onChange={e => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={t.placeholder} className="mt-2 w-full resize-y field-sizing-content k-line min-h-28 rounded-xl bg-card p-3 text-lg leading-relaxed text-foreground placeholder:text-muted-foreground" />
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="tone-blue inline-flex min-h-12 items-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground">
+        <button type="button" onClick={() => setShown({ message: message.trim(), translation })} disabled={!message.trim()} className="tone-blue k-btn inline-flex min-h-12 items-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none">
           <Maximize2 size={18} aria-hidden="true" /> {t.show}
         </button>
         {speech.supported && <ReadAloud text={message} />}

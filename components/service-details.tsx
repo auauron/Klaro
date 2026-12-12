@@ -44,7 +44,7 @@ export function sectionsFor(service: Service): GuideSection[] {
 function Card({ section, title, children, note, source }: { section: GuideSection; title: string; children: ReactNode; note?: string; source?: ReactNode }) {
   const { tone, icon: Icon } = guideSections[section]
   return (
-    <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6`}>
+    <section id={`guide-${section}`} aria-labelledby={`guide-${section}-title`} className={`${tone} scroll-mt-24 k-card rounded-3xl bg-card p-4 @2xl:p-6`}>
       <h2 id={`guide-${section}-title`} className="flex flex-col items-start gap-2 text-lg font-black @2xs:flex-row @2xs:items-center @2xs:gap-3 @2xl:text-xl">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><Icon size={22} aria-hidden="true" /></span>
         {title}
@@ -160,7 +160,7 @@ export function ServiceGuideDetails({ service, language, onAsk }: {
                 key={phrase}
                 type="button"
                 onClick={() => onAsk(phrase, index)}
-                className="flex min-h-14 flex-wrap items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone"
+                className="flex min-h-14 flex-wrap items-center gap-3 k-line rounded-2xl bg-tone-soft px-4 py-3 text-left text-lg font-bold k-lift"
               >
                 <MessageCircle size={22} aria-hidden="true" className="shrink-0 text-tone" />
                 <span className="min-w-0 flex-1 basis-40">{phrase}</span>

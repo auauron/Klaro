@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#f4f7fc',
+    background_color: '#f6f2e8',
     theme_color: '#1157ba',
     lang: 'en-PH',
     categories: ['government', 'utilities', 'accessibility'],

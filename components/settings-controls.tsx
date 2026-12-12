@@ -10,9 +10,9 @@ import { LanguageToggle } from './language-toggle'
 import { ThemeToggle } from './theme-toggle'
 
 const labelClass = 'flex min-w-0 flex-col items-start gap-2 text-lg font-extrabold @2xs:flex-row @2xs:items-center @2xs:gap-3'
-const selectClass = 'mt-2 min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-bold text-foreground'
+const selectClass = 'k-line mt-2 min-h-12 w-full rounded-xl bg-card px-3 text-base font-bold text-foreground'
 const groupClass = 'text-sm font-black uppercase tracking-[.14em] text-muted-foreground'
-const cardClass ='rounded-2xl border border-border bg-card p-4 shadow-sm'
+const cardClass ='k-card rounded-2xl bg-card p-4'
 const buttonClass = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary px-4 font-extrabold text-primary'
 
 /**

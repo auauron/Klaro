@@ -108,6 +108,12 @@ const en = {
   closeMenu: 'Close accessibility options',
   close: 'Close',
   fullPage: 'Open as full page',
+  stampReady: 'Ready',
+  stampVisit: 'for your visit',
+  makeItYours: 'Make it yours',
+  makeItYoursText: 'The whole app changes as you tap.',
+  darkMode: 'Dark mode',
+  contrastColor: 'Contrast and color',
 
   // Home
   popular: 'Popular services',
@@ -386,6 +392,12 @@ const fil: Copy = {
   closeMenu: 'Isara ang mga opsyon sa accessibility',
   close: 'Isara',
   fullPage: 'Buksan bilang buong pahina',
+  stampReady: 'Handa na',
+  stampVisit: 'sa iyong pagpunta',
+  makeItYours: 'Iayon sa iyo',
+  makeItYoursText: 'Nagbabago ang buong app habang pumipindot ka.',
+  darkMode: 'Madilim na itsura',
+  contrastColor: 'Contrast at kulay',
 
   popular: 'Mga sikat na serbisyo',
   popularText: 'Pumili para makita ang mga hakbang.',

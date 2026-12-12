@@ -2,7 +2,7 @@ import { ExternalLink, Phone } from 'lucide-react'
 import type { Service } from '@/lib/service-schema'
 import { copy, type Language } from './klaro-copy'
 
-const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 py-3 font-extrabold text-tone-on shadow-sm transition hover:brightness-110'
+const button = 'k-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 py-3 font-extrabold text-tone-on hover:brightness-110'
 
 /**
  * The clear next step for a service: the official portal (blue) or a

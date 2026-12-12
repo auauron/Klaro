@@ -34,7 +34,7 @@ export function StaffNotes({ service }: { service?: { slug: string; title: strin
 
   const id = `notes-${service?.slug ?? 'general'}`
   return (
-    <section aria-labelledby={`${id}-title`} className="tone-teal rounded-3xl border border-border bg-card p-4 shadow-sm @2xl:p-6">
+    <section aria-labelledby={`${id}-title`} className="tone-teal k-card rounded-3xl bg-card p-4 @2xl:p-6">
       <h2 id={`${id}-title`} className="flex flex-col items-start gap-2 text-xl font-black @2xl:flex-row @2xl:items-center @2xl:gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><NotebookPen size={22} aria-hidden="true" /></span>
         {t.writeNote}

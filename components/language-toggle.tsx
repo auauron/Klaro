@@ -23,7 +23,7 @@ export function LanguageToggle({ size = 'normal', labelledBy }: { size?: 'normal
       role="group"
       aria-label={labelledBy ? undefined : copy[language].language}
       aria-labelledby={labelledBy}
-      className={`grid grid-cols-2 gap-1 rounded-xl bg-card p-1 ${large ? 'border border-border' : ''}`}
+      className={`grid grid-cols-2 gap-1 rounded-xl bg-card p-1 ${large ? 'k-line' : ''}`}
     >
       {options.map(({ value, name, Flag }) => {
         const selected = language === value

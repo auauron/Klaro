@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Nunito } from 'next/font/google'
+import { Nunito, Space_Mono } from 'next/font/google'
 import './globals.css'
 import { SettingsProvider } from '@/components/settings-provider'
 import { SpeechProvider } from '@/components/speech-provider'
@@ -7,6 +7,8 @@ import { AppShell } from '@/components/app-shell'
 import { PwaRegister } from '@/components/pwa-register'
 
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
+// Only for small capital labels, like the print on a form or queue ticket.
+const spaceMono = Space_Mono({ subsets: ['latin'], weight: '700', variable: '--font-space-mono' })
 
 const title = 'KlaroPH | Your Service Beyond Words.'
 const description = 'Discover, understand and access Philippine government services with simple language, visual guides and accessibility tools. In English and Filipino.'
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 // The browser bar matches the page background in each appearance.
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f7fc' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f2e8' },
     { media: '(prefers-color-scheme: dark)', color: '#0d1525' },
   ],
 }
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: startupScript }} />
       </head>
-      <body className={`${nunito.variable} font-sans antialiased`}>
+      <body className={`${nunito.variable} ${spaceMono.variable} font-sans antialiased`}>
         <SettingsProvider>
           <SpeechProvider>
             <AppShell>{children}</AppShell>
