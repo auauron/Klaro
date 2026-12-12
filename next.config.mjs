@@ -7,6 +7,8 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  // Read aloud plays natural-voice audio made by /api/tts (blob:) and a tiny silent sound (data:).
+  "media-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${isDev ? ' ws:' : ''}`,
   "object-src 'none'",
