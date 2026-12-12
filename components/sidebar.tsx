@@ -16,13 +16,14 @@ import { LanguageToggle } from './language-toggle'
 export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void; tagline?: boolean }) {
   const { language } = useKlaroSettings()
   const t = copy[language]
+  const alt = tagline ? `KlaroPH — ${t.brand} ${t.home}` : `KlaroPH — ${t.home}`
+  const size = tagline ? 'w-[220px]' : 'w-[128px] sm:w-[160px]'
   return (
-    <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl dark:bg-white dark:px-3 dark:py-2">
-      {tagline ? (
-        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.brand} ${t.home}`} width={1204} height={454} className="h-auto w-[220px] max-w-full" />
-      ) : (
-        <img src="/klaro-text-with-tagline-trim.jpg" alt={`KlaroPH — ${t.home}`} width={1204} height={454} className="h-auto w-[128px] max-w-full sm:w-[160px]" />
-      )}
+    <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl">
+      {/* Transparent logo: the light-mode copy has a black tagline, the dark-mode
+          copy a white one. Only one shows at a time. */}
+      <img src="/klaro-logo-light.webp" alt={alt} width={1204} height={454} className={`h-auto max-w-full dark:hidden ${size}`} />
+      <img src="/klaro-logo-dark.webp" alt={alt} width={1204} height={454} className={`hidden h-auto max-w-full dark:block ${size}`} />
     </Link>
   )
 }
