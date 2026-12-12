@@ -4,6 +4,7 @@ import './globals.css'
 import { SettingsProvider } from '@/components/settings-provider'
 import { SpeechProvider } from '@/components/speech-provider'
 import { AppShell } from '@/components/app-shell'
+import { PwaRegister } from '@/components/pwa-register'
 
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: 'KlaroPH',
+  // iPhone: Share, then Add to Home Screen opens KlaroPH in its own window.
+  appleWebApp: { capable: true, title: 'KlaroPH', statusBarStyle: 'default' },
   openGraph: { title, description, siteName: 'KlaroPH', locale: 'en_PH', alternateLocale: ['fil_PH'], type: 'website' },
   twitter: { card: 'summary_large_image', title, description },
 }
@@ -65,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SettingsProvider>
           <SpeechProvider>
             <AppShell>{children}</AppShell>
+            <PwaRegister />
           </SpeechProvider>
         </SettingsProvider>
       </body>
