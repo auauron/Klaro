@@ -35,8 +35,8 @@ export function StaffNotes({ service }: { service?: { slug: string; title: strin
   const id = `notes-${service?.slug ?? 'general'}`
   return (
     <section aria-labelledby={`${id}-title`} className="tone-teal k-card rounded-3xl bg-card p-4 @2xl:p-6">
-      <h2 id={`${id}-title`} className="flex flex-col items-start gap-2 text-xl font-black @2xl:flex-row @2xl:items-center @2xl:gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><NotebookPen size={22} aria-hidden="true" /></span>
+      <h2 id={`${id}-title`} className="flex items-center gap-3 text-xl font-black">
+        <span className="k-line flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on @2xl:h-11 @2xl:w-11"><NotebookPen size={20} aria-hidden="true" /></span>
         {t.writeNote}
       </h2>
       <p id={`${id}-help`} className="mt-2 text-muted-foreground">{t.notesIntro}</p>
@@ -59,7 +59,7 @@ export function StaffNotes({ service }: { service?: { slug: string; title: strin
         aria-describedby={`${id}-help ${id}-status`}
         placeholder={t.notesPlaceholder}
         maxLength={4000}
-        className="mt-1 min-h-40 w-full resize-y rounded-2xl border-2 border-border bg-card p-4 text-xl leading-relaxed text-foreground [field-sizing:content] placeholder:text-muted-foreground focus:border-tone"
+        className="mt-1 min-h-32 w-full resize-y rounded-2xl border-2 border-border bg-card p-3 text-lg leading-relaxed @2xl:min-h-40 @2xl:p-4 @2xl:text-xl text-foreground [field-sizing:content] placeholder:text-muted-foreground focus:border-tone"
       />
 
       <div className="mt-3 flex flex-wrap gap-2">

@@ -297,11 +297,6 @@ fieldset { min-width: 0; }
     --text-scale: 1.5 !important;
   }
 }
-/* On phones with larger text, the Accessibility button in the top bar shows
-   its icon only (the word stays for screen readers), so the logo keeps room. */
-@media (max-width: 480px) {
-  html[style*="font-size"] .k-acc-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-}
 /* The smallest phones (360px wide or less) fit only about nine large letters
    per line at 150%, so larger sizes are capped at 125% there. */
 @media (max-width: 360px) {

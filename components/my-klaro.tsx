@@ -50,7 +50,7 @@ export function MyKlaro({ services }: { services: Service[] }) {
         <span className="flex h-12 w-12 shrink-0 items-center justify-center k-line rounded-2xl bg-tone text-tone-on @2xl:h-16 @2xl:w-16"><BookmarkCheck size={32} aria-hidden="true" /></span>
         <div className="min-w-0">
           <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.myKlaro}</h1>
-          <p className="mt-1 text-lg text-muted-foreground">{t.myKlaroIntro}</p>
+          <p className="mt-1 text-muted-foreground @2xl:text-lg">{t.myKlaroIntro}</p>
         </div>
       </div>
 

@@ -49,15 +49,15 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
   return (
     <section id="communicate" aria-labelledby="communicate-title" className="scroll-mt-6 k-card rounded-3xl bg-card p-4 @2xl:p-6">
       <div className="flex flex-col items-start gap-3 @2xs:flex-row">
-        <span className="tone-pink k-line flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><MessageCircle size={24} aria-hidden="true" /></span>
+        <span className="tone-pink k-line flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on @2xl:h-12 @2xl:w-12"><MessageCircle size={22} aria-hidden="true" /></span>
         <div className="min-w-0">
-          <Heading id="communicate-title" className="break-words text-2xl font-black @2xl:text-3xl">{t.express}</Heading>
+          <Heading id="communicate-title" className="break-words text-xl font-black @md:text-2xl @2xl:text-3xl">{t.express}</Heading>
           <p className="text-muted-foreground">{asPage ? t.expressPageIntro : t.expressText}</p>
         </div>
       </div>
 
       {withPhrases.length > 0 && (
-        <div className="mt-5">
+        <div className="mt-4 @2xl:mt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <p id="phrase-topic" className="text-sm font-black uppercase tracking-[.14em] text-muted-foreground">{t.topic}</p>
             <p aria-hidden="true" className="text-sm font-bold text-muted-foreground @lg:hidden">{t.swipeTopics} →</p>
@@ -84,13 +84,14 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-1 gap-2 @xs:grid-cols-2 @lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
+      {/* Phones: one list of rows (icon beside the words). Wider: a grid of tiles. */}
+      <div className="mt-4 grid grid-cols-1 gap-2 @md:grid-cols-2 @lg:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
         {phraseSet.current.map((text, index) => {
           const Icon = topic === 'general' ? generalIcons[index] ?? MessageCircle : MessageCircle
           const tone = topic === 'general' ? phraseTones[index % phraseTones.length] : toneFor(topic)
           return (
-            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-border bg-background px-2 py-3 text-center font-extrabold leading-snug @lg:min-h-28 @lg:px-3 @lg:text-lg transition hover:border-[var(--ink-line)] aria-pressed:border-[var(--ink-line)] aria-pressed:bg-tone-soft aria-pressed:shadow-[3px_3px_0_var(--ink-shadow)]`}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-tone-soft text-tone @lg:h-11 @lg:w-11"><Icon size={22} aria-hidden="true" /></span>
+            <button key={text} type="button" aria-pressed={message.trim() === text} onClick={() => setMessage(text)} className={`${tone} flex min-h-14 items-center gap-3 rounded-2xl border-2 border-border bg-background px-3 py-2 text-left font-extrabold leading-snug @lg:min-h-28 @lg:flex-col @lg:justify-center @lg:gap-2 @lg:px-3 @lg:py-3 @lg:text-center @lg:text-lg transition hover:border-[var(--ink-line)] aria-pressed:border-[var(--ink-line)] aria-pressed:bg-tone-soft aria-pressed:shadow-[3px_3px_0_var(--ink-shadow)]`}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone @lg:h-11 @lg:w-11"><Icon size={20} aria-hidden="true" /></span>
               {text}
             </button>
           )

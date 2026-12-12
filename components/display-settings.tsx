@@ -18,7 +18,7 @@ export function DisplaySettings() {
         </span>
         <div className="min-w-0">
           <h1 className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{t.accessibilityTitle}</h1>
-          <p className="mt-1 text-lg text-muted-foreground">{t.settingsIntro}</p>
+          <p className="mt-1 text-muted-foreground @2xl:text-lg">{t.settingsIntro}</p>
         </div>
       </div>
       <div className="mt-8">

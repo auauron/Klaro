@@ -12,8 +12,8 @@ export function FeatureCard({ href, icon: Icon, tone, title, text, action, extra
   extra?: string
 }) {
   return (
-    <Link href={href} className={`${tone} k-card k-lift group flex h-full flex-col items-start gap-3 rounded-3xl bg-tone-soft p-5`}>
-      <span className="k-line flex h-14 w-14 items-center justify-center rounded-2xl bg-tone text-tone-on"><Icon size={28} aria-hidden="true" /></span>
+    <Link href={href} className={`${tone} k-card k-lift group flex h-full flex-col items-start gap-3 rounded-3xl bg-tone-soft p-4 @2xl:p-5`}>
+      <span className="k-line flex h-12 w-12 items-center justify-center rounded-2xl bg-tone text-tone-on @2xl:h-14 @2xl:w-14"><Icon size={26} aria-hidden="true" /></span>
       <span className="text-xl font-black">{title}</span>
       {extra && <span className="font-black text-tone">{extra}</span>}
       <span className="flex-1 text-foreground">{text}</span>

@@ -63,24 +63,25 @@ export function HomeDashboard({ services }: { services: Service[] }) {
     .filter((service): service is Service => Boolean(service))
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-8 @2xl:gap-10">
       <section aria-labelledby="hero-title" className="k-card-lg @container relative flex flex-col overflow-hidden rounded-[2rem] text-white [background:var(--hero)]">
         <div aria-hidden="true" className="k-stripe" />
-        <div className="grid flex-1 grid-cols-1 gap-6 px-5 py-7 @2xl:grid-cols-[minmax(0,1fr)_13rem] @2xl:px-8 @2xl:py-9 @4xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid flex-1 grid-cols-1 gap-6 px-4 py-5 @md:px-5 @md:py-7 @2xl:grid-cols-[minmax(0,1fr)_13rem] @2xl:px-8 @2xl:py-9 @4xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0">
             <p className="k-kicker k-line inline-flex max-w-full rounded-md bg-accent px-2.5 py-1 text-xs leading-snug text-accent-foreground [overflow-wrap:normal] [hyphens:none]">{t.heroLabel}</p>
-            <h1 id="hero-title" className="mt-4 text-balance text-3xl font-black leading-[1.08] tracking-tight @lg:text-4xl @2xl:text-5xl">
+            <h1 id="hero-title" className="mt-3 text-balance text-[1.75rem] font-black leading-[1.08] tracking-tight @md:mt-4 @md:text-3xl @lg:text-4xl @2xl:text-5xl">
               <HeroTitle text={t.hero} />
             </h1>
-            <p className="mt-3 text-xl font-bold text-white/95">{t.heroText}</p>
-            <form action="/services" method="get" className="k-card mt-6 flex flex-wrap gap-2 rounded-2xl bg-card p-2">
-              <div className="relative min-w-0 flex-1 basis-60">
+            <p className="mt-2 text-lg font-bold text-white/95 @md:mt-3 @md:text-xl">{t.heroText}</p>
+            <form action="/services" method="get" className="k-card mt-5 flex gap-1.5 rounded-2xl bg-card p-1.5 @md:mt-6 @md:gap-2 @md:p-2">
+              <div className="relative min-w-0 flex-1">
                 <Search size={22} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <label htmlFor="home-search" className="sr-only">{t.search}</label>
-                <input id="home-search" name="q" type="search" placeholder={t.searchPlaceholder} className="w-full rounded-xl bg-card py-3 pl-14 pr-3 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
+                <input id="home-search" name="q" type="search" placeholder={t.searchShort} className="w-full rounded-xl bg-card py-2.5 pl-12 pr-2 text-base font-bold text-foreground placeholder:text-muted-foreground @md:py-3 @md:pl-14 @md:text-lg" />
               </div>
-              <button type="submit" className="k-btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-black text-accent-foreground @lg:w-auto">
-                {t.search} <ArrowRight size={18} aria-hidden="true" />
+              {/* Small screens show only the arrow; the words stay for screen readers. */}
+              <button type="submit" className="k-btn inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-3 font-black text-accent-foreground @md:min-h-12 @md:px-5">
+                <span className="sr-only @md:not-sr-only">{t.search}</span> <ArrowRight size={20} aria-hidden="true" />
               </button>
             </form>
             {/* One tap to each of the four guides. */}
@@ -118,7 +119,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
       <section aria-labelledby="popular-title">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="popular-title" className="text-2xl font-black @2xl:text-3xl">{t.popular}</h2>
+            <h2 id="popular-title" className="text-xl font-black @md:text-2xl @2xl:text-3xl">{t.popular}</h2>
             <p className="text-muted-foreground">{t.popularText}</p>
           </div>
           <Link href="/services" className="inline-flex min-h-11 items-center gap-1 font-extrabold text-primary">
@@ -133,7 +134,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
       </section>
 
       <section aria-labelledby="browse-title">
-        <h2 id="browse-title" className="text-2xl font-black @2xl:text-3xl">{t.browse}</h2>
+        <h2 id="browse-title" className="text-xl font-black @md:text-2xl @2xl:text-3xl">{t.browse}</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 @3xl:grid-cols-2">
           <LevelTile href="/services/national" icon={Landmark} tone="tone-purple" title={t.nationalServices} text={t.nationalText} services={localized.filter(service => service.level === 'National')} />
           <LevelTile href="/services/local" icon={Building2} tone="tone-orange" title={t.localServices} text={t.localText} services={localized.filter(service => service.level === 'Local')} />

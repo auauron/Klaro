@@ -43,8 +43,8 @@ export function SavedNotes({ services }: { services: Service[] }) {
 
   return (
     <section aria-labelledby="notes-saved-title" className="tone-green k-card rounded-3xl bg-card p-4 @2xl:p-6">
-      <h2 id="notes-saved-title" className="flex flex-col items-start gap-2 text-xl font-black @2xl:flex-row @2xl:items-center @2xl:gap-3 @2xl:text-2xl">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on"><NotebookPen size={22} aria-hidden="true" /></span>
+      <h2 id="notes-saved-title" className="flex items-center gap-3 text-xl font-black @2xl:text-2xl">
+        <span className="k-line flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tone text-tone-on @2xl:h-11 @2xl:w-11"><NotebookPen size={20} aria-hidden="true" /></span>
         {t.savedNotes}
       </h2>
       <p className="mt-2 font-black text-tone">{t.notesCount(notes.length, MAX_NOTES)}</p>

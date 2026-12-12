@@ -44,7 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {/* The top bar is on every page and every screen size, so the
                 Accessibility button is always in the same place. */}
             <header className="sticky top-0 z-30 border-b-2 border-[var(--ink-line)] bg-card/95 backdrop-blur lg:bg-background/95">
-              <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-2 sm:px-6 lg:px-10">
+              <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-6 sm:py-2 lg:px-10">
                 <HeaderBack />
                 <div className="min-w-0 flex-1"><span className="lg:hidden"><Brand /></span></div>
                 <button
@@ -53,17 +53,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                   aria-haspopup="dialog"
                   aria-expanded={settingsOpen}
                   title={t.openMenu}
-                  className="k-btn inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-3 font-black text-accent-foreground"
+                  className="k-btn inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-2.5 font-black text-accent-foreground sm:min-h-12 sm:min-w-12 sm:px-3"
                 >
                   <Accessibility size={24} aria-hidden="true" />
-                  {/* The word is always there for screen readers. Very narrow phones, and
-                      phones with large text, show the icon only, so the logo keeps its room. */}
-                  <span className="k-acc-label max-[369px]:sr-only">{t.accessibility}</span>
+                  {/* Phones show the icon only, so the top bar stays slim; the word is
+                      still there for screen readers. Wider screens show the word too. */}
+                  <span className="max-sm:sr-only">{t.accessibility}</span>
                 </button>
               </div>
             </header>
 
-            <main id="main-content" tabIndex={-1} className="@container mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-10">
+            <main id="main-content" tabIndex={-1} className="@container mx-auto w-full max-w-6xl flex-1 px-4 py-4 outline-none sm:px-6 sm:py-6 lg:px-10 lg:py-10">
               {children}
             </main>
 

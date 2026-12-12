@@ -53,7 +53,7 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
           </span>
           <div className="min-w-0">
             <h1 id="services-title" className="text-2xl font-black @2xl:text-3xl @3xl:text-4xl">{heading}</h1>
-            <p className="mt-1 text-lg text-muted-foreground">{intro}</p>
+            <p className="mt-1 text-muted-foreground @2xl:text-lg">{intro}</p>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ export function ServiceDirectory({ services, level }: { services: Service[]; lev
         <div className="relative mt-5">
           <Search size={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <label htmlFor="search" className="sr-only">{t.search}</label>
-          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchPlaceholder} className="k-card w-full rounded-2xl bg-card py-4 pl-12 pr-4 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
+          <input id="search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.searchShort} className="k-card w-full rounded-2xl bg-card py-4 pl-12 pr-4 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
         </div>
         <p aria-live="polite" className="mt-3 text-sm font-bold text-muted-foreground">{t.results(filtered.length)}</p>
         <ul className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-4 gap-y-2 @xl:gap-x-5 @4xl:grid-cols-4">

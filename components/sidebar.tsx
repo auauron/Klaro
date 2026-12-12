@@ -14,7 +14,7 @@ export function Brand({ onNavigate, tagline = false }: { onNavigate?: () => void
   const { language } = useKlaroSettings()
   const t = copy[language]
   const alt = tagline ? `KlaroPH — ${t.brand} ${t.home}` : `KlaroPH — ${t.home}`
-  const size = tagline ? 'w-[220px]' : 'w-[128px] sm:w-[160px]'
+  const size = tagline ? 'w-[220px]' : 'w-[112px] sm:w-[160px]'
   return (
     <Link href="/" onClick={onNavigate} className="inline-flex rounded-xl">
       {/* Transparent logo: the light-mode copy has a black tagline, the dark-mode

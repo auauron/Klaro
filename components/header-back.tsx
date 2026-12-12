@@ -30,10 +30,10 @@ export function HeaderBack() {
       onClick={goBack}
       title={t.goBack}
       aria-label={t.back}
-      className="k-btn inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 font-black text-primary-foreground"
+      className="k-btn inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-2.5 font-black text-primary-foreground sm:min-h-12 sm:min-w-12 sm:px-3"
     >
-      {/* On very narrow phones only the arrow shows, so the logo has room. */}
-      <ArrowLeft size={20} aria-hidden="true" /> <span className="max-[400px]:sr-only">{t.back}</span>
+      {/* Phones show the arrow only, so the logo has room; the word stays for screen readers. */}
+      <ArrowLeft size={20} aria-hidden="true" /> <span className="max-sm:sr-only">{t.back}</span>
     </button>
   )
 }
