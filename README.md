@@ -215,7 +215,7 @@ Data that is damaged or unexpected is ignored, not shown as an error. `component
 ### What you need
 - **Node.js 20.9 or newer** (required by Next.js 16; the project was tested with Node 24).
 - **pnpm** (`npm install -g pnpm`, or see pnpm.io).
-- A modern browser: Chrome, Edge, Firefox or Safari. Read aloud depends on the browser and the device's voices. Microsoft Edge on Windows has Filipino voices built in.
+- A modern browser: Chrome, Edge, Firefox or Safari. Read aloud depends on the browser and the device's voices. Microsoft Edge on Windows has Filipino voices built in. Where there is no Filipino voice (iPhone, Mac, Chrome on Windows), Filipino is read with the closest voice the device has (Indonesian, Malay or Spanish), with numbers and short forms like PSA in English.
 
 ### Steps
 
