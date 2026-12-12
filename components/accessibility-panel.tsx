@@ -17,7 +17,7 @@ export function AccessibilityPanel({ onClose }: { onClose: () => void }) {
   const t = copy[language]
   return (
     <Drawer ink side="right" sheet title={t.makeItYours} intro={t.makeItYoursText} titleId="accessibility-panel-title" closeLabel={t.closeMenu} closeText={t.close} onClose={onClose}>
-      <QuickSettings variant="panel" idPrefix="panel" onNavigate={onClose} />
+      <QuickSettings idPrefix="panel" onNavigate={onClose} />
     </Drawer>
   )
 }

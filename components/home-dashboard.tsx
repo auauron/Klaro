@@ -10,7 +10,6 @@ import { ServiceCard } from './service-card'
 import { FeatureCard } from './feature-card'
 import { ContinueCard } from './continue-card'
 import { iconFor, toneFor } from './service-icons'
-import { QuickSettings } from './quick-settings'
 import { ServiceArt } from './service-art'
 import { useKlaroSettings } from './settings-provider'
 
@@ -65,66 +64,54 @@ export function HomeDashboard({ services }: { services: Service[] }) {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-1 items-stretch gap-6 @4xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <section aria-labelledby="hero-title" className="k-card-lg @container relative flex flex-col overflow-hidden rounded-[2rem] text-white [background:var(--hero)]">
-          <div aria-hidden="true" className="k-stripe" />
-          <div className="grid flex-1 grid-cols-1 gap-6 px-5 py-7 @2xl:grid-cols-[minmax(0,1fr)_13rem] @2xl:px-8 @2xl:py-9">
-            <div className="min-w-0">
-              <p className="k-kicker k-line inline-flex max-w-full rounded-md bg-accent px-2.5 py-1 text-xs leading-snug text-accent-foreground [overflow-wrap:normal] [hyphens:none]">{t.heroLabel}</p>
-              <h1 id="hero-title" className="mt-4 text-balance text-3xl font-black leading-[1.08] tracking-tight @lg:text-4xl @2xl:text-5xl">
-                <HeroTitle text={t.hero} />
-              </h1>
-              <p className="mt-3 text-xl font-bold text-white/95">{t.heroText}</p>
-              <form action="/services" method="get" className="k-card mt-6 flex flex-wrap gap-2 rounded-2xl bg-card p-2">
-                <div className="relative min-w-0 flex-1 basis-60">
-                  <Search size={22} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <label htmlFor="home-search" className="sr-only">{t.search}</label>
-                  <input id="home-search" name="q" type="search" placeholder={t.searchPlaceholder} className="w-full rounded-xl bg-card py-3 pl-14 pr-3 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
-                </div>
-                <button type="submit" className="k-btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-black text-accent-foreground @lg:w-auto">
-                  {t.search} <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </form>
-              {/* One tap to each of the four guides. */}
-              <ul aria-label={t.popular} className="mt-4 hidden flex-wrap gap-2 @md:flex">
-                {featured.map(service => {
-                  const Icon = iconFor(service.slug)
-                  return (
-                    <li key={service.slug}>
-                      <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-white/70 bg-white/10 px-3 py-1.5 font-extrabold text-white transition hover:bg-white hover:text-[var(--ui-primary)]">
-                        <Icon size={18} aria-hidden="true" className="shrink-0" /> {service.title}
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {/* Decoration: pictures of the documents, scattered like cards on a counter. */}
-            <div aria-hidden="true" className="relative hidden min-h-72 @2xl:block">
-              {featured.map((service, index) => {
-                const spots = ['left-0 top-0 -rotate-6', 'right-0 top-[20%] rotate-6', 'left-[2%] top-[46%] rotate-3', 'right-[2%] bottom-[2%] -rotate-3']
+      <section aria-labelledby="hero-title" className="k-card-lg @container relative flex flex-col overflow-hidden rounded-[2rem] text-white [background:var(--hero)]">
+        <div aria-hidden="true" className="k-stripe" />
+        <div className="grid flex-1 grid-cols-1 gap-6 px-5 py-7 @2xl:grid-cols-[minmax(0,1fr)_13rem] @2xl:px-8 @2xl:py-9 @4xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0">
+            <p className="k-kicker k-line inline-flex max-w-full rounded-md bg-accent px-2.5 py-1 text-xs leading-snug text-accent-foreground [overflow-wrap:normal] [hyphens:none]">{t.heroLabel}</p>
+            <h1 id="hero-title" className="mt-4 text-balance text-3xl font-black leading-[1.08] tracking-tight @lg:text-4xl @2xl:text-5xl">
+              <HeroTitle text={t.hero} />
+            </h1>
+            <p className="mt-3 text-xl font-bold text-white/95">{t.heroText}</p>
+            <form action="/services" method="get" className="k-card mt-6 flex flex-wrap gap-2 rounded-2xl bg-card p-2">
+              <div className="relative min-w-0 flex-1 basis-60">
+                <Search size={22} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <label htmlFor="home-search" className="sr-only">{t.search}</label>
+                <input id="home-search" name="q" type="search" placeholder={t.searchPlaceholder} className="w-full rounded-xl bg-card py-3 pl-14 pr-3 text-lg font-bold text-foreground placeholder:text-muted-foreground" />
+              </div>
+              <button type="submit" className="k-btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-black text-accent-foreground @lg:w-auto">
+                {t.search} <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </form>
+            {/* One tap to each of the four guides. */}
+            <ul aria-label={t.popular} className="mt-4 hidden flex-wrap gap-2 @md:flex">
+              {featured.map(service => {
+                const Icon = iconFor(service.slug)
                 return (
-                  <span key={service.slug} className={`k-card absolute ${spots[index]} flex h-[5.5rem] w-[7.5rem] items-center justify-center rounded-xl bg-white p-1.5`}>
-                    <ServiceArt slug={service.slug} sizes="128px" priority className="h-full w-full" />
-                  </span>
+                  <li key={service.slug}>
+                    <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-white/70 bg-white/10 px-3 py-1.5 font-extrabold text-white transition hover:bg-white hover:text-[var(--ui-primary)]">
+                      <Icon size={18} aria-hidden="true" className="shrink-0" /> {service.title}
+                    </Link>
+                  </li>
                 )
               })}
-            </div>
+            </ul>
           </div>
-        </section>
 
-        {/* Accessibility on the home page too, on computers. Whether it shows
-            depends on the screen width only, never on the text size, so it
-            never disappears while someone is changing the text size. With room
-            it sits beside the hero, otherwise below it. Phones use the yellow
-            Accessibility button in the top bar, which is on every page. */}
-        <section aria-labelledby="home-make-title" className="k-card-lg @container hidden rounded-[2rem] bg-[var(--ink-panel)] p-5 text-[var(--ink-panel-fg)] lg:block">
-          <h2 id="home-make-title" className="text-2xl font-black">{t.makeItYours}</h2>
-          <p className="mt-1 font-semibold text-[var(--ink-panel-muted)]">{t.makeItYoursText}</p>
-          <div className="mt-4"><QuickSettings variant="tile" idPrefix="home" /></div>
-        </section>
-      </div>
+          {/* Decoration: pictures of the documents, scattered like cards on a counter. */}
+          <div aria-hidden="true" className="relative hidden min-h-72 @2xl:block">
+            {featured.map((service, index) => {
+              const spots = ['left-0 top-0 -rotate-6', 'right-0 top-[12%] rotate-6', 'left-[3%] bottom-[6%] rotate-3', 'right-[2%] bottom-0 -rotate-3']
+              return (
+                <span key={service.slug} className={`k-card absolute ${spots[index]} flex h-[5.5rem] w-[7.5rem] items-center justify-center rounded-xl bg-white p-1.5 @4xl:h-28 @4xl:w-36`}>
+                  <ServiceArt slug={service.slug} sizes="128px" priority className="h-full w-full" />
+                </span>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
 
       <ContinueCard services={services} language={language} />
 

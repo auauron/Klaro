@@ -22,7 +22,7 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light mode, with the hero, search and the Make it yours panel"><br><sub><b>Home</b>: search, one tap to each guide, and the Make it yours accessibility panel beside it.</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light mode, with the hero, search and the Accessibility button in the top bar"><br><sub><b>Home</b>: search, one tap to each guide, and the yellow Accessibility button that is on every page.</sub></td>
     <td width="50%"><img src="docs/screenshots/home-dark.png" alt="Home page in dark mode"><br><sub><b>Dark mode</b>: a dark navy theme built for readability, not an inverted light one.</sub></td>
   </tr>
   <tr>
@@ -109,7 +109,7 @@ A personal checklist and saved list. No account is needed.
 - **Clear My KlaroPH data** removes all of it (and the guide checklist ticks) after a confirmation. Display settings are kept.
 
 ### Accessibility
-- **Make it yours**: a yellow **Accessibility** button in the top bar of every page, on phones and computers, opens the most-used settings at once (text size, language, contrast and color, dark mode, magnifier, read aloud). The same settings sit beside the hero on the home page on wide screens.
+- **Make it yours**: a yellow **Accessibility** button in the top bar of every page, on phones and computers, opens the most-used settings at once (text size, language, contrast and color, dark mode, magnifier, read aloud).
 - **English and Filipino**, switched from the Make it yours panel or the Accessibility page. Interface labels and service guides are translated; guides without a Filipino version say so.
 - **Text size** from 100% to 200%, with layouts that grow instead of breaking.
 - **Light, Dark and System default** appearance. System default follows the device, and is the starting choice.
