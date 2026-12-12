@@ -27,7 +27,7 @@
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/guide-barangay-clearance.png" alt="Barangay Clearance guide marked Needs confirmation"><br><sub><b>Service guide</b>: verification status, official sources, and clearly marked unconfirmed local details.</sub></td>
-    <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Your progress tracker on a service guide"><br><sub><b>Your progress</b>: four preparation steps you tick yourself, each linking to the part of the guide that helps.</sub></td>
+    <td width="50%"><img src="docs/screenshots/guide-progress.png" alt="Requirements checklist on the PSA Birth Certificate guide"><br><sub><b>Requirements checklist</b>: choose how to apply, then tick off what you have. Ticks are remembered on this device.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/my-klaro.png" alt="My KlaroPH page with saved services and document checklist"><br><sub><b>My KlaroPH</b>: saved services and a personal document checklist, kept on this device.</sub></td>
@@ -84,18 +84,19 @@ News articles are kept apart from official sources and labelled as news referenc
 
 ### Service guides
 Each guide is one page with the same structure:
-- A short description and the main button (the official website, or a tap-to-call link).
-- **Verification**: status, date checked, responsible office, scope, official sources and any news references.
-- **In simple words**: a plain-language summary that is read aloud on request.
-- **Ask the staff**: questions you can tap to show full screen at the counter.
-- **What to prepare**: a checklist with progress, remembered on your device.
-- **What to do**: numbered steps.
-- **Who this applies to**, **Fees** (large price tags where the official source gives a fixed amount), and a **Before you go** reminder.
-- **Your progress**: four preparation steps you tick yourself. It does not mean the application was submitted or approved.
-- **Save** to My KlaroPH.
+- A short description, **Can do online** / **Office visit** labels, and the main button (the official website, or a tap-to-call link).
+- **Verification**: status and date checked, with the official sources in the last section.
+- **Choose your application**, when a service has more than one route (for example walk-in or online delivery).
+- **Requirements**: a checklist you tick yourself, with "only if it applies to you" items listed apart. A small bar shows your progress as you scroll.
+- **Steps**: short numbered steps.
+- **Fees**: large price tags where the official source gives a fixed amount.
+- **Express your need**: questions for the counter, or type your own, shown full screen.
+- **Write a note**: write down what the staff says and save it to your notes.
+- **Important information and official sources**: eligibility, the full official wording, verification details and sources, folded away.
+- **Read this guide aloud** and **Save** to My KlaroPH.
 
 ### Express your need
-A board for alternative communication, on the home page:
+A board for alternative communication, on its own page (`/express`):
 - Choose a topic (General, or one of the four services) and tap a phrase, or type your own message.
 - **Show to staff** opens the message in very large text, with the Filipino version underneath when the phrase has one.
 - **Read aloud** and **Read in Filipino** with Pause and Stop.
@@ -158,7 +159,7 @@ flowchart LR
 - Browser **Web Speech API** for reading aloud, using the voices installed on the device
 - **pnpm** as the package manager
 
-There is no database, no login, and no backend API. The app is built as static pages.
+Service guides are kept as Markdown files in `.v0-cms/services/`, which act as the content repository, and are read when the app is built. The hackathon prototype therefore runs as static pages, with no login and no database. A backend API and a Supabase/PostgreSQL database, as proposed in the project description, are the next step.
 
 ### Folder layout
 
@@ -292,9 +293,10 @@ Adding a new Markdown file creates its route automatically. Home-page featured s
 | Home page | `components/home-dashboard.tsx` |
 | Continue where you left off | `components/continue-card.tsx` |
 | Service cards and directory | `components/service-card.tsx`, `components/service-directory.tsx` |
-| Service guide page | `components/service-page.tsx`, `components/service-details.tsx` |
+| Service guide page | `components/service-page.tsx`, `components/guide-sections.tsx` |
+| Can do online / Office visit labels | `components/channel-tags.tsx` |
 | Verification labels and sources panel | `components/verification.tsx` |
-| Progress tracker on a guide | `components/progress-tracker.tsx` |
+| Notes from the counter | `components/staff-notes.tsx`, `components/saved-notes.tsx` |
 | Express your need (phrase board) | `components/communication-board.tsx` |
 | Full-screen message for staff | `components/show-message.tsx` |
 | My KlaroPH page | `components/my-klaro.tsx`, `components/my-klaro-store.ts` |

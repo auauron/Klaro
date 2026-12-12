@@ -4,6 +4,7 @@ import type { Service } from '@/lib/service-schema'
 import { copy, type Language } from './klaro-copy'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
+import { ChannelTags } from './channel-tags'
 
 /**
  * Visual card for one service. Each service has its own color, always paired
@@ -26,9 +27,12 @@ export function ServiceCard({ service, language }: { service: Service; language:
         </span>
       </span>
       <span className="flex w-full min-w-0 flex-1 flex-col p-5 pt-4 @2xs:px-4 @2xs:py-3 @xl:p-5 @xl:pt-4">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-tone-soft px-3 py-1 text-sm font-extrabold text-tone">
-          {national ? <Landmark size={14} aria-hidden="true" /> : <Building2 size={14} aria-hidden="true" />}
-          {national ? t.national : t.local}
+        <span className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-tone-soft px-3 py-1 text-sm font-extrabold text-tone">
+            {national ? <Landmark size={14} aria-hidden="true" /> : <Building2 size={14} aria-hidden="true" />}
+            {national ? t.national : t.local}
+          </span>
+          <ChannelTags service={service} language={language} className="py-1 text-sm" />
         </span>
         <span className="mt-2 text-lg font-black leading-snug @2xs:mt-1.5 @xl:mt-2">{service.title}</span>
         <span className="mt-1 text-muted-foreground">{service.office}</span>

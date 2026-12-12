@@ -14,6 +14,7 @@ import { ServiceAction } from './service-action'
 import { ShowMessage } from './show-message'
 import { toneFor } from './service-icons'
 import { ServiceArt } from './service-art'
+import { ChannelTags } from './channel-tags'
 import { VerificationSummary } from './verification'
 import { SaveService } from './save-service'
 import { StaffNotes } from './staff-notes'
@@ -96,9 +97,12 @@ export function ServicePage({ service }: { service: Service }) {
             <ServiceArt slug={service.slug} sizes="112px" priority className="h-full w-full" />
           </span>
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-xs font-extrabold text-tone">
-              {national ? <Landmark size={12} aria-hidden="true" /> : <Building2 size={12} aria-hidden="true" />}
-              {national ? t.national : t.local}
+            <span className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-xs font-extrabold text-tone">
+                {national ? <Landmark size={12} aria-hidden="true" /> : <Building2 size={12} aria-hidden="true" />}
+                {national ? t.national : t.local}
+              </span>
+              <ChannelTags service={service} language={language} />
             </span>
             <h1 className="mt-1 text-2xl font-black leading-tight @2xl:text-3xl">{localized.title}</h1>
             <p className="font-bold text-muted-foreground">{localized.office}</p>

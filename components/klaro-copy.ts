@@ -264,6 +264,8 @@ const en = {
   sources: 'Official sources',
   newTab: 'opens in a new tab',
   fallback: 'This guide is currently available in English only.',
+  tagOnline: 'Can do online',
+  tagOffice: 'Office visit',
   channelLabels: {
     online: 'Access online',
     portal: 'View official portal',
@@ -535,6 +537,8 @@ const fil: Copy = {
   sources: 'Mga opisyal na sanggunian',
   newTab: 'magbubukas sa bagong tab',
   fallback: 'Sa ngayon, sa English pa lamang available ang gabay na ito.',
+  tagOnline: 'Puwedeng online',
+  tagOffice: 'Pupunta sa opisina',
   channelLabels: {
     online: 'Gawin online',
     portal: 'Tingnan ang opisyal na portal',

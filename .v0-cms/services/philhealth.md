@@ -13,13 +13,16 @@ keywords:
   - member
   - kalusugan
   - Konsulta
-description: Find registration guidance for formal and informal economy members.
+  - update
+  - dependents
+  - MDR
+description: Find guidance for registering as a formal or informal economy member, or updating your member details.
 action: Read PhilHealth membership guidance
 source: https://www.philhealth.gov.ph/members/
 filipino:
   title: PhilHealth Membership
   office: PhilHealth
-  description: Alamin ang gabay sa pagpaparehistro para sa mga miyembro ng formal at informal economy.
+  description: Alamin ang gabay sa pagpaparehistro para sa mga miyembro ng formal at informal economy, o sa pag-update ng iyong detalye bilang miyembro.
   action: Basahin ang gabay sa PhilHealth membership
   scope: Mga napiling paraan ng pagpaparehistro para sa formal at informal economy
   simple:
@@ -73,6 +76,40 @@ filipino:
           - title: "Kunin ang Member Data Record at PhilHealth ID card mo"
           - title: "Magbayad ng kontribusyon"
             detail: "Gamit ang PhilHealth number mo."
+      - id: "update"
+        title: "I-update ang aking detalye"
+        summary: "Miyembro na: magdagdag o magtama ng dependent, o i-update ang civil status."
+        requirements:
+          - title: "PMRF form"
+            detail: "Ang PhilHealth Member Registration Form, napunan ng bago mong detalye."
+            icon: "form"
+          - title: "Valid ID na may larawan"
+            detail: "Photocopy, at dalhin ang orihinal para ipakita."
+            icon: "id"
+          - title: "Patunay para sa asawa"
+            detail: "Marriage certificate, kung idadagdag o itatama ang asawa."
+            conditional: true
+            icon: "document"
+          - title: "Patunay para sa anak"
+            detail: "Birth certificate, o patunay ng adoption o guardianship."
+            conditional: true
+            icon: "document"
+          - title: "Patunay para sa magulang"
+            detail: "Ang birth certificate mo, at dokumentong nagpapakita ng petsa ng kapanganakan ng magulang."
+            more: "Halimbawa, birth certificate ng magulang, senior citizen (OSCA) ID o ibang valid ID na may petsa ng kapanganakan."
+            conditional: true
+            icon: "document"
+          - title: "Patunay ng civil status"
+            detail: "Marriage certificate, death certificate ng asawa, CENOMAR, o papeles ng annulment, alinman ang angkop."
+            conditional: true
+            icon: "document"
+        steps:
+          - title: "Punan ang PMRF ng bago mong detalye"
+          - title: "Isumite kasama ang ID at patunay"
+            detail: "Sa opisina ng PhilHealth, o i-email sa ofp@philhealth.gov.ph."
+            more: "Kung sa e-mail, ipadala ang mga scanned copy at selfie mo na hawak ang valid ID. Kung may ibang magsusumite para sa iyo, kailangan nila ang authorization letter mo at sarili nilang valid ID."
+          - title: "Kunin ang updated na Member Data Record"
+            detail: "Libre. Mga 10 minuto sa opisina, o mga 3 araw kung sa e-mail."
 scope: Selected formal and informal economy registration routes
 checked: '2026-12-07'
 verification: verified
@@ -128,6 +165,40 @@ guide:
         - title: "Get your Member Data Record and PhilHealth ID card"
         - title: "Pay your contributions"
           detail: "Using your PhilHealth number."
+    - id: "update"
+      title: "Update my details"
+      summary: "Already a member: add or correct dependents, or update your civil status."
+      requirements:
+        - title: "PMRF form"
+          detail: "The PhilHealth Member Registration Form, filled out with your new details."
+          icon: "form"
+        - title: "Valid ID with photo"
+          detail: "A photocopy, and bring the original to show."
+          icon: "id"
+        - title: "Proof for a spouse"
+          detail: "Marriage certificate, if adding or correcting your spouse."
+          conditional: true
+          icon: "document"
+        - title: "Proof for a child"
+          detail: "Birth certificate, or proof of adoption or guardianship."
+          conditional: true
+          icon: "document"
+        - title: "Proof for a parent"
+          detail: "Your birth certificate, plus a document showing your parent's date of birth."
+          more: "For example the parent's birth certificate, senior citizen (OSCA) ID or another valid ID with their date of birth."
+          conditional: true
+          icon: "document"
+        - title: "Proof of civil status"
+          detail: "Marriage certificate, spouse's death certificate, CENOMAR, or annulment papers, whichever applies."
+          conditional: true
+          icon: "document"
+      steps:
+        - title: "Fill out the PMRF with your new details"
+        - title: "Submit it with your ID and proof"
+          detail: "At a PhilHealth office, or by e-mail to ofp@philhealth.gov.ph."
+          more: "By e-mail, send scanned copies and a selfie of you holding your valid ID. Sending someone for you? They need your authorization letter and their own valid ID."
+        - title: "Get your updated Member Data Record"
+          detail: "Free. About 10 minutes at the office, or about 3 days by e-mail."
 sources:
   - label: PhilHealth formal economy registration
     url: https://www.philhealth.gov.ph/members/formal/registration.php
@@ -135,4 +206,6 @@ sources:
     url: https://www.philhealth.gov.ph/members/informal/registration.php
   - label: PhilHealth membership categories
     url: https://www.philhealth.gov.ph/members/
+  - label: PhilHealth Citizen's Charter 2024, Amendment of Member Data Record
+    url: https://www.philhealth.gov.ph/arta/articles/handbook/external/MemberManagementGroup_ExternalServices_PCC2024Volume7_1stEdition.pdf
 ---
