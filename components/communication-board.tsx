@@ -58,7 +58,10 @@ export function CommunicationBoard({ services = [], asPage = false }: { services
 
       {withPhrases.length > 0 && (
         <div className="mt-5">
-          <p id="phrase-topic" className="text-sm font-black uppercase tracking-[.14em] text-muted-foreground">{t.topic}</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <p id="phrase-topic" className="text-sm font-black uppercase tracking-[.14em] text-muted-foreground">{t.topic}</p>
+            <p aria-hidden="true" className="text-sm font-bold text-muted-foreground @lg:hidden">{t.swipeTopics} →</p>
+          </div>
           {/* One row you can swipe sideways on phones, so the five topics take one line, not five. The right edge fades to show there is more. */}
           <div role="group" aria-labelledby="phrase-topic" className="-mx-4 mt-0.5 flex snap-x scroll-px-4 gap-2 overflow-x-auto py-1.5 pl-4 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] @lg:mx-0 @lg:mt-2 @lg:flex-wrap @lg:overflow-visible @lg:p-0 @lg:[mask-image:none] [&::-webkit-scrollbar]:hidden">
             {[{ slug: 'general', title: t.general }, ...withPhrases.map(service => ({ slug: service.slug, title: localize(service, language).title }))].map(item => {

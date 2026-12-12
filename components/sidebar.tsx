@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BookmarkCheck, Building2, MessageCircle, NotebookPen, Contrast, Home, Landmark, LayoutGrid, Minus, Plus, RotateCcw, Settings2, Type, ZoomIn } from 'lucide-react'
+import { BookmarkCheck, Building2, MessageCircle, NotebookPen, Contrast, Home, Landmark, LayoutGrid, Minus, Moon, Plus, RotateCcw, Settings2, Sun, SunMoon, Type, ZoomIn } from 'lucide-react'
 import { copy } from './klaro-copy'
 import { textSizes } from './hooks'
 import { useKlaroSettings } from './settings-provider'
@@ -58,7 +58,7 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
   onNavigate?: () => void
   onOpenSettings: () => void
 }) {
-  const { language, contrast, textSize, update, reset, magnifier, setMagnifier } = useKlaroSettings()
+  const { language, contrast, textSize, resolvedTheme, update, reset, magnifier, setMagnifier } = useKlaroSettings()
   const t = copy[language]
   const links = useNavLinks()
   const sizeIndex = textSizes.indexOf(textSize as (typeof textSizes)[number])
@@ -96,6 +96,27 @@ export function SidebarContent({ idPrefix, onNavigate, onOpenSettings }: {
         <h2 id={id('quick')} className={sectionLabel}>{t.quick}</h2>
 
         <LanguageToggle />
+
+        <div>
+          <p id={id('theme-label')} className="mb-1 flex items-center gap-2 px-1 text-sm font-extrabold text-muted-foreground"><SunMoon size={16} aria-hidden="true" /> {t.appearance}</p>
+          {/* Light or Dark in one tap. "System default" stays under More settings. */}
+          <div role="group" aria-labelledby={id('theme-label')} className="grid grid-cols-2 gap-1 rounded-xl bg-card p-1 shadow-sm">
+            {([['light', Sun, t.themeLight], ['dark', Moon, t.themeDark]] as const).map(([choice, Icon, label]) => {
+              const selected = resolvedTheme === choice
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => update({ theme: choice })}
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 font-extrabold transition ${selected ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+                >
+                  <Icon size={18} aria-hidden="true" /> {label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
         <div>
           <p id={id('size-label')} className="mb-1 flex items-center gap-2 px-1 text-sm font-extrabold text-muted-foreground"><Type size={16} aria-hidden="true" /> {t.textSize}</p>

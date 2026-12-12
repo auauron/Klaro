@@ -29,9 +29,11 @@ export function HeaderBack() {
       type="button"
       onClick={goBack}
       title={t.goBack}
-      className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3 font-black text-primary-foreground"
+      aria-label={t.back}
+      className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 font-black text-primary-foreground"
     >
-      <ArrowLeft size={20} aria-hidden="true" /> {t.back}
+      {/* On very narrow phones only the arrow shows, so the logo has room. */}
+      <ArrowLeft size={20} aria-hidden="true" /> <span className="max-[400px]:sr-only">{t.back}</span>
     </button>
   )
 }

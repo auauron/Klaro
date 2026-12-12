@@ -144,6 +144,9 @@ const en = {
   closeShow: 'Close full screen message',
   inOther: 'In English',
 
+  orTypeOwn: 'Or type your own question',
+  swipeTopics: 'Swipe for more topics',
+
   // Service directory
   servicesTitle: 'Government Services',
   serviceText: 'National and local, in one place.',
@@ -414,6 +417,9 @@ const fil: Copy = {
   general: 'Pangkalahatan',
   closeShow: 'Isara ang mensahe sa buong screen',
   inOther: 'Sa Filipino',
+
+  orTypeOwn: 'O i-type ang sarili mong tanong',
+  swipeTopics: 'I-swipe para sa iba pang paksa',
 
   servicesTitle: 'Mga Serbisyo ng Pamahalaan',
   serviceText: 'Pambansa at lokal, sa iisang lugar.',

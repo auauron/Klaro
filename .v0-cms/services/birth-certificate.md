@@ -52,6 +52,41 @@ filipino:
     - label: "Online na may delivery (PSAHelpline)"
       amount: "₱365"
   fees: 'Ayon sa Citizen''s Charter ng PSA, ₱155 bawat kopya (₱125 processing fee at ₱30 documentary stamp tax). Mas mahal kung online na may delivery sa bahay: ₱330 bawat kopya sa PSA Serbilis at ₱365 sa PSAHelpline. Kumpirmahin ang kasalukuyang halaga bago magbayad.'
+  guide:
+    options:
+      - id: "walk-in"
+        title: "Personal sa PSA outlet"
+        summary: "Kunin ang kopya nang personal sa isang Census Serbilis Center."
+        price: "Per copy at a PSA outlet"
+        steps:
+          - title: "Mag-book ng appointment"
+            detail: "Sa appointment.psa.gov.ph, bago pumunta."
+          - title: "Ihanda ang mga detalyeng nakalista sa itaas"
+          - title: "Pumunta sa PSA outlet sa araw ng appointment"
+            detail: "Sundin ang mga tagubilin doon."
+      - id: "online"
+        title: "Mag-order online na may delivery"
+        summary: "Humiling sa online service na nakalista sa PSA, ihahatid sa bahay mo."
+        price: "Online with delivery"
+        steps:
+          - title: "Pumili ng online service na nakalista sa PSA"
+            detail: "PSA Serbilis o PSAHelpline."
+          - title: "Ihanda ang mga detalyeng nakalista sa itaas"
+          - title: "Sundin ang mga tagubilin ng service na iyon"
+    requirements:
+      - title: "Pangalan, petsa at lugar ng kapanganakan"
+        detail: "Ng taong nasa birth certificate."
+        icon: "person"
+      - title: "Pangalan ng mga magulang"
+        detail: "Buong pangalan ng ama at buong pangalan ng ina noong dalaga pa siya."
+        icon: "person"
+      - title: "Ang sarili mong detalye"
+        detail: "Pangalan at address mo, kaugnayan mo sa tao, dami ng kopya at layunin."
+        icon: "form"
+      - title: "Taon ng late registration"
+        detail: "Kung nahuli lang ang pagpaparehistro ng kapanganakan."
+        conditional: true
+        icon: "info"
 scope: Birth certificate requests
 checked: '2026-12-08'
 verification: verified

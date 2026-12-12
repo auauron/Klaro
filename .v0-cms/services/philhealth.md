@@ -42,6 +42,37 @@ filipino:
     - 'Informal economy: pumunta sa Local Health Insurance Office o PhilHealth Express, isumite ang nakumpletong PMRF, at hintayin ang Member Data Record at PhilHealth ID card.'
     - Ang mga miyembro ng informal economy ay pinapayuhang magbayad ng kinakailangang premium contribution gamit ang kanilang PhilHealth ID number.
   fees: Nakadepende ang kontribusyon sa kategorya ng miyembro at naaangkop na rate. Kumpirmahin ang kasalukuyang halaga at iskedyul sa PhilHealth.
+  guide:
+    options:
+      - id: "employed"
+        title: "May trabaho ako"
+        summary: "Ang HR ng employer mo ang magpaparehistro sa iyo (formal economy)."
+        requirements:
+          - title: "PMRF form"
+            detail: "Ang PhilHealth Member Registration Form, napunan na."
+            icon: "form"
+          - title: "Ang PhilHealth number mo (PIN)"
+            detail: "Kung mayroon ka na, ibigay ito sa bago mong employer."
+            conditional: true
+            icon: "id"
+        steps:
+          - title: "Punan ang PMRF"
+          - title: "Ibigay ito sa HR ng employer mo"
+          - title: "Hintayin ang Member Data Record at PhilHealth ID card mo"
+      - id: "informal"
+        title: "Wala akong employer"
+        summary: "Self-employed o impormal na trabaho: ikaw mismo ang magpaparehistro (informal economy)."
+        requirements:
+          - title: "Dalawang kopya ng PMRF"
+            detail: "Ang PhilHealth Member Registration Form, napunan na."
+            icon: "form"
+        steps:
+          - title: "Punan ang dalawang kopya ng PMRF"
+          - title: "Isumite sa opisina ng PhilHealth"
+            detail: "Sa Local Health Insurance Office (LHIO) o PhilHealth Express."
+          - title: "Kunin ang Member Data Record at PhilHealth ID card mo"
+          - title: "Magbayad ng kontribusyon"
+            detail: "Gamit ang PhilHealth number mo."
 scope: Selected formal and informal economy registration routes
 checked: '2026-12-07'
 verification: verified

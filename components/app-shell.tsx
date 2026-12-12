@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SidebarContent idPrefix="side" onOpenSettings={openSettings} />
           </aside>
 
-          <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-card/95 px-3 py-2 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-card/95 px-3 py-2 backdrop-blur lg:hidden">
             <HeaderBack />
             <div className="min-w-0 flex-1"><Brand /></div>
             <button type="button" onClick={openSettings} aria-haspopup="dialog" aria-expanded={settingsOpen} aria-label={t.openMenu} className="tone-pink inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tone-soft text-tone">

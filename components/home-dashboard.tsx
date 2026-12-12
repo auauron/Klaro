@@ -100,7 +100,7 @@ export function HomeDashboard({ services }: { services: Service[] }) {
             {t.explore} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-3 @xl:gap-4">
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-3 @xl:gap-4 @4xl:grid-cols-4">
           {featured.map(service => (
             <li key={service.slug}><ServiceCard service={service} language={language} /></li>
           ))}

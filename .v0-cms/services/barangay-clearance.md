@@ -40,6 +40,15 @@ filipino:
     - Sabihin kung para saan ang clearance, gaya ng trabaho, ID, o negosyo.
     - 'Itanong kung ano ang dadalhin at magkano ang bayad — ang barangay ang nagtatakda ng sarili nitong mga kinakailangan at bayad. Magagamit mo ang mga tanong sa itaas.'
     - 'Para sa negosyo, ayon sa balita noong 2024, kasama na ang barangay business clearance sa online business permit system ng lungsod (eBOSS) sa karamihan ng barangay.'
+  guide:
+    steps:
+      - title: "Pumunta sa barangay hall ng San Juan"
+        detail: "Sa Molo, Iloilo City."
+      - title: "Sabihin kung para saan ang clearance"
+        detail: "Halimbawa, para sa trabaho, ID o negosyo."
+      - title: "Itanong kung ano ang dadalhin at magkano ang bayad"
+        detail: "Ang barangay ang nagtatakda ng sarili nitong kinakailangan at bayad."
+  fees: 'Ang Barangay San Juan ang nagtatakda ng bayad, at hindi pa ito nakukumpirma. Itanong muna sa barangay hall bago pumunta.'
 scope: Barangay clearance in Barangay San Juan, Molo, Iloilo City
 checked: '2026-12-10'
 verification: needs-confirmation
@@ -55,6 +64,7 @@ steps:
   - Tell the staff what the clearance is for, such as a job, an ID or a business.
   - 'Ask what to bring and how much it costs — the barangay sets its own requirements and fee. You can use the questions above.'
   - 'For a business, a 2024 news report says the barangay business clearance is part of the city''s online business permit system (eBOSS) in most barangays.'
+fees: 'Barangay San Juan sets its own fee, and it has not been confirmed yet. Ask at the barangay hall before you go.'
 guide:
   steps:
     - title: "Go to the Barangay San Juan hall"

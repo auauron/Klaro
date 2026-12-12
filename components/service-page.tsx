@@ -138,7 +138,7 @@ export function ServicePage({ service }: { service: Service }) {
       {(prices.length > 0 || localized.fees) && <FeesCard service={localized} prices={prices} language={language} />}
 
       {/* 6. Express your need, and notes from the counter */}
-      {localized.phrases?.length ? <ExpressCard phrases={localized.phrases} onAsk={askFromGuide} language={language} /> : null}
+      <ExpressCard phrases={localized.phrases ?? []} onAsk={askFromGuide} onAskTyped={text => setShown({ message: text })} language={language} />
       <StaffNotes service={{ slug: service.slug, title: localized.title }} />
 
       {/* 7. Important information and official sources */}

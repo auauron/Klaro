@@ -64,6 +64,75 @@ filipino:
     - label: "Bagong Driver's License"
       amount: "₱685"
   fees: 'Nakalista sa e-learning manual ng LTO ang ₱250 para sa Student Permit (₱100 application fee + ₱150 permit fee) at ₱685 para sa bagong Conductor''s/Driver''s License (₱100 application fee + ₱585 license fee). Kung magkaiba ang halaga, ang LTO Citizen''s Charter ang masusunod. Kumpirmahin ang kasalukuyang bayarin sa LTO bago magbayad.'
+  guide:
+    options:
+      - id: "student-permit"
+        title: "Student Permit"
+        summary: "Ang unang hakbang. Kailangan mo ito bago ang anumang driver's license."
+        price: "Student Permit"
+        requirements:
+          - title: "Birth certificate o passport"
+            detail: "Birth certificate mula sa PSA o authenticated ng local civil registry, o ang passport mo."
+            icon: "id"
+          - title: "Medical certificate"
+            detail: "Mula sa klinikang medikal na akreditado ng LTO."
+            icon: "medical"
+          - title: "APL form"
+            detail: "Napunang Application for Permits and Licenses."
+            icon: "form"
+          - title: "15-oras na Theoretical Driving Course"
+            detail: "Tapos na bago ka mag-apply."
+            icon: "course"
+          - title: "Marriage certificate"
+            detail: "Para sa babaeng kasal: PSA marriage certificate."
+            conditional: true
+            icon: "document"
+          - title: "Pahintulot ng magulang o guardian"
+            detail: "Kung wala ka pang 18."
+            more: "Dalhin ang pahintulot kasama ang valid government ID ng magulang o guardian na may larawan at pirma."
+            conditional: true
+            icon: "person"
+          - title: "TIN"
+            detail: "Kung may trabaho ka."
+            conditional: true
+            icon: "document"
+        steps:
+          - title: "Tapusin ang 15-oras na Theoretical Driving Course"
+          - title: "Kumuha ng medical certificate"
+            detail: "Mula sa klinikang medikal na akreditado ng LTO."
+          - title: "Mag-apply ng Student Permit"
+            detail: "Dalhin ang mga dokumento at medical certificate mo."
+            more: "Sundin ang kasalukuyang LTO Citizen's Charter sa pag-apply."
+      - id: "non-professional"
+        title: "Unang Non-Professional Driver's License"
+        summary: "Para sa may Student Permit na kukuha ng unang lisensya."
+        price: "New Driver's License"
+        requirements:
+          - title: "Student Permit"
+            detail: "Valid, at hawak nang hindi bababa sa isang buwan."
+            icon: "id"
+          - title: "Certificate ng Practical Driving Course"
+            detail: "Patunay na natapos mo ang kurso."
+            more: "Mula sa driving school na akreditado ng LTO, LTO Driver's Education Center o TESDA training center na akreditado ng LTO."
+            icon: "course"
+          - title: "APL form"
+            detail: "Napunang Application for Permits and Licenses."
+            icon: "form"
+          - title: "Medical certificate"
+            detail: "Mula sa klinikang medikal na akreditado ng LTO."
+            icon: "medical"
+          - title: "Pahintulot ng magulang o guardian"
+            detail: "Kung 17 ka pa lang."
+            conditional: true
+            icon: "person"
+        steps:
+          - title: "Hawakan ang Student Permit nang hindi bababa sa isang buwan"
+          - title: "Tapusin ang Practical Driving Course"
+            detail: "Sa driving school na akreditado ng LTO."
+          - title: "Ipasa ang theoretical at practical exam"
+            detail: "Ang automated theoretical exam, pagkatapos ang practical exam."
+          - title: "Mag-apply ng lisensya"
+            detail: "Dala ang Student Permit, APL form at medical certificate."
 scope: Student permit and first non-professional driver's license
 checked: '2026-12-10'
 verification: verified

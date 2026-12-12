@@ -226,19 +226,39 @@ export function FeesCard({ service, prices, language }: { service: Service; pric
   )
 }
 
-export function ExpressCard({ phrases, onAsk, language }: { phrases: string[]; onAsk: (phrase: string, index: number) => void; language: Language }) {
+export function ExpressCard({ phrases, onAsk, onAskTyped, language }: { phrases: string[]; onAsk: (phrase: string, index: number) => void; onAskTyped: (text: string) => void; language: Language }) {
   const t = copy[language]
+  const [typed, setTyped] = useState('')
   return (
     <GuideCard id="guide-express" tone="tone-pink" icon={MessageCircle} title={t.express}>
       <p className="-mt-2 mb-3 text-muted-foreground">{t.askStaffHint}</p>
-      <div className="grid grid-cols-1 gap-2 @2xl:grid-cols-2">
-        {phrases.map((phrase, index) => (
-          <button key={phrase} type="button" onClick={() => onAsk(phrase, index)} className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone">
-            <span className="min-w-0 flex-1">{phrase}</span>
-            <Maximize2 size={20} aria-hidden="true" className="shrink-0 text-tone" />
-          </button>
-        ))}
-      </div>
+      {phrases.length > 0 && (
+        <div className="grid grid-cols-1 gap-2 @2xl:grid-cols-2">
+          {phrases.map((phrase, index) => (
+            <button key={phrase} type="button" onClick={() => onAsk(phrase, index)} className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-transparent bg-tone-soft px-4 py-3 text-left text-lg font-bold transition hover:border-tone">
+              <span className="min-w-0 flex-1">{phrase}</span>
+              <Maximize2 size={20} aria-hidden="true" className="shrink-0 text-tone" />
+            </button>
+          ))}
+        </div>
+      )}
+      <form
+        className="mt-3 flex flex-col gap-2 @md:flex-row"
+        onSubmit={event => { event.preventDefault(); if (typed.trim()) onAskTyped(typed.trim()) }}
+      >
+        <label htmlFor="guide-typed" className="sr-only">{t.orTypeOwn}</label>
+        <input
+          id="guide-typed"
+          value={typed}
+          onChange={event => setTyped(event.target.value)}
+          maxLength={300}
+          placeholder={t.orTypeOwn}
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-lg placeholder:text-muted-foreground"
+        />
+        <button type="submit" disabled={!typed.trim()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-tone px-5 font-extrabold text-tone-on disabled:bg-muted disabled:text-muted-foreground">
+          <Maximize2 size={18} aria-hidden="true" /> {t.show}
+        </button>
+      </form>
     </GuideCard>
   )
 }
